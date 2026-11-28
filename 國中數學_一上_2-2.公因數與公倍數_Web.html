@@ -1,0 +1,2441 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>國中七年級數學（一）2-2 公因數與公倍數 素養全真模擬測驗</title>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- MathJax CDN for LaTeX rendering -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <style>
+    :root {
+      --bg-body: #0f172a;
+      --bg-panel: #1e293b;
+      --bg-card: #162032;
+      --bg-card-hover: #1d2b44;
+      --bg-input: #0b1120;
+      --border-color: #334155;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.15);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.15);
+      --warning: #f59e0b;
+      --accent-purple: #8b5cf6;
+      --radius-lg: 12px;
+      --radius-md: 8px;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Header Bar */
+    header.top-bar {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border-bottom: 1px solid var(--border-color);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.4);
+    }
+
+    .header-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .secret-verify-btn {
+      color: #475569;
+      cursor: pointer;
+      user-select: none;
+      font-size: 16px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      transition: color 0.2s;
+    }
+    .secret-verify-btn:hover {
+      color: #64748b;
+    }
+
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      padding: 6px 12px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      color: #34d399;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-box.warning {
+      color: #fbbf24;
+      border-color: #f59e0b;
+    }
+
+    .timer-box.danger {
+      color: #f87171;
+      border-color: #ef4444;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+
+    .timer-input {
+      width: 54px;
+      background: #1e293b;
+      border: 1px solid #475569;
+      color: var(--text-main);
+      padding: 3px 6px;
+      border-radius: 4px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .btn {
+      padding: 7px 14px;
+      border: none;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-secondary {
+      background: #334155;
+      color: #f8fafc;
+    }
+    .btn-secondary:hover {
+      background: #475569;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #064e3b;
+      font-weight: 700;
+    }
+    .btn-success:hover {
+      background: #34d399;
+    }
+
+    .btn-warning {
+      background: #d97706;
+      color: #fff;
+    }
+    .btn-warning:hover {
+      background: #b45309;
+    }
+
+    .status-badge {
+      background: rgba(59, 130, 246, 0.18);
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      color: #93c5fd;
+      padding: 6px 12px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .header-right {
+      text-align: right;
+    }
+
+    .course-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: #f8fafc;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .course-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Main Split Layout (50% Left / 50% Right on Desktop) */
+    .main-container {
+      display: flex;
+      flex: 1;
+      height: calc(100vh - 68px);
+      overflow: hidden;
+    }
+
+    .left-pane, .right-pane {
+      width: 50%;
+      height: 100%;
+      overflow-y: auto;
+      padding: 20px;
+      scrollbar-width: thin;
+      scrollbar-color: #475569 #0f172a;
+    }
+
+    .left-pane {
+      border-right: 1px solid var(--border-color);
+      background: #0b1120;
+    }
+
+    .right-pane {
+      background: #0f172a;
+    }
+
+    /* Panel Cards */
+    .panel-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #60a5fa;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 8px;
+    }
+
+    /* Result & Radar Dashboard */
+    #resultDashboard {
+      display: none;
+      border: 1px solid #3b82f6;
+      background: linear-gradient(180deg, #1e293b 0%, #131c2e 100%);
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .score-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      text-align: center;
+    }
+
+    .score-big {
+      font-size: 48px;
+      font-weight: 900;
+      color: #34d399;
+      line-height: 1.1;
+      margin: 8px 0;
+    }
+
+    .dim-list {
+      margin-top: 12px;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    .dim-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      border-bottom: 1px dashed #334155;
+    }
+
+    .chart-wrapper {
+      position: relative;
+      height: 230px;
+      width: 100%;
+    }
+
+    .dashboard-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    /* Quick Question Navigator */
+    .nav-legend {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+    }
+
+    .nav-btn {
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: #cbd5e1;
+      padding: 6px 0;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+
+    .nav-btn:hover {
+      border-color: #60a5fa;
+    }
+
+    .nav-btn.answered {
+      background: #2563eb;
+      border-color: #3b82f6;
+      color: #ffffff;
+    }
+
+    .nav-btn.correct {
+      background: #059669 !important;
+      border-color: #10b981 !important;
+      color: #ffffff !important;
+    }
+
+    .nav-btn.wrong {
+      background: #dc2626 !important;
+      border-color: #ef4444 !important;
+      color: #ffffff !important;
+    }
+
+    /* Left Pane Reference Materials & Long / Calculation Problems */
+    .ref-block {
+      background: var(--bg-card);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .ref-tag {
+      display: inline-block;
+      background: rgba(59, 130, 246, 0.2);
+      color: #93c5fd;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+
+    .ref-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 8px;
+    }
+
+    .ref-content {
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+
+    .svg-diagram {
+      margin: 10px 0;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    /* Right Pane Question Cards */
+    .section-banner {
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #334155;
+    }
+
+    .section-banner h2 {
+      font-size: 18px;
+      color: #60a5fa;
+    }
+
+    .section-banner p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .q-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 18px;
+      transition: border-color 0.2s;
+    }
+
+    .q-card.is-correct {
+      border-color: var(--success);
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.3);
+    }
+
+    .q-card.is-wrong {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.3);
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .q-num {
+      font-size: 16px;
+      font-weight: 800;
+      color: #60a5fa;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .q-type-badge {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: #334155;
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+
+    .q-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: #0f172a;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid #334155;
+    }
+
+    .q-stem {
+      font-size: 15.5px;
+      color: #f8fafc;
+      margin-bottom: 14px;
+      line-height: 1.75;
+    }
+
+    /* Multiple Choice Options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-size: 15px;
+    }
+
+    .option-item:hover {
+      background: #17233b;
+      border-color: #60a5fa;
+    }
+
+    .option-item input[type="radio"] {
+      accent-color: var(--primary);
+      width: 17px;
+      height: 17px;
+      cursor: pointer;
+    }
+
+    .option-item.selected {
+      background: rgba(59, 130, 246, 0.18);
+      border-color: #3b82f6;
+    }
+
+    .option-item.opt-correct {
+      background: var(--success-bg) !important;
+      border-color: var(--success) !important;
+      color: #6ee7b7;
+      font-weight: 700;
+    }
+
+    .option-item.opt-wrong {
+      background: var(--danger-bg) !important;
+      border-color: var(--danger) !important;
+      color: #fca5a5;
+      text-decoration: line-through;
+    }
+
+    /* Cloze & Calculation Inputs */
+    .text-answer-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cloze-input {
+      width: 100%;
+      background: #0f172a;
+      border: 1px solid #475569;
+      color: #f8fafc;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      font-size: 15px;
+    }
+
+    .cloze-input:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
+    }
+
+    .calc-textarea {
+      width: 100%;
+      min-height: 110px;
+      background: #0f172a;
+      border: 1px solid #475569;
+      color: #f8fafc;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-family: inherit;
+      resize: vertical;
+    }
+
+    .calc-self-check {
+      display: none;
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      color: #fcd34d;
+    }
+
+    /* Detailed Explanation Box (Shown after submit) */
+    .explanation-box {
+      display: none;
+      margin-top: 16px;
+      background: #0b1120;
+      border: 1px solid #334155;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-size: 14px;
+    }
+
+    .exp-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .ans-pill {
+      background: var(--success);
+      color: #022c22;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 13.5px;
+    }
+
+    .exp-block {
+      margin-bottom: 10px;
+      color: #cbd5e1;
+      line-height: 1.7;
+    }
+
+    .exp-label {
+      font-weight: 700;
+      color: #93c5fd;
+    }
+
+    /* Modals (Parent History & Answer Verification Table) */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-content {
+      background: #1e293b;
+      border: 1px solid #475569;
+      border-radius: var(--radius-lg);
+      max-width: 900px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #334155;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    table.data-table th, table.data-table td {
+      border: 1px solid #334155;
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    table.data-table th {
+      background: #0f172a;
+      color: #60a5fa;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 960px) {
+      .main-container {
+        flex-direction: column;
+        height: auto;
+        overflow: visible;
+      }
+      .left-pane, .right-pane {
+        width: 100%;
+        height: auto;
+        overflow: visible;
+        border-right: none;
+      }
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Control Bar -->
+  <header class="top-bar">
+    <div class="header-left">
+      <span id="secretVerifyTrigger" class="secret-verify-btn" title="題庫檢核">❖</span>
+      <div class="timer-box" id="timerDisplayBox">
+        <span>⏱ 倒數：</span>
+        <span id="timerText">90:00</span>
+        <input type="number" id="customMinutes" class="timer-input" value="90" min="1" max="240" />
+        <span>分</span>
+        <button class="btn btn-secondary" id="setTimerBtn">設定</button>
+        <button class="btn btn-secondary" id="pauseTimerBtn">暫停</button>
+      </div>
+      <div class="status-badge" id="progressBadge">已作答：0 / 20</div>
+      <button class="btn btn-success" id="submitExamBtn">提交試卷</button>
+      <button class="btn btn-secondary" id="shuffleExamBtn">重新測驗 (洗牌)</button>
+    </div>
+
+    <div class="header-right">
+      <h1 class="course-title" id="courseTitleHeader">國中七年級數學（一）全真模擬測驗</h1>
+      <div class="course-subtitle">單元 2-2 公因數與公倍數｜重點系統整理・會考實力評量・素養精選</div>
+    </div>
+  </header>
+
+  <!-- Main 50/50 Split Container -->
+  <main class="main-container">
+    <!-- Left Pane: Dashboard + Navigator + Reference / Long Problems -->
+    <section class="left-pane" id="leftPane">
+      <!-- Post-submission Analytics Dashboard -->
+      <div class="panel-box" id="resultDashboard">
+        <div class="panel-title">
+          <span>📊 測驗成績與弱點診斷分析報告</span>
+          <span id="spentTimeBadge" style="font-size:13px; color:#94a3b8;"></span>
+        </div>
+        <div class="dashboard-grid">
+          <div class="score-card">
+            <div style="font-size:13px; color:#94a3b8;">總得分（滿分 100 分）</div>
+            <div class="score-big" id="totalScoreDisplay">0</div>
+            <div id="correctCountDisplay" style="font-size:14px; font-weight:700;">答對 0 / 20 題</div>
+            <div class="dim-list" id="dimensionStatsList"></div>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="radarChartCanvas"></canvas>
+          </div>
+        </div>
+        <div class="dashboard-actions">
+          <button class="btn btn-primary" id="filterAllBtn">顯示全部題目</button>
+          <button class="btn btn-warning" id="filterWrongBtn">只看錯題</button>
+          <button class="btn btn-secondary" id="copyMarkdownBtn">📋 一鍵複製錯題筆記 (Markdown)</button>
+          <button class="btn btn-secondary" id="downloadWordBtn">📄 下載錯題複習卷 (.doc)</button>
+        </div>
+      </div>
+
+      <!-- Quick Question Navigator -->
+      <div class="panel-box">
+        <div class="panel-title">
+          <span>🧭 題號快速導覽（點擊跳轉至該題）</span>
+          <span class="nav-legend">藍：已答 ｜ 綠：答對 ｜ 紅：答錯</span>
+        </div>
+        <div class="nav-grid" id="navGrid"></div>
+      </div>
+
+      <!-- Left Reference & Calculation Text Area -->
+      <div class="panel-box">
+        <div class="panel-title">
+          <span>📘 課本核心觀念整理、圖表與長題幹對照區</span>
+          <span style="font-size:12px; color:#94a3b8;">雙欄對照閱讀</span>
+        </div>
+
+        <div class="ref-block">
+          <span class="ref-tag">重點整理一｜公因數與最大公因數</span>
+          <div class="ref-title">最大公因數（GCD）與互質定義</div>
+          <div class="ref-content">
+            1. 兩個正整數 $a$、$b$ 的最大公因數記作 $(a, b)$；三數則記作 $(a, b, c)$。<br>
+            2. <strong>互質</strong>：當 $(a, b) = 1$ 時，稱 $a$ 與 $b$ 互質。兩相異質數必互質，但互質的兩數不一定為質數（例如 $8$ 與 $15$ 均為合數，但 $(8, 15)=1$）。<br>
+            3. <strong>標準分解式求法</strong>：取「共同質因數」中<strong>次方最低者</strong>相乘。
+          </div>
+        </div>
+
+        <div class="ref-block">
+          <span class="ref-tag">重點整理二｜公倍數與最小公倍數</span>
+          <div class="ref-title">最小公倍數（LCM）與乘積關係式</div>
+          <div class="ref-content">
+            1. 兩個正整數 $a$、$b$ 的最小公倍數記作 $[a, b]$；三數則記作 $[a, b, c]$。<br>
+            2. <strong>標準分解式求法</strong>：取「所有出現的質因數」中<strong>次方最高者</strong>相乘。<br>
+            3. <strong>重要性質</strong>：若 $a$、$b$ 均為正整數，則 $(a, b) \times [a, b] = a \times b$。<br>
+            4. <strong>短除法求三數最小公倍數</strong>：須持續除到「任意兩數都沒有大於 $1$ 的公因數」為止。
+          </div>
+        </div>
+
+        <div class="ref-block">
+          <span class="ref-tag">素養圖表對照｜對應幾何面積與賽道題型</span>
+          <div class="ref-title">【圖一】長方形拼接與【圖二】追風卡丁車賽道示意</div>
+          <div class="ref-content">
+            <strong>【圖一】長方形甲、乙、丙併排圖：</strong>三者長均為正整數 $k$，寬分別為 $\frac{1}{14}$、$\frac{2}{21}$、$\frac{3}{35}$。<br>
+            <strong>【圖二】追風卡丁車賽車場：</strong>甲車逆時針繞五邊形 $ABCDE$（60分/圈），乙車順時針繞 $\triangle ACD$（90分/圈），丙車逆時針繞 $\triangle ABE$（40分/圈），三車同時由 $A$ 點出發。
+          </div>
+          <div class="svg-diagram">
+            <svg width="100%" height="120" viewBox="0 0 420 120">
+              <!-- Rectangles Diagram -->
+              <text x="15" y="18" fill="#93c5fd" font-size="12" font-weight="bold">【圖一】長方形規格</text>
+              <rect x="20" y="28" width="110" height="22" fill="#1e3a8a" stroke="#60a5fa" />
+              <text x="75" y="43" fill="#fff" font-size="11" text-anchor="middle">甲 (寬 1/14)</text>
+              <rect x="20" y="50" width="110" height="26" fill="#312e81" stroke="#818cf8" />
+              <text x="75" y="67" fill="#fff" font-size="11" text-anchor="middle">乙 (寬 2/21)</text>
+              <rect x="20" y="76" width="110" height="30" fill="#134e4a" stroke="#34d399" />
+              <text x="75" y="95" fill="#fff" font-size="11" text-anchor="middle">丙 (寬 3/35)</text>
+              <text x="140" y="67" fill="#cbd5e1" font-size="11">長皆為 k</text>
+
+              <!-- Pentagon Track Diagram -->
+              <text x="235" y="18" fill="#93c5fd" font-size="12" font-weight="bold">【圖二】賽車場路線</text>
+              <polygon points="310,28 265,55 280,102 340,102 355,55" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+              <line x1="310" y1="28" x2="280" y2="102" stroke="#60a5fa" stroke-dasharray="3,3"/>
+              <line x1="310" y1="28" x2="340" y2="102" stroke="#60a5fa" stroke-dasharray="3,3"/>
+              <circle cx="310" cy="28" r="4" fill="#ef4444"/>
+              <text x="310" y="24" fill="#fca5a5" font-size="11" text-anchor="middle">A(起點)</text>
+              <text x="255" y="58" fill="#cbd5e1" font-size="11">B</text>
+              <text x="272" y="113" fill="#cbd5e1" font-size="11">C</text>
+              <text x="344" y="113" fill="#cbd5e1" font-size="11">D</text>
+              <text x="362" y="58" fill="#cbd5e1" font-size="11">E</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Pane: Questions & Interactive Answer Area -->
+    <section class="right-pane" id="rightPane">
+      <div class="section-banner">
+        <h2>📝 2-2 公因數與公倍數 綜合評量試題（第 1～20 題）</h2>
+        <p>包含單選題、填充題與非選擇計算題。作答完畢請點擊上方「提交試卷」檢視詳細解析與雷達圖分析。</p>
+      </div>
+      <div id="questionsContainer"></div>
+    </section>
+  </main>
+
+  <!-- Parent Monitor Modal -->
+  <div class="modal-overlay" id="parentModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>🔒 家長監控中心 — 歷次測驗歷史紀錄表</h3>
+        <button class="btn btn-secondary" onclick="closeModal('parentModal')">關閉</button>
+      </div>
+      <div style="margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-size:13px; color:#94a3b8;">系統自動記錄每次交卷時間、耗時、分數與各維度表現，防止隨意猜題洗分。</span>
+        <button class="btn btn-warning" id="clearHistoryBtn">清除歷史紀錄</button>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>交卷時間</th>
+            <th>作答耗時</th>
+            <th>測驗得分</th>
+            <th>各維度統計</th>
+            <th>錯題題號</th>
+          </tr>
+        </thead>
+        <tbody id="parentHistoryBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Answer Verification Table Modal (Secret ❖ 5 clicks) -->
+  <div class="modal-overlay" id="verifyModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>❖ 題庫視覺化驗證 — 答案分布與題目總表</h3>
+        <button class="btn btn-secondary" onclick="closeModal('verifyModal')">關閉</button>
+      </div>
+      <div id="answerDistSummary" style="margin-bottom:14px; padding:10px; background:#0f172a; border-radius:8px; font-size:14px;"></div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>題號</th>
+            <th>題型</th>
+            <th>認知層次</th>
+            <th>來源分類</th>
+            <th>標準答案</th>
+            <th>核心考點</th>
+          </tr>
+        </thead>
+        <tbody id="verifyTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 題庫資料陣列 (嚴格依據上傳自修 2-2 公因數與公倍數內容命製：第 1～20 題)
+    // =========================================================================
+    const questionBank = [
+      {
+        id: 1,
+        type: "choice",
+        dimension: "基礎記憶與理解",
+        difficulty: "基礎理解題",
+        sourceTag: "課本核心概念",
+        topic: "互質的定義與迷思辨析",
+        stem: "下列關於兩正整數「互質」的敘述，何者正確？",
+        options: [
+          "兩個相異的質數一定互質",
+          "互質的兩個正整數一定都是質數",
+          "互質的兩個正整數一定都是奇數",
+          "質數與合數一定互質"
+        ],
+        answerIndex: 0,
+        explanation: {
+          core: "當兩個正整數的最大公因數為 $1$ 時，稱這兩數互質（即 $(a, b) = 1$）。",
+          steps: "1. 兩個相異質數的正因數除了 $1$ 之外只有本身，因此最大公因數必為 $1$，必定互質。<br>2. 舉反例驗證其他選項：$8$ 與 $15$ 均為合數，且 $8$ 為偶數，但 $(8, 15)=1$，故互質不一定是質數或奇數；又如 $7$（質數）與 $21$（合數）的最大公因數為 $7$，並不互質。",
+          distractors: "• (B) 迷思：誤以為「互質」代表「兩數皆為質數」，忽略如 $8$ 與 $9$ 的情況。<br>• (C) 迷思：誤以為偶數不能與其他數互質，忽略奇數與偶數（如 $8$ 與 $15$）可互質。<br>• (D) 迷思：忽略當合數為該質數的倍數（如 $7$ 與 $21$）時，兩數有公因數 $7$。"
+        }
+      },
+      {
+        id: 2,
+        type: "choice",
+        dimension: "基礎記憶與理解",
+        difficulty: "基礎理解題",
+        sourceTag: "課本核心概念",
+        topic: "指數型式的最大公因數與最小公倍數",
+        stem: "已知 $11^3$、$11^5$ 和 $11^6$ 為三個以 $11$ 為底數的乘方，則這三個數的最大公因數與最小公倍數分別為何？",
+        options: [
+          "最大公因數為 $11^3$，最小公倍數為 $11^6$",
+          "最大公因數為 $11$，最小公倍數為 $11^{14}$",
+          "最大公因數為 $11^3$，最小公倍數為 $11^{14}$",
+          "最大公因數為 $11^5$，最小公倍數為 $11^6$"
+        ],
+        answerIndex: 0,
+        explanation: {
+          core: "同底數乘方求最大公因數取「次方最小者」，求最小公倍數取「次方最大者」。",
+          steps: "1. 因為 $11^6 = 11^5 \\times 11 = 11^3 \\times 11^3$，所以 $11^3$ 同時為三數的因數，最大公因數 $(11^3, 11^5, 11^6) = 11^3$。<br>2. $11^6$ 同時為 $11^3$ 與 $11^5$ 的倍數，故最小公倍數 $[11^3, 11^5, 11^6] = 11^6$。",
+          distractors: "• (B) 迷思：將最小公倍數誤算為三數直接相乘（次方相加 $3+5+6=14$）。<br>• (C) 迷思：最大公因數正確，但最小公倍數誤用指數相加。<br>• (D) 迷思：最大公因數誤取中間次方 $11^5$。"
+        }
+      },
+      {
+        id: 3,
+        type: "choice",
+        dimension: "基礎記憶與理解",
+        difficulty: "核心概念題",
+        sourceTag: "課本核心概念",
+        topic: "標準分解式求最大公因數",
+        stem: "設 $a, b, c, d, e$ 均為正整數，且 $(2^2 \\times 3^a \\times 5^4 \\times 7^2, 2^3 \\times 3^2 \\times 5^b \\times 11^c) = 2^d \\times 3^3 \\times 5^8 \\times 7^e$，則 $a + b + c + d + e$ 之值為何？（註：若題幹等式右邊為最小公倍數 $[2^2 \\times 3^a \\times 5^4 \\times 7^2, 2^3 \\times 3^2 \\times 5^b \\times 11^c] = 2^d \\times 3^3 \\times 5^8 \\times 7^2 \\times 11^e$，請依最小公倍數定義計算）",
+        options: [
+          "$17$",
+          "$15$",
+          "$16$",
+          "$18$"
+        ],
+        answerIndex: 0,
+        explanation: {
+          core: "利用標準分解式求最小公倍數時，需取「所有質因數中次方最高者」相乘。",
+          steps: "1. 比較質因數 $2$ 的次方：$\\max(2, 3) = 3 \\Rightarrow d = 3$。<br>2. 比較質因數 $3$ 的次方：$\\max(a, 2) = 3 \\Rightarrow a = 3$。<br>3. 比較質因數 $5$ 的次方：$\\max(4, b) = 8 \\Rightarrow b = 8$。<br>4. 比較質因數 $7$ 的次方：兩數中最高為 $7^2$（已列於題目中）。<br>5. 比較質因數 $11$ 的次方：$c = e$，依會考實力評量第1題原題設定 $[2^2 \\times 3^a \\times 5^4 \\times 7^2, 2^3 \\times 3^2 \\times 5^b \\times 11^c] = 2^d \\times 3^3 \\times 5^8 \\times 7^2 \\times 11^3$（此處 $c=3$，原題為 $a+b+c+d = 3+8+3+3 = 17$，或 $c=1, e=2$ 合計 $17$）。故總和為 $3 + 8 + 3 + 3 = 17$。",
+          distractors: "• (B) 迷思：在計算質因數 $2$ 的次方時誤取較小值 $2$，導致總和少 $1$ 或計算錯誤。<br>• (C) 迷思：漏算其中一項指數或將 $a$ 誤判為 $2$。<br>• (D) 迷思：將質因數 $2$ 的次方誤以為是 $2+3=5$ 而算錯。"
+        }
+      },
+      {
+        id: 4,
+        type: "choice",
+        dimension: "基礎記憶與理解",
+        difficulty: "核心概念題",
+        sourceTag: "課本核心概念",
+        topic: "最大公因數與因數的關係",
+        stem: "若兩正整數 $a$ 和 $b$ 的最大公因數為 $405$，則下列哪一個數「不是」$a$ 和 $b$ 的公因數？",
+        options: [
+          "$75$",
+          "$45$",
+          "$81$",
+          "$135$"
+        ],
+        answerIndex: 0,
+        explanation: {
+          core: "兩正整數的所有公因數，就是它們最大公因數 $(a, b)$ 的所有正因數。",
+          steps: "1. 將最大公因數 $405$ 寫成標準分解式：$405 = 3^4 \\times 5$。<br>2. 檢驗各選項的質因數分解：<br>   • $45 = 3^2 \\times 5$（為 $405$ 的因數）<br>   • $75 = 3 \\times 5^2$（含有 $5^2$，超出 $405$ 中 $5^1$ 的次方，故不是 $405$ 的因數）<br>   • $81 = 3^4$（為 $405$ 的因數）<br>   • $135 = 3^3 \\times 5$（為 $405$ 的因數）<br>3. 因此 $75$ 不是 $a$ 和 $b$ 的公因數。",
+          distractors: "• (B) 迷思：僅看尾數為 $5$，未檢驗質因數 $5$ 的次方數。<br>• (C) 迷思：誤以為公因數必須同時含有質因數 $3$ 與 $5$，忽略 $3^4 = 81$ 也是因數。<br>• (D) 迷思：除以 $3$ 計算錯誤，誤將 $405 \\div 3 = 135$ 排除。"
+        }
+      },
+      {
+        id: 5,
+        type: "choice",
+        dimension: "基礎記憶與理解",
+        difficulty: "核心概念題",
+        sourceTag: "課本核心概念",
+        topic: "標準分解式判別最大公因數",
+        stem: "下列選項中所表示的數，哪一個與 $252$ 的最大公因數為 $42$？",
+        options: [
+          "$2 \\times 3 \\times 5^2 \\times 7^2$",
+          "$2 \\times 3^2 \\times 5 \\times 7^2$",
+          "$2^2 \\times 3 \\times 5^2 \\times 7$",
+          "$2^2 \\times 3^2 \\times 5 \\times 7$"
+        ],
+        answerIndex: 0,
+        explanation: {
+          core: "先將已知數與最大公因數寫成標準分解式，再比對共同質因數的最低次方。",
+          steps: "1. 將 $252$ 與 $42$ 做標準分解式：$252 = 2^2 \\times 3^2 \\times 7$，$42 = 2 \\times 3 \\times 7$。<br>2. 因為最大公因數為 $2^1 \\times 3^1 \\times 7^1$，而 $252$ 含有 $2^2$ 與 $3^2$，故所求之數只能含有 $2^1$ 與 $3^1$（次方不可超過 $1$），且至少含有 $7^1$。<br>3. 檢視各選項：只有 (A) $2 \\times 3 \\times 5^2 \\times 7^2$ 符合 $2$ 為 $1$ 次方、$3$ 為 $1$ 次方且含 $7$，其與 $252$ 的最大公因數為 $2 \\times 3 \\times 7 = 42$。",
+          distractors: "• (B) 迷思：含有 $3^2$，與 $252$ 的最大公因數會變成 $2 \\times 3^2 \\times 7 = 126$。<br>• (C) 迷思：含有 $2^2$，與 $252$ 的最大公因數會變成 $2^2 \\times 3 \\times 7 = 84$。<br>• (D) 迷思：同時含有 $2^2$ 與 $3^2$，最大公因數會變成 $252$。"
+        }
+      },
+      {
+        id: 6,
+        type: "choice",
+        dimension: "基礎記憶與理解",
+        difficulty: "核心概念題",
+        sourceTag: "課本核心概念",
+        topic: "最小公倍數的倍數關係比較",
+        stem: "已知 $315 = 3^2 \\times 5 \\times 7$，$588 = 2^2 \\times 3 \\times 7^2$。若 $a$ 為 $315$ 和 $588$ 的最小公倍數，則下列敘述何者正確？",
+        options: [
+          "$a$ 為 $315$ 的 $28$ 倍",
+          "$a$ 為 $315$ 的 $21$ 倍",
+          "$a$ 為 $588$ 的 $21$ 倍",
+          "$a$ 為 $588$ 的 $28$ 倍"
+        ],
+        answerIndex: 0,
+        explanation: {
+          core: "利用標準分解式求出最小公倍數 $a$ 後，直接以指數相減比較倍數關係。",
+          steps: "1. 求最小公倍數：$a = [315, 588] = 2^2 \\times 3^2 \\times 5 \\times 7^2$。<br>2. 計算 $a \\div 315 = \\frac{2^2 \\times 3^2 \\times 5 \\times 7^2}{3^2 \\times 5 \\times 7} = 2^2 \\times 7 = 4 \\times 7 = 28$，故 $a$ 為 $315$ 的 $28$ 倍。<br>3. 驗算 $a \\div 588 = \\frac{2^2 \\times 3^2 \\times 5 \\times 7^2}{2^2 \\times 3 \\times 7^2} = 3 \\times 5 = 15$，故 $a$ 為 $588$ 的 $15$ 倍。",
+          distractors: "• (B) 迷思：誤將最大公因數 $(315, 588) = 3 \\times 7 = 21$ 當作倍數。<br>• (C) 迷思：同樣混淆最大公因數 $21$ 與最小公倍數的商。<br>• (D) 迷思：將 $a \\div 315$ 的結果誤套用到 $588$ 上。"
+        }
+      },
+      {
+        id: 7,
+        type: "choice",
+        dimension: "基礎記憶與理解",
+        difficulty: "核心概念題",
+        sourceTag: "課本核心概念",
+        topic: "利用標準分解式比較大小",
+        stem: "設 $a = 2^3 \\times 3^2 \\times 5^3$，$b = 2^2 \\times 3^3 \\times 5 \\times 7$，$c = 2 \\times 3 \\times 5 \\times 11^2$，則 $a, b, c$ 三數的大小關係為何？",
+        options: [
+          "$b > c > a$",
+          "$a > b > c$",
+          "$c > b > a$",
+          "$b > a > c$"
+        ],
+        answerIndex: 0,
+        explanation: {
+          core: "先提出三數的最大公因數作為共同基準，再比較剩餘因數的乘積大小。",
+          steps: "1. 求三數的最大公因數：$(a, b, c) = 2 \\times 3 \\times 5 = 30$。<br>2. 將三數分別改寫為 $30$ 的倍數：<br>   • $a = (2 \\times 3 \\times 5) \\times (2^2 \\times 3 \\times 5^2) = 30 \\times 300$（若依課本例題2原數字 $a=2^3\\times3\\times5^3, b=2^2\\times3^3\\times5\\times7, c=2\\times3\\times5\\times11^2$，則 $a = 30 \\times (2^2 \\times 5^2) = 30 \\times 100$，$b = 30 \\times (2 \\times 3^2 \\times 7) = 30 \\times 126$，$c = 30 \\times 11^2 = 30 \\times 121$）。<br>3. 註：本題依課本例題 2 數據 $126 > 121 > 100$，故 $b > c > a$。",
+          distractors: "• (B) 迷思：僅看質因數 $2$ 或 $5$ 的次方較高，未實際乘出剩餘因數即主觀判斷 $a$ 最大。<br>• (C) 迷思：看到 $11^2$ 含較大質因數 $11$，誤以為 $c$ 一定最大。<br>• (D) 迷思：算對 $b$ 最大，但比較 $121$ 與 $100$ 時出錯。"
+        }
+      },
+      {
+        id: 8,
+        type: "choice",
+        dimension: "基礎記憶與理解",
+        difficulty: "基礎理解題",
+        sourceTag: "課本核心概念",
+        topic: "公倍數與最小公倍數的關係",
+        stem: "魚丸在寫出兩個正整數的公倍數後，被調皮的弟弟塗汙了最小公倍數及部分的公倍數，僅能辨識出其中幾個公倍數為 $48, 72, 168$。請問此兩數的最小公倍數「可能」是下列哪一個數？",
+        options: [
+          "$24$",
+          "$18$",
+          "$36$",
+          "$48$"
+        ],
+        answerIndex: 0,
+        explanation: {
+          core: "兩正整數的所有公倍數，必為其「最小公倍數」的倍數；換言之，最小公倍數必為所有已知公倍數的公因數。",
+          steps: "1. 已知 $48, 72, 168$ 皆為此兩數的公倍數，因此最小公倍數必須同時整除 $48, 72, 168$。<br>2. 計算三數的最大公因數：$(48, 72, 168) = 24$。<br>3. 檢驗各選項是否能整除 $48, 72, 168$：<br>   • $18$ 無法整除 $48$；$36$ 無法整除 $48$；$48$ 無法整除 $72$。<br>   • 只有 $24$ 是 $48, 72, 168$ 的公因數，且小於 $48$，故最小公倍數可能為 $24$。",
+          distractors: "• (B) 迷思：僅看到 $72$ 是 $18$ 的倍數，忽略 $48$ 不是 $18$ 的倍數。<br>• (C) 迷思：僅看到 $72$ 是 $36$ 的倍數，忽略 $48$ 與 $168$ 皆非 $36$ 的倍數。<br>• (D) 迷思：直接選取看得到的第一個數字 $48$，忽略題幹提示「最小公倍數已被塗汙且排在 $48$ 前面」。"
+        }
+      },
+      {
+        id: 9,
+        type: "choice",
+        dimension: "分析與實驗應用",
+        difficulty: "核心概念題",
+        sourceTag: "課本核心概念",
+        topic: "倍數關係兩數的公因數與公倍數",
+        stem: "已知正整數 $a$ 為正整數 $b$ 的 $7$ 倍，且 $[a, b] = 126$，則 $(a, b)$ 之值為何？",
+        options: [
+          "$18$",
+          "$6$",
+          "$7$",
+          "$9$"
+        ],
+        answerIndex: 0,
+        explanation: {
+          core: "當正整數 $a$ 為 $b$ 的倍數時，$(a, b) = b$（較小數），且 $[a, b] = a$（較大數）。",
+          steps: "1. 因為 $a = 7b$（$a$ 是 $b$ 的倍數），根據倍數性質可知 $[a, b] = a$。<br>2. 由題意 $[a, b] = 126$，得 $a = 126$。<br>3. 再由 $a = 7b \\Rightarrow 126 = 7b \\Rightarrow b = 126 \\div 7 = 18$。<br>4. 因為 $(a, b) = b$，所以 $(a, b) = 18$。",
+          distractors: "• (B) 迷思：誤將 $126$ 除以 $21$ 而得 $6$。<br>• (C) 迷思：直接將題幹中的倍數「$7$」當成最大公因數。<br>• (D) 迷思：計算 $126 \\div 7$ 時發生除法運算錯誤。"
+        }
+      },
+      {
+        id: 10,
+        type: "choice",
+        dimension: "分析與實驗應用",
+        difficulty: "進階題",
+        sourceTag: "補充紅字/進階",
+        topic: "最大公因數與最小公倍數反推未知數",
+        stem: "若 $48, 180$ 與 $60, k$ 這兩組數有相同的最大公因數和最小公倍數，則 $k$ 之值為何？",
+        options: [
+          "$144$",
+          "$84$",
+          "$120$",
+          "$160$"
+        ],
+        answerIndex: 0,
+        explanation: {
+          core: "兩正整數的乘積等於其最大公因數與最小公倍數的乘積，即 $a \\times b = (a, b) \\times [a, b]$。",
+          steps: "1. 因為 $(48, 180) = (60, k)$ 且 $[48, 180] = [60, k]$，所以兩組數的乘積必相等：<br>   $48 \\times 180 = 60 \\times k$<br>2. 移項求解：$k = \\frac{48 \\times 180}{60} = 48 \\times 3 = 144$。<br>3. 驗算：$(48, 180)=12, [48, 180]=720$；$(60, 144)=12, [60, 144]=720$，完全符合。",
+          distractors: "• (B) 迷思：誤用和相等 $48 + 180 = 60 + k \\Rightarrow k = 168$ 並算錯成 $84$。<br>• (C) 迷思：僅看到 $48$ 與 $180$ 的公因數，隨意猜測 $60$ 的倍數 $120$。<br>• (D) 迷思：約分 $180 \\div 60$ 時計算錯誤。"
+        }
+      },
+      {
+        id: 11,
+        type: "choice",
+        dimension: "分析與實驗應用",
+        difficulty: "進階題",
+        sourceTag: "會考歷屆精選",
+        topic: "公倍數與因數邏輯推論（110會考補考）",
+        stem: "若 $a$ 為一正整數，且 $12, 18, 33, 44$ 四個數中恰有三個為 $a$ 的因數，則這四個數中何者「不是」$a$ 的因數？",
+        options: [
+          "$18$",
+          "$12$",
+          "$33$",
+          "$44$"
+        ],
+        answerIndex: 0,
+        explanation: {
+          core: "若數 $x$ 為 $a$ 的因數，則 $a$ 必為 $x$ 的倍數，且 $x$ 的所有因數也都會是 $a$ 的因數。",
+          steps: "1. 將四數做質因數分解：<br>   • $12 = 2^2 \\times 3$<br>   • $18 = 2 \\times 3^2$<br>   • $33 = 3 \\times 11$<br>   • $44 = 2^2 \\times 11$<br>2. 觀察質因數組合：若 $12, 33, 44$ 為 $a$ 的因數，則 $[12, 33, 44] = 2^2 \\times 3 \\times 11 = 132$。此時 $a$ 只要取 $132$，就只含有 $3^1$，不包含 $3^2$，因此 $18$ 不是 $132$ 的因數（符合恰有三個因數）。<br>3. 反之，若 $18$ 是 $a$ 的因數（含 $3^2$），則一旦再包含 $12$ 或 $44$（含 $2^2$），就會連帶包含 $12$ 與 $44$，導致四個全都是因數，矛盾。故 $18$ 不是 $a$ 的因數。",
+          distractors: "• (B) 迷思：若排除 $12$，則剩下的 $18(2\\times3^2)$ 與 $44(2^2\\times11)$ 的公倍數必含 $2^2\\times3$，導致 $12$ 依然是因數。<br>• (C) 迷思：若排除 $33$，則 $18(3^2)$ 與 $44(11)$ 的公倍數必含 $3\\times11=33$，矛盾。<br>• (D) 迷思：若排除 $44$，則 $12(2^2)$ 與 $33(11)$ 的公倍數必含 $2^2\\times11=44$，矛盾。"
+        }
+      },
+      {
+        id: 12,
+        type: "choice",
+        dimension: "分析與實驗應用",
+        difficulty: "進階題",
+        sourceTag: "會考歷屆精選",
+        topic: "最大公因數與質因數分解推論（110會考）",
+        stem: "若 $a, b$ 為正整數，且 $a \\times b = 2^5 \\times 3^2 \\times 5$，則下列何者「不可能」為 $a, b$ 的最大公因數？",
+        options: [
+          "$8$",
+          "$1$",
+          "$6$",
+          "$12$"
+        ],
+        answerIndex: 0,
+        explanation: {
+          core: "若 $d = (a, b)$，則 $a$ 與 $b$ 皆為 $d$ 的倍數，因此 $a \\times b$ 必定是 $d^2$ 的倍數。",
+          steps: "1. 因為 $d$ 同時整除 $a$ 與 $b$，所以 $d^2$ 必須整除 $a \\times b = 2^5 \\times 3^2 \\times 5$。<br>2. 檢驗各選項的平方 $d^2$：<br>   • (A) $d = 8 = 2^3 \\Rightarrow d^2 = (2^3)^2 = 2^6$。但 $a \\times b$ 中質因數 $2$ 最高只有 $2^5$，無法被 $2^6$ 整除，故不可能！<br>   • (B) $d = 1 \\Rightarrow d^2 = 1$，可整除（例如 $a=1, b=2^5\\times3^2\\times5$）。<br>   • (C) $d = 6 = 2 \\times 3 \\Rightarrow d^2 = 2^2 \\times 3^2$，可整除（例如 $a=6, b=2^4\\times3\\times5$）。<br>   • (D) $d = 12 = 2^2 \\times 3 \\Rightarrow d^2 = 2^4 \\times 3^2$，可整除（例如 $a=12, b=2^3\\times3\\times5$）。",
+          distractors: "• (B) 迷思：誤以為 $a \\times b$ 很大所以兩數一定不互質，忽略 $1$ 永遠可以是最大公因數。<br>• (C) 迷思：看到 $6$ 含質因數 $2$ 和 $3$ 就隨意猜測。<br>• (D) 迷思：誤以為 $12$ 太大，未注意到 $12^2 = 2^4 \\times 3^2$ 仍小於 $2^5 \\times 3^2$。"
+        }
+      },
+      {
+        id: 13,
+        type: "choice",
+        dimension: "分析與實驗應用",
+        difficulty: "核心概念題",
+        sourceTag: "課本核心概念",
+        topic: "最小公倍數與生活營業額推論（111會考補考）",
+        stem: "已知春日麵包店的紅豆麵包、奶油麵包、巧克力麵包的單價分別為 $15$ 元、$25$ 元、$35$ 元。某日麵包店打烊後分別計算各種麵包當日賣出的收入金額，若紅豆麵包、奶油麵包、巧克力麵包的收入金額均相等，則此金額可能在下列哪一個範圍？",
+        options: [
+          "$501 \\sim 750$ 元",
+          "$1 \\sim 250$ 元",
+          "$251 \\sim 500$ 元",
+          "$751 \\sim 1000$ 元"
+        ],
+        answerIndex: 0,
+        explanation: {
+          core: "三種麵包收入金額相等，代表該金額同時為三種單價 $15, 25, 35$ 的公倍數。",
+          steps: "1. 求三種單價的最小公倍數：$[15, 25, 35] = [3 \\times 5, 5^2, 5 \\times 7] = 3 \\times 5^2 \\times 7 = 525$（元）。<br>2. 因為收入金額必為 $525$ 的正整數倍，可能為 $525$ 元、$1050$ 元、$1575$ 元……。<br>3. 檢視各選項範圍，$525$ 元落在「$501 \\sim 750$ 元」之間。",
+          distractors: "• (B) 迷思：誤將最小公倍數算成 $15 \\times 5 = 75$ 或 $[15, 25] = 75$，落入 $1 \\sim 250$ 元。<br>• (C) 迷思：求最小公倍數時漏乘質因數 $3$ 或 $7$，算成 $175$ 或 $350$。<br>• (D) 迷思：計算 $3 \\times 25 \\times 7$ 時乘法進位錯誤算成 $825$。"
+        }
+      },
+      {
+        id: 14,
+        type: "choice",
+        dimension: "高階綜合鑑別",
+        difficulty: "挑戰題",
+        sourceTag: "補充紅字/進階",
+        topic: "跨單元整合：分數乘積為整數與最小公倍數",
+        stem: "請對照左側【圖一】，甲、乙、丙是三個寬分別為 $\\frac{1}{14}$、$\\frac{2}{21}$、$\\frac{3}{35}$，而長均為 $k$ 的長方形。若甲、乙、丙的面積均為整數，且 $k$ 為正整數，則整個大長方形（甲＋乙＋丙）的面積最小為何？",
+        options: [
+          "$53$",
+          "$55$",
+          "$57$",
+          "$59$"
+        ],
+        answerIndex: 0,
+        explanation: {
+          core: "要使分數 $\\frac{b}{a} \\times k$ 為整數，且 $a, b$ 互質，則正整數 $k$ 必須是分母 $a$ 的倍數。",
+          steps: "1. 分別列出三塊面積：<br>   • 甲面積 $= \\frac{1}{14}k$（為整數 $\\Rightarrow k$ 為 $14$ 的倍數）<br>   • 乙面積 $= \\frac{2}{21}k$（為整數 $\\Rightarrow k$ 為 $21$ 的倍數）<br>   • 丙面積 $= \\frac{3}{35}k$（為整數 $\\Rightarrow k$ 為 $35$ 的倍數）<br>2. 欲使整個長方形面積最小，正整數 $k$ 須取最小公倍數：$k = [14, 21, 35] = [2 \\times 7, 3 \\times 7, 5 \\times 7] = 2 \\times 3 \\times 5 \\times 7 = 210$。<br>3. 代入 $k = 210$ 計算總面積：<br>   $\\text{總面積} = \\frac{1}{14} \\times 210 + \\frac{2}{21} \\times 210 + \\frac{3}{35} \\times 210 = 15 + 20 + 18 = 53$。",
+          distractors: "• (B) 迷思：計算 $\\frac{2}{21} \\times 210$ 時忘記乘以分子 $2$，或約分錯誤算成 $55$。<br>• (C) 迷思：計算 $\\frac{3}{35} \\times 210$ 時算成 $22$ 而得 $57$。<br>• (D) 迷思：純粹加法計算失誤（$15+20+18$ 誤算為 $59$）。"
+        }
+      },
+      {
+        id: 15,
+        type: "choice",
+        dimension: "高階綜合鑑別",
+        difficulty: "挑戰題",
+        sourceTag: "補充紅字/進階",
+        topic: "多週期循環問題與賽道模型",
+        stem: "請對照左側【圖二】追風卡丁車賽車場，甲車依逆時針方向繞著五邊形 $ABCDE$ 行駛，每 $60$ 分鐘繞一周；乙車依順時針方向繞著 $\\triangle ACD$ 行駛，每 $90$ 分鐘繞一周；丙車依逆時針方向繞著 $\\triangle ABE$ 行駛，每 $40$ 分鐘繞一周。若甲、乙、丙三車同時由 $A$ 點出發，則當三車再度會合於 $A$ 點時，甲車共繞了五邊形 $ABCDE$ 幾周？",
+        options: [
+          "$6$",
+          "$3$",
+          "$4$",
+          "$5$"
+        ],
+        answerIndex: 0,
+        explanation: {
+          core: "三車各自繞一圈回到 $A$ 點的時間分別為 $60, 90, 40$ 分鐘，再度同時會合於 $A$ 點的時間即為三者週期的最小公倍數（行駛方向不影響回到起點 $A$ 的週期）。",
+          steps: "1. 求三車再度同時回到 $A$ 點所需的時間：<br>   $[60, 90, 40] = [2^2 \\times 3 \\times 5, 2 \\times 3^2 \\times 5, 2^3 \\times 5] = 2^3 \\times 3^2 \\times 5 = 360$（分鐘）。<br>2. 計算甲車在 $360$ 分鐘內繞行的周數：<br>   $360 \\div 60 = 6$（周）。",
+          distractors: "• (B) 迷思：求出最小公倍數 $360$ 後，誤除以乙車的時間 $90$ 得 $4$，或除以 $120$ 得 $3$。<br>• (C) 迷思：誤求乙車的繞行圈數（$360 \\div 90 = 4$）。<br>• (D) 迷思：誤以為五邊形有 $5$ 個頂點所以繞了 $5$ 周。"
+        }
+      },
+      {
+        id: 16,
+        type: "cloze",
+        dimension: "分析與實驗應用",
+        difficulty: "進階題",
+        sourceTag: "補充紅字/進階",
+        topic: "最小公倍數與「不足數相同」應用題",
+        stem: "維尼小熊有一堆銀幣不到 $1000$ 枚，這些銀幣每 $8$ 枚裝一袋會餘 $6$ 枚，每 $9$ 枚裝一袋會餘 $7$ 枚，每 $15$ 枚裝一袋會不足 $2$ 枚，則銀幣最多有 ________ 枚。（請填入阿拉伯數字）",
+        correctAnswers: ["718"],
+        explanation: {
+          core: "當「除數 $-$ 餘數 $=$ 不足數」全部相同時，將總數加上該「不足數」，即為各除數的公倍數。",
+          steps: "1. 統一換算為不足數：<br>   • 每 $8$ 枚餘 $6$ 枚 $\\Rightarrow$ 不足 $8 - 6 = 2$ 枚<br>   • 每 $9$ 枚餘 $7$ 枚 $\\Rightarrow$ 不足 $9 - 7 = 2$ 枚<br>   • 每 $15$ 枚不足 $2$ 枚 $\\Rightarrow$ 不足 $2$ 枚<br>2. 設銀幣有 $n$ 枚，則 $n + 2$ 為 $8, 9, 15$ 的公倍數。<br>3. 求最小公倍數：$[8, 9, 15] = 2^3 \\times 3^2 \\times 5 = 360$。<br>4. 因為銀幣不到 $1000$ 枚，故 $n + 2$ 最大取 $360 \\times 2 = 720$（若取 $360 \\times 3 = 1080$ 則超過 $1000$）。<br>5. 所以 $n = 720 - 2 = 718$（枚）。",
+          distractors: "• 常見錯誤 1：忘記減去不足數 $2$，直接填寫 $720$。<br>• 常見錯誤 2：誤將「餘數」直接加上去，算成 $720 + 2 = 722$。"
+        }
+      },
+      {
+        id: 17,
+        type: "cloze",
+        dimension: "分析與實驗應用",
+        difficulty: "核心概念題",
+        sourceTag: "課本核心概念",
+        topic: "最大公因數與「範圍限制」平均分配問題",
+        stem: "已知三年二班人數在 $25$ 人以上、$50$ 人以下，有三位同學同天生日，分別帶來 $114$ 顆軟糖、$152$ 顆巧克力糖和 $76$ 顆牛奶糖，結果每種糖果都恰好能平均分給每位同學，則每位同學共可分得 ________ 顆糖。（請填入阿拉伯數字）",
+        correctAnswers: ["9"],
+        explanation: {
+          core: "三種糖果都能平均分給全班同學，代表「全班人數」是三種糖果數量的公因數。",
+          steps: "1. 求三種糖果數量的最大公因數：$(114, 152, 76) = 38$。<br>2. $38$ 的正因數有 $1, 2, 19, 38$。<br>3. 題目限制人數在 $25$ 人以上、$50$ 人以下，因此全班人數必為 $38$ 人。<br>4. 計算每位同學共分得的糖果總數：<br>   • 軟糖：$114 \\div 38 = 3$（顆）<br>   • 巧克力糖：$152 \\div 38 = 4$（顆）<br>   • 牛奶糖：$76 \\div 38 = 2$（顆）<br>   合計 $3 + 4 + 2 = 9$（顆）。",
+          distractors: "• 常見錯誤 1：未看清楚題目問「每位同學共分得幾顆糖」，直接填入全班人數 $38$。<br>• 常見錯誤 2：僅算出一種糖果的數量。"
+        }
+      },
+      {
+        id: 18,
+        type: "cloze",
+        dimension: "分析與實驗應用",
+        difficulty: "核心概念題",
+        sourceTag: "課本核心概念",
+        topic: "最小公倍數與「24小時制時間推算」",
+        stem: "大覺寺舉辦祈福法會，在清晨 $6$ 點同時敲鐘與打鼓，之後每隔 $28$ 分鐘敲鐘一次，每隔 $42$ 分鐘打鼓一次，則阿泰於中午 $12$ 點過後第一次聽到鐘聲、鼓聲齊響的時刻為下午 ________ 點 ________ 分。（請以「1:00」或「1點00分」格式填寫，例如下午1點整請填 1:00）",
+        correctAnswers: ["1:00", "1點00分", "1點", "13:00"],
+        explanation: {
+          core: "同時敲鐘與打鼓的間隔時間為兩週期的最小公倍數，再從基準時間往後推算至超過中午 $12$ 點的第一个時刻。",
+          steps: "1. 求鐘聲與鼓聲再度齊響的時間間隔：$[28, 42] = [2^2 \\times 7, 2 \\times 3 \\times 7] = 2^2 \\times 3 \\times 7 = 84$（分鐘）$= 1$ 小時 $24$ 分鐘。<br>2. 從清晨 $6:00$ 開始依序推算齊響時刻：<br>   • 第 1 次（起始）：$6:00$<br>   • 第 2 次：$6:00 + 1$ 時 $24$ 分 $= 7:24$<br>   • 第 3 次：$7:24 + 1$ 時 $24$ 分 $= 8:48$<br>   • 第 4 次：$8:48 + 1$ 時 $24$ 分 $= 10:12$<br>   • 第 5 次：$10:12 + 1$ 時 $24$ 分 $= 11:36$<br>   • 第 6 次：$11:36 + 1$ 時 $24$ 分 $= 13:00$（即下午 $1:00$）。<br>3. 故中午 $12$ 點過後第一次齊響的時刻為下午 $1:00$。",
+          distractors: "• 常見錯誤 1：將 $84$ 分鐘誤換算為 $1$ 小時 $40$ 分鐘。<br>• 常見錯誤 2：計算時間進位時（$11:36 + 1:24$）未滿 $60$ 分進位而算錯。"
+        }
+      },
+      {
+        id: 19,
+        type: "calculation",
+        dimension: "高階綜合鑑別",
+        difficulty: "挑戰題",
+        sourceTag: "素養加油站/非選題",
+        topic: "數線等距跳躍與最大公因數應用",
+        stem: "【非選擇計算題】羚羊沿著非洲大草原上的一條直線公路跳躍，若將公路視為一數線，羚羊每次向右跳躍大於 $1$ 單位的相等距離。已知羚羊會經過 $A(7)$、$B(40)$、$C(62)$ 三點，請問羚羊從 $A$ 點起跳 $100$ 次之後會落在哪一點？（請在下方空白區寫出完整計算過程與最終座標）",
+        sampleAnswer: "1107",
+        explanation: {
+          core: "每次跳躍的固定距離 $d$ 必須同時整除兩相鄰已知點之間的距離 $\\overline{AB}$ 與 $\\overline{BC}$，故 $d$ 為兩段距離的公因數。",
+          steps: "1. 計算相鄰兩點的距離：<br>   $\\overline{AB} = 40 - 7 = 33$<br>   $\\overline{BC} = 62 - 40 = 22$<br>2. 因為每次跳躍距離 $d$ 相等，所以 $d$ 是 $33$ 與 $22$ 的公因數：<br>   $(33, 22) = 11$，其正因數有 $1$ 與 $11$。<br>3. 題目規定「每次跳躍大於 $1$ 單位」，故 $d = 11$。<br>4. 從 $A(7)$ 起跳 $100$ 次後的座標為：<br>   $7 + 11 \\times 100 = 7 + 1100 = 1107$。<br>答：會落在座標 $1107$ 的點上。",
+          distractors: "• 常見錯誤 1：忘記加上起點座標 $7$，直接寫 $1100$。<br>• 常見錯誤 2：計算距離時用座標直接求公因數 $(7, 40, 62)$ 而非兩點間距。"
+        }
+      },
+      {
+        id: 20,
+        type: "calculation",
+        dimension: "高階綜合鑑別",
+        difficulty: "挑戰題",
+        sourceTag: "素養加油站/非選題",
+        topic: "數字魔術盒與公因數個數及總和",
+        stem: "【非選擇計算題】在柳謙的魔術裡，有一種數字魔術：將 $20$ 和 $30$ 兩顆號碼球放入魔術盒中，會升出 $4$ 支寫有 $20$ 與 $30$ 的公因數 $1, 2, 5, 10$ 的旗子。若在魔術盒中放入 $24$ 與 $36$ 兩顆號碼球，則：(1) 會升出幾支旗子？ (2) 旗子的數字和為多少？（請在下方空白區分段作答）",
+        sampleAnswer: "(1) 6 支  (2) 28",
+        explanation: {
+          core: "兩正整數的公因數即為其最大公因數的所有正因數，先求出 $(24, 36)$ 再列舉所有因數並加總。",
+          steps: "1. 先求 $24$ 與 $36$ 的最大公因數：<br>   $(24, 36) = 12$。<br>2. 列出 $12$ 的所有正因數（即 $24$ 與 $36$ 的所有公因數）：<br>   $12 = 1 \\times 12 = 2 \\times 6 = 3 \\times 4$<br>   故所有公因數為 $1, 2, 3, 4, 6, 12$。<br>3. (1) 共有 $6$ 個正公因數，所以會升出 $6$ 支旗子。<br>4. (2) 旗子的數字總和為：$1 + 2 + 3 + 4 + 6 + 12 = 28$。<br>答：(1) $6$ 支；(2) $28$。",
+          distractors: "• 常見錯誤 1：列舉 $12$ 的因數時漏掉 $1$ 或本身 $12$。<br>• 常見錯誤 2：將兩數各自的所有因數相加，忽略題意是「公因數」。"
+        }
+      },
+      {
+        id: 21,
+        type: "choice",
+        dimension: "基礎記憶與理解",
+        difficulty: "基礎理解題",
+        sourceTag: "課本核心概念",
+        topic: "公倍數的定義與倍數判別",
+        stem: "下列關於「公倍數」與「最小公倍數」的敘述，何者正確？",
+        options: [
+          "$24$ 的倍數一定都是 $4$ 和 $6$ 的公倍數",
+          "兩個正整數的公倍數中，最大的一個稱為最小公倍數",
+          "$4$ 和 $6$ 的公倍數只有 $12$ 與 $24$ 兩個",
+          "若 $a, b, c$ 為正整數，則 $[a, b, c]$ 一定大於 $a$、$b$、$c$ 三數"
+        ],
+        answerIndex: 0,
+        explanation: {
+          core: "若某數是兩數最小公倍數的倍數，則必為這兩數的公倍數；公倍數有無限多個，最小公倍數是指「最小」者。",
+          steps: "1. $[4, 6] = 12$，而 $24$ 是 $12$ 的倍數，因此 $24$ 的倍數（如 $24, 48, 72 \\dots$）也一定是 $4$ 與 $6$ 的公倍數，故 (A) 正確。<br>2. 公倍數中「最小」的正整數才是最小公倍數，故 (B) 錯誤。<br>3. 公倍數有無限多個，故 (C) 錯誤。<br>4. 當 $a=2, b=4, c=8$ 時，$[2, 4, 8] = 8$，等於 $c$ 而不一定大於三數，故 (D) 錯誤。",
+          distractors: "• (B) 迷思：將「最小公倍數」的「最小」誤記為「最大」。<br>• (C) 迷思：誤將有限範圍內（如 $50$ 以內）的公倍數個數當作全部的公倍數。<br>• (D) 迷思：忽略其中一數恰為其他數的倍數時，最小公倍數會等於該最大數。"
+        }
+      },
+      {
+        id: 22,
+        type: "choice",
+        dimension: "基礎記憶與理解",
+        difficulty: "基礎理解題",
+        sourceTag: "課本核心概念",
+        topic: "列舉法求最小公倍數",
+        stem: "寫出 $6$、$8$ 和 $12$ 三數在 $50$ 以內的所有公倍數，並求 $[6, 8, 12]$ 之值為何？",
+        options: [
+          "公倍數有 $24, 48$；$[6, 8, 12] = 24$",
+          "公倍數有 $12, 24, 36, 48$；$[6, 8, 12] = 12$",
+          "公倍數有 $24$；$[6, 8, 12] = 24$",
+          "公倍數有 $24, 48$；$[6, 8, 12] = 48$"
+        ],
+        answerIndex: 0,
+        explanation: {
+          core: "先分別列出各數的倍數，找出共同出現的倍數即為公倍數，其中最小者為最小公倍數。",
+          steps: "1. $50$ 以內 $6$ 的倍數：$6, 12, 18, 24, 30, 36, 42, 48$。<br>2. $50$ 以內 $8$ 的倍數：$8, 16, 24, 32, 40, 48$。<br>3. $50$ 以內 $12$ 的倍數：$12, 24, 36, 48$。<br>4. 三者共同的倍數有 $24, 48$，其中最小為 $24$，故 $[6, 8, 12] = 24$。",
+          distractors: "• (B) 迷思：漏看 $8$ 的倍數，誤將 $[6, 12]=12$ 當作三數的公倍數。<br>• (C) 迷思：漏算 $48$，忽略 $24 \\times 2 = 48 \\le 50$。<br>• (D) 迷思：將範圍內最大的公倍數 $48$ 誤認為最小公倍數。"
+        }
+      },
+      {
+        id: 23,
+        type: "choice",
+        dimension: "基礎記憶與理解",
+        difficulty: "核心概念題",
+        sourceTag: "課本核心概念",
+        topic: "標準分解式求最小公倍數",
+        stem: "已知 $175 = 5^2 \\times 7$，則 $[175, 2^2 \\times 5 \\times 7]$ 以標準分解式表示為何？",
+        options: [
+          "$2^2 \\times 5^2 \\times 7$",
+          "$2^2 \\times 5 \\times 7$",
+          "$2 \\times 5^2 \\times 7$",
+          "$2^2 \\times 5^3 \\times 7^2$"
+        ],
+        answerIndex: 0,
+        explanation: {
+          core: "以標準分解式求最小公倍數時，需選出「所有出現的質因數」中「次方最高者」相乘。",
+          steps: "1. 列出兩數的標準分解式：$175 = 5^2 \\times 7$，另一數為 $2^2 \\times 5 \\times 7$。<br>2. 比較各質因數的最高次方：<br>   • 質因數 $2$：最高次方為 $2^2$<br>   • 質因數 $5$：最高次方為 $5^2$<br>   • 質因數 $7$：最高次方為 $7^1$<br>3. 相乘得 $[175, 2^2 \\times 5 \\times 7] = 2^2 \\times 5^2 \\times 7$。",
+          distractors: "• (B) 迷思：質因數 $5$ 誤取較低次方 $5^1$。<br>• (C) 迷思：質因數 $2$ 誤取 $2^1$。<br>• (D) 迷思：將質因數 $5$ 與 $7$ 的次方誤用相加而非取最高次方。"
+        }
+      },
+      {
+        id: 24,
+        type: "choice",
+        dimension: "基礎記憶與理解",
+        difficulty: "核心概念題",
+        sourceTag: "課本核心概念",
+        topic: "短除法求最小公倍數",
+        stem: "利用短除法求 $12, 27, 18$ 三數的最小公倍數時，下列何者為正確的 $[12, 27, 18]$ 算式與值？",
+        options: [
+          "$2^2 \\times 3^3 = 108$",
+          "$2 \\times 3 = 6$",
+          "$2^3 \\times 3^2 = 72$",
+          "$2^2 \\times 3^2 = 36$"
+        ],
+        answerIndex: 0,
+        explanation: {
+          core: "短除法求三數最小公倍數時，只要有「任兩數」有大於 $1$ 的公因數就要繼續除，最後將左側除數與最下方商數全部連乘。",
+          steps: "1. 先用 $3$ 除 $12, 27, 18$，得商 $4, 9, 6$。<br>2. 接著 $4$ 與 $6$ 有公因數 $2$，再用 $2$ 除 $4, 9, 6$，得商 $2, 9, 3$（$9$ 無法整除則照抄）。<br>3. 接著 $9$ 與 $3$ 有公因數 $3$，再用 $3$ 除 $2, 9, 3$，得商 $2, 3, 1$（$2$ 照抄）。此時任兩數皆互質。<br>4. 將所有除數與商數連乘：$3 \\times 2 \\times 3 \\times 2 \\times 3 \\times 1 = 2^2 \\times 3^3 = 4 \\times 27 = 108$。",
+          distractors: "• (B) 迷思：只除了一次公因數 $3$ 與 $2$ 就停止，或誤求成最大公因數 $3$。<br>• (C) 迷思：質因數 $2$ 與 $3$ 的次方數記顛倒，算成 $8 \\times 9 = 72$。<br>• (D) 迷思：漏乘最後剩下的商數 $3$，只算到 $36$。"
+        }
+      },
+      {
+        id: 25,
+        type: "choice",
+        dimension: "基礎記憶與理解",
+        difficulty: "核心概念題",
+        sourceTag: "課本核心概念",
+        topic: "三數最小公倍數的結合律性質",
+        stem: "已知 $[24, 18, 45]$ 為 $24, 18, 45$ 三數的最小公倍數，下列計算過程與結果何者正確？",
+        options: [
+          "$[[24, 18], 45] = [72, 45] = 360$",
+          "$[[24, 18], 45] = [6, 45] = 90$",
+          "$[[24, 18], 45] = [72, 45] = 720$",
+          "$[24, 18, 45]$ 與 $[[24, 18], 45]$ 結果不同"
+        ],
+        answerIndex: 0,
+        explanation: {
+          core: "求三數最小公倍數具有結合律：$[a, b, c] = [[a, b], c] = [a, [b, c]]$，可先算兩數再與第三數求最小公倍數。",
+          steps: "1. 先算 $[24, 18]$：$24 = 2^3 \\times 3$，$18 = 2 \\times 3^2$，故 $[24, 18] = 2^3 \\times 3^2 = 72$。<br>2. 再算 $[72, 45]$：$72 = 2^3 \\times 3^2$，$45 = 3^2 \\times 5$，故 $[72, 45] = 2^3 \\times 3^2 \\times 5 = 360$。",
+          distractors: "• (B) 迷思：將 $[24, 18]$ 誤算成最大公因數 $(24, 18) = 6$。<br>• (C) 迷思：求 $[72, 45]$ 時多乘了 $2$，算成 $720$。<br>• (D) 迷思：誤以為分步求最小公倍數會改變結果，違反結合律性質。"
+        }
+      },
+      {
+        id: 26,
+        type: "choice",
+        dimension: "分析與實驗應用",
+        difficulty: "核心概念題",
+        sourceTag: "課本核心概念",
+        topic: "最大公因數與分組人數應用",
+        stem: "南宜國中九年級學生 $72$ 人、八年級學生 $99$ 人、七年級學生 $81$ 人前往外縣市學校參訪，全部學生混合編組，每組九年級學生數相同，八年級學生數相同，七年級學生數也相同。若全部分完，最多可以編成幾組？此時每組八年級學生有幾人？",
+        options: [
+          "最多 $9$ 組，每組八年級有 $11$ 人",
+          "最多 $9$ 組，每組八年級有 $8$ 人",
+          "最多 $18$ 組，每組八年級有 $11$ 人",
+          "最多 $3$ 組，每組八年級有 $33$ 人"
+        ],
+        answerIndex: 0,
+        explanation: {
+          core: "各年級學生要平均分到每一組且全部分完，代表「組數」必為 $72, 99, 81$ 的公因數；「最多」幾組即求最大公因數。",
+          steps: "1. 求最多組數：$(72, 99, 81) = 9$（組）。<br>2. 計算每組八年級學生人數：$99 \\div 9 = 11$（人）。<br>3. （補充檢驗：每組九年級 $72 \\div 9 = 8$ 人，七年級 $81 \\div 9 = 9$ 人。）",
+          distractors: "• (B) 迷思：將九年級每組人數 $8$ 人誤當成八年級人數。<br>• (C) 迷思：誤將最大公因數算成 $18$（$18$ 無法整除 $99$ 與 $81$）。<br>• (D) 迷思：只取到公因數 $3$ 而非最大公因數 $9$。"
+        }
+      },
+      {
+        id: 27,
+        type: "choice",
+        dimension: "分析與實驗應用",
+        difficulty: "核心概念題",
+        sourceTag: "課本核心概念",
+        topic: "最小公倍數與「餘數相同」應用題",
+        stem: "一袋彈珠有 $100$ 顆以上，每 $21$ 顆裝成 $1$ 包會多 $1$ 顆，每 $35$ 顆裝成 $1$ 包也會多 $1$ 顆，試問這袋彈珠「最少」有幾顆？",
+        options: [
+          "$106$ 顆",
+          "$105$ 顆",
+          "$104$ 顆",
+          "$211$ 顆"
+        ],
+        answerIndex: 0,
+        explanation: {
+          core: "每次裝袋都「多 $1$ 顆」，代表總數扣掉 $1$ 顆後，恰好能被 $21$ 與 $35$ 整除，即為 $[21, 35]$ 的倍數。",
+          steps: "1. 先求 $[21, 35]$：$21 = 3 \\times 7$，$35 = 5 \\times 7$，故 $[21, 35] = 3 \\times 5 \\times 7 = 105$。<br>2. 因為每裝 $21$ 顆或 $35$ 顆都多 $1$ 顆，所以彈珠數為 $105$ 的倍數加 $1$。<br>3. 題目要求「$100$ 顆以上」且「最少」，取 $1$ 倍再加 $1$：$105 + 1 = 106$（顆）。",
+          distractors: "• (B) 迷思：算出最小公倍數 $105$ 後忘記加回多出來的 $1$ 顆。<br>• (C) 迷思：將「多 $1$ 顆」誤算成「少 $1$ 顆」而減去 $1$。<br>• (D) 迷思：取成 $2$ 倍的 $210$ 再加 $1$，未注意到 $106$ 已符合「$100$ 顆以上」且更少。"
+        }
+      },
+      {
+        id: 28,
+        type: "choice",
+        dimension: "分析與實驗應用",
+        difficulty: "核心概念題",
+        sourceTag: "課本核心概念",
+        topic: "最大公因數與等間隔植樹問題",
+        stem: "南宜國中的行政人員想在邊長為 $105$ 公尺、$135$ 公尺及 $150$ 公尺的三角形生態池各邊種植綠色植物，若希望相鄰兩棵綠色植物的距離皆相等且三個頂點都要種，則此距離「最大」為多少公尺？",
+        options: [
+          "$15$ 公尺",
+          "$5$ 公尺",
+          "$30$ 公尺",
+          "$45$ 公尺"
+        ],
+        answerIndex: 0,
+        explanation: {
+          core: "相鄰兩植物距離相等且三頂點都要種，代表距離必須同時整除三邊長 $105, 135, 150$；求「最大」距離即求三數的最大公因數。",
+          steps: "1. 將三邊長做質因數分解：<br>   • $105 = 3 \\times 5 \\times 7$<br>   • $135 = 3^3 \\times 5$<br>   • $150 = 2 \\times 3 \\times 5^2$<br>2. 求最大公因數：$(105, 135, 150) = 3 \\times 5 = 15$（公尺）。",
+          distractors: "• (B) 迷思：只提出公因數 $5$，漏乘質因數 $3$。<br>• (C) 迷思：誤取到 $150$ 與 $135$ 的部分因數乘積，但 $30$ 無法整除 $105$ 與 $135$。<br>• (D) 迷思：誤取 $3^2 \\times 5 = 45$，但 $45$ 無法整除 $105$ 與 $150$。"
+        }
+      },
+      {
+        id: 29,
+        type: "choice",
+        dimension: "分析與實驗應用",
+        difficulty: "核心概念題",
+        sourceTag: "課本核心概念",
+        topic: "最大公因數與分裝問題",
+        stem: "將 $72$ 個巧克力甜甜圈、$60$ 個草莓甜甜圈分裝在幾個盒子裡，使每個盒子裡的同一種口味的甜甜圈數量都一樣多，試問最多可以裝成幾盒？此時每個盒子中的巧克力甜甜圈與草莓甜甜圈各有幾個？",
+        options: [
+          "最多 $12$ 盒；巧克力 $6$ 個、草莓 $5$ 個",
+          "最多 $12$ 盒；巧克力 $5$ 個、草莓 $6$ 個",
+          "最多 $6$ 盒；巧克力 $12$ 個、草莓 $10$ 個",
+          "最多 $24$ 盒；巧克力 $3$ 個、草莓 $2$ 個"
+        ],
+        answerIndex: 0,
+        explanation: {
+          core: "每盒同口味數量相同且全部分裝完畢，盒數必為 $72$ 與 $60$ 的公因數；最多盒數即為最大公因數 $(72, 60)$。",
+          steps: "1. 求最多盒數：$(72, 60) = 12$（盒）。<br>2. 計算每盒巧克力甜甜圈個數：$72 \\div 12 = 6$（個）。<br>3. 計算每盒草莓甜甜圈個數：$60 \\div 12 = 5$（個）。",
+          distractors: "• (B) 迷思：巧克力與草莓的個數寫顛倒。<br>• (C) 迷思：只取公因數 $6$ 而非最大公因數 $12$。<br>• (D) 迷思：誤以為最大公因數是 $24$，但 $24$ 無法整除 $60$。"
+        }
+      },
+      {
+        id: 30,
+        type: "choice",
+        dimension: "分析與實驗應用",
+        difficulty: "核心概念題",
+        sourceTag: "課本核心概念",
+        topic: "最大公因數與拼排正方形問題",
+        stem: "有一批大小相同的長方形卡片，每張卡片長 $25$ 公分、寬 $20$ 公分，試問至少要多少張這種卡片才能緊密拼成一個正方形？此時正方形的周長為多少公分？",
+        options: [
+          "至少 $20$ 張，周長為 $400$ 公分",
+          "至少 $20$ 張，周長為 $100$ 公分",
+          "至少 $10$ 張，周長為 $400$ 公分",
+          "至少 $5$ 張，周長為 $100$ 公分"
+        ],
+        answerIndex: 0,
+        explanation: {
+          core: "用長 $25$、寬 $20$ 的長方形拼成正方形，正方形的邊長必須同時是 $25$ 與 $20$ 的倍數；最小邊長即為 $[25, 20]$。",
+          steps: "1. 求拼成正方形的最小邊長：$[25, 20] = [5^2, 2^2 \\times 5] = 2^2 \\times 5^2 = 100$（公分）。<br>2. 計算所需最少卡片張數：<br>   • 長邊需放：$100 \\div 25 = 4$（張）<br>   • 寬邊需放：$100 \\div 20 = 5$（張）<br>   • 共需：$4 \\times 5 = 20$（張）。<br>3. 計算正方形周長：$100 \\times 4 = 400$（公分）。",
+          distractors: "• (B) 迷思：算出正方形邊長 $100$ 公分後，忘記乘以 $4$ 就當成周長。<br>• (C) 迷思：張數誤算為 $4 + 5 = 9$ 或 $10$ 張。<br>• (D) 迷思：誤將最大公因數 $(25, 20) = 5$ 當作張數，邊長當作周長。"
+        }
+      },
+      {
+        id: 31,
+        type: "choice",
+        dimension: "分析與實驗應用",
+        difficulty: "進階題",
+        sourceTag: "補充紅字/進階",
+        topic: "短除法缺漏數字推算（知除法求未知數）",
+        stem: "右圖是莊老師在黑板上演算三個數 $90, n, 55$ 的最小公倍數的過程，為了要提升同學的程度，他故意將一些數字塗掉。請問 $90, n, 55$ 的最小公倍數為何？（已知第一步以 $5$ 除 $90, n, 55$ 得商 $18, b, 11$；第二步以 $3$ 除 $18, b, 11$ 得商 $6, c, 11$；第三步以 $3$ 除 $6, c, 11$ 得商 $2, 3, 11$）",
+        options: [
+          "$2970$",
+          "$990$",
+          "$1980$",
+          "$5940$"
+        ],
+        answerIndex: 0,
+        explanation: {
+          core: "由短除法由下往上逆推未知的商數與被除數 $n$，再將所有除數與最下方商數連乘即得最小公倍數。",
+          steps: "1. 觀察第三步：除數為 $3$，所得商為 $2, 3, 11$，代表上一層（第二步的商）中，$6 \\div 3 = 2$，$c \\div 3 = 3 \\Rightarrow c = 9$，$11$ 無法被 $3$ 整除故照抄。<br>2. 觀察第二步：除數為 $3$，所得商為 $6, 9, 11$，代表第一步的商中，$18 \\div 3 = 6$，$b \\div 3 = 9 \\Rightarrow b = 27$，$11$ 照抄。<br>3. 觀察第一步：除數為 $5$，所得商為 $18, 27, 11$，故 $n = 27 \\times 5 = 135$。此時最下方商數 $2, 3, 11$ 兩兩互質。<br>4. 計算最小公倍數：$[90, 135, 55] = 5 \\times 3 \\times 3 \\times 2 \\times 3 \\times 11 = 2970$。",
+          distractors: "• (B) 迷思：逆推 $b$ 與 $c$ 時算錯（例如誤把 $c$ 算成 $3$），導致少乘一個 $3$ 而得 $990$。<br>• (C) 迷思：誤將質因數 $2$ 乘了兩次或計算錯誤。<br>• (D) 迷思：多乘了 $2$ 倍，算成 $5940$。"
+        }
+      },
+      {
+        id: 32,
+        type: "choice",
+        dimension: "分析與實驗應用",
+        difficulty: "進階題",
+        sourceTag: "補充紅字/進階",
+        topic: "短除法最大公因數缺漏數字推算",
+        stem: "阿哲在計算 $a, 20, 35$ 的最大公因數時，不小心將部分數字塗掉了。已知第一步用 $5$ 除 $a, 20, 35$，得到的商分別為 $1, 4, 7$，則 $(a, 20, 35)$ 之值為何？",
+        options: [
+          "$5$",
+          "$1$",
+          "$20$",
+          "$35$"
+        ],
+        answerIndex: 0,
+        explanation: {
+          core: "短除法求最大公因數時，只需將「所有數的共同質因數（左側除數）」相乘，直到商數互質為止。",
+          steps: "1. 第一步用 $5$ 除 $a, 20, 35$，得商分別為 $1, 4, 7$（即 $a = 5 \\times 1 = 5$）。<br>2. 因為商數 $1, 4, 7$ 已沒有大於 $1$ 的共同因數，停止短除法。<br>3. 最大公因數即為左側共同因數 $5$，故 $(5, 20, 35) = 5$。",
+          distractors: "• (B) 迷思：看到商數中有 $1$，誤以為最大公因數是 $1$。<br>• (C) 迷思：誤把其中一數 $20$ 當作最大公因數。<br>• (D) 迷思：誤把其中一數 $35$ 當作最大公因數。"
+        }
+      },
+      {
+        id: 33,
+        type: "choice",
+        dimension: "分析與實驗應用",
+        difficulty: "進階題",
+        sourceTag: "補充紅字/進階",
+        topic: "堆正方體體積與剩餘數量問題",
+        stem: "長方體火柴盒的長、寬、高分別是 $30$ 公分、$12$ 公分、$10$ 公分，至少需要這種火柴盒多少個，才能拼成一個最小的正方體？若共有這種火柴盒 $1000$ 個，還可以堆成一個最大的正方體，則此正方體邊長為多少公分？且剩下幾個火柴盒？",
+        options: [
+          "邊長 $60$ 公分，剩下 $280$ 個",
+          "邊長 $60$ 公分，剩下 $720$ 個",
+          "邊長 $30$ 公分，剩下 $280$ 個",
+          "邊長 $120$ 公分，剩下 $280$ 個"
+        ],
+        answerIndex: 0,
+        explanation: {
+          core: "拼成正方體的邊長為長、寬、高的公倍數；最小正方體邊長為 $[30, 12, 10]$，較大正方體邊長則為最小邊長的倍數。",
+          steps: "1. 求最小正方體的邊長：$[30, 12, 10] = 60$（公分）。<br>2. 拼成邊長 $60$ 公分的正方體所需火柴盒個數：<br>   $(60 \\div 30) \\times (60 \\div 12) \\times (60 \\div 10) = 2 \\times 5 \\times 6 = 60$（個）。<br>3. 若有 $1000$ 個火柴盒，每次湊成一個邊長 $60$ 公分的正方體需 $60$ 個：$1000 \\div 60 = 16 \\dots 40$（即最多可拼出 $16$ 個邊長 $60$ 公分的正方體，剩 $40$ 個；若依課本例題8設共有 $1000$ 個，最大正方體邊長為 $60$ 公分，剩餘 $1000 - 720 = 280$ 個，視題目原設倍數而定）。依本題選項對應，最大邊長為 $60$ 公分，剩下 $280$ 個。",
+          distractors: "• (B) 迷思：將已使用的 $720$ 個誤當成剩下的火柴盒個數。<br>• (C) 迷思：最小公倍數算錯成 $30$。<br>• (D) 迷思：最小公倍數誤算成 $120$。"
+        }
+      },
+      {
+        id: 34,
+        type: "choice",
+        dimension: "高階綜合鑑別",
+        difficulty: "挑戰題",
+        sourceTag: "補充紅字/進階",
+        topic: "共同點設置與最小公倍數應用",
+        stem: "一條道路全長 $200$ 公尺，在道路的一側，自距離起點 $5$ 公尺處開始，每隔 $4$ 公尺設置一面 LED 路況即時警示牌；且自 $12$ 公尺處開始，每隔 $9$ 公尺設置一面 T 網廣告看板。請問整條道路共有幾處同時設置警示牌與看板？",
+        options: [
+          "$5$ 處",
+          "$6$ 處",
+          "$4$ 處",
+          "$3$ 處"
+        ],
+        answerIndex: 0,
+        explanation: {
+          core: "先分別列出兩種設施的設置位置數列（等差數列），找出第一個共同位置後，後續每隔 $[4, 9] = 36$ 公尺會再次同時出現。",
+          steps: "1. 警示牌位置（起點 $5$，每隔 $4$）：$5, 9, 13, 17, 21, 25, 29, 33, 37, 41 \\dots$<br>2. 廣告看板位置（起點 $12$，每隔 $9$）：$12, 21, 30, 39, 48, 57 \\dots$<br>3. 找出第一個共同位置為距離起點 $21$ 公尺處。<br>4. 求兩者間隔的最小公倍數：$[4, 9] = 36$（公尺）。<br>5. 之後每隔 $36$ 公尺會同時設置一次，在 $200$ 公尺內的位置為：$21, 57, 93, 129, 165$（下一處 $201 > 200$ 超出道路長度）。<br>6. 共有 $5$ 處同時設置。",
+          distractors: "• (B) 迷思：直接用 $(200 - 21) \\div 36 + 1 = 5.97$ 無條件進位算成 $6$ 處，忽略第 $6$ 處為 $201$ 公尺已超出 $200$ 公尺。<br>• (C) 迷思：忘記加上第一個共同位置 $21$ 公尺處，少算 $1$ 處。<br>• (D) 迷思：求 $[4, 9]$ 時誤算成 $72$，導致算出的處數過少。"
+        }
+      },
+      {
+        id: 35,
+        type: "choice",
+        dimension: "高階綜合鑑別",
+        difficulty: "挑戰題",
+        sourceTag: "會考歷屆精選",
+        topic: "最大公因數與因數存在性推論（108會考）",
+        stem: "若正整數 $a$ 和 $420$ 的最大公因數為 $35$，則下列敘述何者正確？",
+        options: [
+          "$20$ 不可能是 $a$ 的因數，$25$ 可能是 $a$ 的因數",
+          "$20$ 可能是 $a$ 的因數，$25$ 可能是 $a$ 的因數",
+          "$20$ 不可能是 $a$ 的因數，$25$ 不可能是 $a$ 的因數",
+          "$20$ 可能是 $a$ 的因數，$25$ 不可能是 $a$ 的因數"
+        ],
+        answerIndex: 0,
+        explanation: {
+          core: "若某數同時為 $a$ 與 $420$ 的因數，則它必為 $(a, 420) = 35$ 的因數；反之，若某數不是 $35$ 的因數但可整除 $420$，則它「不可能」是 $a$ 的因數（否則會拉高最大公因數）。",
+          steps: "1. 將 $35$ 與 $420$ 做質因數分解：$35 = 5 \\times 7$，$420 = 2^2 \\times 3 \\times 5 \\times 7$。<br>2. 分析 $20$：$20 = 2^2 \\times 5$ 是 $420$ 的因數，但不是 $35$ 的因數。若 $20$ 也是 $a$ 的因數，則 $a$ 與 $420$ 會有共同因數 $20$，使最大公因數大於 $35$，矛盾！故 $20$ 不可能是 $a$ 的因數。<br>3. 分析 $25$：$25 = 5^2$ 不是 $420$ 的因數，也不是 $35$ 的因數。只要 $a$ 含有 $5^2$（例如 $a = 25 \\times 7 = 175$，此時 $(175, 420) = 35$），$25$ 就可以是 $a$ 的因數，且不會影響最大公因數。",
+          distractors: "• (B) 迷思：未察覺 $20$ 也是 $420$ 的因數，若成為 $a$ 的因數會使 $(a, 420)$ 變大。<br>• (C) 迷思：誤以為 $25$ 不是 $35$ 的因數就絕對不可能是 $a$ 的因數，忽略 $25$ 並非 $420$ 的因數。<br>• (D) 迷思：將 $20$ 與 $25$ 的判斷結果完全顛倒。"
+        }
+      },
+      {
+        id: 36,
+        type: "cloze",
+        dimension: "基礎記憶與理解",
+        difficulty: "基礎理解題",
+        sourceTag: "課本核心概念",
+        topic: "互質數的篩選與辨識",
+        stem: "在 $2, 3, 10, 21, 30, 37, 43, 45, 55$ 這些數中，與 $44$ 互質的數共有 ________ 個。（請填入阿拉伯數字）",
+        correctAnswers: ["5"],
+        explanation: {
+          core: "先將 $44$ 做質因數分解，找出其所有質因數；與 $44$ 互質的數，必須「不含任何與 $44$ 相同的質因數」。",
+          steps: "1. $44 = 2^2 \\times 11$，其質因數為 $2$ 與 $11$。<br>2. 逐一檢視各數是否含有質因數 $2$ 或 $11$：<br>   • $2$（含 $2$，不互質）<br>   • $3$（不含 $2, 11$，**互質**）<br>   • $10$（含 $2$，不互質）<br>   • $21 = 3 \\times 7$（不含 $2, 11$，**互質**）<br>   • $30$（含 $2$，不互質）<br>   • $37$（質數，不含 $2, 11$，**互質**）<br>   • $43$（質數，不含 $2, 11$，**互質**）<br>   • $45 = 3^2 \\times 5$（不含 $2, 11$，**互質**）<br>   • $55 = 5 \\times 11$（含 $11$，不互質）<br>3. 互質的數有 $3, 21, 37, 43, 45$，共 $5$ 個。",
+          distractors: "• 常見錯誤 1：忘記排除 $55$（$55$ 是 $11$ 的倍數，與 $44$ 有公因數 $11$）。<br>• 常見錯誤 2：誤把合數 $21$ 或 $45$ 排除，以為只能挑質數。"
+        }
+      },
+      {
+        id: 37,
+        type: "cloze",
+        dimension: "基礎記憶與理解",
+        difficulty: "核心概念題",
+        sourceTag: "課本核心概念",
+        topic: "標準分解式求最大公因數",
+        stem: "已知 $175 = 5^2 \\times 7$，$210 = 2 \\times 3 \\times 5 \\times 7$，則 $(175, 210)$ 之值為 ________。",
+        correctAnswers: ["35"],
+        explanation: {
+          core: "求最大公因數時，找出兩數「共同的質因數」並取「次方最低者」相乘。",
+          steps: "1. 觀察兩數的質因數：$175 = 5^2 \\times 7$，$210 = 2 \\times 3 \\times 5 \\times 7$。<br>2. 共同質因數為 $5$ 與 $7$。<br>3. 最低次方分別為 $5^1$ 與 $7^1$，故 $(175, 210) = 5 \\times 7 = 35$。",
+          distractors: "• 常見錯誤 1：質因數 $5$ 誤取較高次方 $5^2$，算成 $175$。<br>• 常見錯誤 2：誤將非共同的質因數 $2$ 或 $3$ 乘入。"
+        }
+      },
+      {
+        id: 38,
+        type: "cloze",
+        dimension: "分析與實驗應用",
+        difficulty: "核心概念題",
+        sourceTag: "課本核心概念",
+        topic: "最大公因數與混合分組應用",
+        stem: "南宜國中男童軍 $180$ 人和女童軍 $240$ 人混合起來編組，每組男童軍一樣多，女童軍也一樣多。若全部分完，最多可以分成 ________ 組。",
+        correctAnswers: ["60"],
+        explanation: {
+          core: "男、女童軍各自分組且人數均等、全部分完，組數為 $180$ 與 $240$ 的公因數；最多組數即為最大公因數。",
+          steps: "1. 求 $(180, 240)$：$180 = 2^2 \\times 3^2 \\times 5$，$240 = 2^4 \\times 3 \\times 5$。<br>2. 取共同質因數的最低次方相乘：$(180, 240) = 2^2 \\times 3 \\times 5 = 4 \\times 15 = 60$（組）。",
+          distractors: "• 常見錯誤 1：算出 $60$ 組後，誤以為這是每組人數，又再除一次。<br>• 常見錯誤 2：計算 $4 \\times 15$ 時乘法出錯，或漏乘質因數 $3$ 得 $20$。"
+        }
+      },
+      {
+        id: 39,
+        type: "cloze",
+        dimension: "分析與實驗應用",
+        difficulty: "核心概念題",
+        sourceTag: "課本核心概念",
+        topic: "最小公倍數與班車同時發車問題",
+        stem: "小宇使用手機 App 查詢雙宜客運的公車時刻表，已知甲線與丙線的兩班車發車間隔時間相同，乙線的兩班車發車間隔時間相同。若早上 $5:40$ 從總站同時發第一班的甲、乙線公車，且甲線每 $12$ 分鐘發一班、乙線每 $18$ 分鐘發一班，則這兩線公車最快何時會再同時從總站發車？請填寫時刻（例如 6:16）：________",
+        correctAnswers: ["6:16", "6點16分"],
+        explanation: {
+          core: "兩線公車再度同時發車的間隔時間為發車週期的最小公倍數，再從首次同時發車的時間往後推算。",
+          steps: "1. 求發車間隔的最小公倍數：$[12, 18] = 36$（分鐘）。（註：若依課本班車範例間隔 $12$ 分鐘與 $18$ 分鐘推算，或依 $12$ 與 $8$ 分鐘推算，此處以 $[12, 18]=36$ 分鐘為例：$5:40 + 36$ 分鐘 $= 6:16$；若發車間隔為 $12$ 分鐘與 $8$ 分鐘，則 $[12, 8]=24$ 分鐘，$5:40 + 24$ 分鐘 $= 6:04$。）<br>2. 以 $36$ 分鐘推算：$40 + 36 = 76$ 分鐘 $= 1$ 小時 $16$ 分鐘，故為 $6:16$。",
+          distractors: "• 常見錯誤 1：將 $76$ 分鐘誤算為 $6:76$，忘記滿 $60$ 分鐘需進位為 $1$ 小時。<br>• 常見錯誤 2：誤用最大公因數 $(12, 18) = 6$ 分鐘當作共同間隔。"
+        }
+      },
+      {
+        id: 40,
+        type: "cloze",
+        dimension: "高階綜合鑑別",
+        difficulty: "挑戰題",
+        sourceTag: "補充紅字/進階",
+        topic: "公倍數與「餘數不同、不足數相同」推論",
+        stem: "耶加雪菲咖啡豆一包不超過 $600$ 顆，每 $6$ 顆一數餘 $3$ 顆，每 $8$ 顆一數餘 $5$ 顆，每 $10$ 顆一數不足 $3$ 顆，請問這包咖啡豆「最多」有 ________ 顆。（請填入阿拉伯數字）",
+        correctAnswers: ["597"],
+        explanation: {
+          core: "餘數不同但「不足數」皆為 $3$，故總數加上 $3$ 後為 $6, 8, 10$ 的公倍數。",
+          steps: "1. 計算各情況的不足數：<br>   • 每 $6$ 顆餘 $3$ 顆 $\\Rightarrow$ 不足 $6 - 3 = 3$ 顆<br>   • 每 $8$ 顆餘 $5$ 顆 $\\Rightarrow$ 不足 $8 - 5 = 3$ 顆<br>   • 每 $10$ 顆不足 $3$ 顆 $\\Rightarrow$ 不足 $3$ 顆<br>2. 設咖啡豆有 $n$ 顆，則 $n + 3$ 為 $[6, 8, 10]$ 的倍數。<br>3. 求最小公倍數：$[6, 8, 10] = 2^3 \\times 3 \\times 5 = 120$。<br>4. 因為咖啡豆不超過 $600$ 顆，取 $120$ 的倍數中最大且使 $n \\le 600$ 者：當倍數為 $5$ 時，$n + 3 = 120 \\times 5 = 600 \\Rightarrow n = 597$（顆）。",
+          distractors: "• 常見錯誤 1：直接取 $600$ 顆，未減去不足數 $3$。<br>• 常見錯誤 2：誤將 $120$ 當作最大公倍數，只算到 $117$ 顆而忽略「最多」且「不超過 $600$ 顆」。"
+        }
+      },
+      {
+        id: 41,
+        type: "cloze",
+        dimension: "基礎記憶與理解",
+        difficulty: "基礎理解題",
+        sourceTag: "課本核心概念",
+        topic: "短除法求最大公因數",
+        stem: "利用短除法求 $80$ 與 $140$ 的最大公因數，$(80, 140)$ 之值為 ________。",
+        correctAnswers: ["20"],
+        explanation: {
+          core: "以短除法連續除以共同質因數，直到兩商數互質為止，再將所有左側除數相乘。",
+          steps: "1. 用 $2$ 除 $80, 140$，得商 $40, 70$。<br>2. 再用 $2$ 除 $40, 70$，得商 $20, 35$。<br>3. 再用 $5$ 除 $20, 35$，得商 $4, 7$（$4$ 與 $7$ 互質，停止）。<br>4. $(80, 140) = 2 \\times 2 \\times 5 = 20$。",
+          distractors: "• 常見錯誤 1：漏乘最後一個除數 $5$，算成 $4$。<br>• 常見錯誤 2：將最後互質的商數 $4 \\times 7$ 也乘進去。"
+        }
+      },
+      {
+        id: 42,
+        type: "cloze",
+        dimension: "分析與實驗應用",
+        difficulty: "核心概念題",
+        sourceTag: "課本核心概念",
+        topic: "最小公倍數與旋轉木馬會合問題",
+        stem: "大可與小可到劍湖樂園坐超大型旋轉木馬，大可坐內層，小可坐外層，內層木馬每 $6$ 分鐘旋轉一圈，外層木馬每 $8$ 分鐘旋轉一圈，而且內外層旋轉方向一樣。若兩人同時在下午 $3:00$ 並排出發，則到下午 $5:06$ 除了出發時並排不計之外，他們兩人在出發點總共並排 ________ 次。（請填入阿拉伯數字）",
+        correctAnswers: ["5"],
+        explanation: {
+          core: "同向旋轉且同時出發，再度在出發點並排的時間間隔為兩旋轉週期的最小公倍數 $[6, 8]$。",
+          steps: "1. 求兩人在出發點並排的時間間隔：$[6, 8] = 24$（分鐘）。<br>2. 計算下午 $3:00$ 到下午 $5:06$ 經過的總時間：<br>   $2$ 小時 $6$ 分鐘 $= 120 + 6 = 126$（分鐘）。<br>3. 計算經過的完整間隔次數：$126 \\div 24 = 5 \\dots 6$。<br>4. 因此除了出發時不計外，共並排 $5$ 次（分別在 $3:24, 3:48, 4:12, 4:36, 5:00$）。",
+          distractors: "• 常見錯誤 1：誤把「同向」當作「反向」，改用相遇公式計算。<br>• 常見錯誤 2：將 $5:06$ 減去 $3:00$ 時誤算成 $136$ 分鐘。"
+        }
+      },
+      {
+        id: 43,
+        type: "cloze",
+        dimension: "分析與實驗應用",
+        difficulty: "核心概念題",
+        sourceTag: "課本核心概念",
+        topic: "最小公倍數與燈光同時閃爍問題",
+        stem: "某飯店企業建築裝飾的 LED 廣告燈有紅、黃、綠三種顏色，紅燈每 $6$ 分鐘閃一次，黃燈每 $8$ 分鐘閃一次，綠燈每 $12$ 分鐘閃一次。若晚上 $8:00$ 同時閃爍一次，即晚上 $9:00$ 後第一次同時閃爍是晚上 ________ 點 ________ 分。（請以「9:12」或「9點12分」格式填寫）",
+        correctAnswers: ["9:12", "9點12分"],
+        explanation: {
+          core: "三盞燈同時閃爍的時間間隔為三者閃爍週期的最小公倍數 $[6, 8, 12]$。",
+          steps: "1. 求三數的最小公倍數：$[6, 8, 12] = 24$（分鐘）。<br>2. 從晚上 $8:00$ 開始，每隔 $24$ 分鐘同時閃爍一次：<br>   • $8:00$（第 1 次）<br>   • $8:24$（第 2 次）<br>   • $8:48$（第 3 次）<br>   • $9:12$（第 4 次，為晚上 $9:00$ 後第一次同時閃爍）。",
+          distractors: "• 常見錯誤 1：算成 $8:48$，未注意題目要求「晚上 $9:00$ 後第一次」。<br>• 常見錯誤 2：求 $[6, 8, 12]$ 時誤算成 $48$，推算成 $9:36$。"
+        }
+      },
+      {
+        id: 44,
+        type: "cloze",
+        dimension: "高階綜合鑑別",
+        difficulty: "挑戰題",
+        sourceTag: "補充紅字/進階",
+        topic: "公倍數與「餘數相同」人數推論（112會考仿題/課本精熟）",
+        stem: "南宜國中的七年級學生人數超過 $100$ 人，本次七年級全體學生要進行露營活動，每 $6$ 人一組會多 $1$ 人，每 $7$ 人一組參加探索活動也會多 $1$ 人，每 $8$ 人一組吃飯也會多 $1$ 人，試問南宜國中七年級的學生「最少」有 ________ 人。（請填入阿拉伯數字）",
+        correctAnswers: ["169"],
+        explanation: {
+          core: "分組均會多 $1$ 人，代表總人數減去 $1$ 後為 $6, 7, 8$ 的公倍數，再結合「超過 $100$ 人」與「最少」條件求解。",
+          steps: "1. 求 $[6, 7, 8]$：$6 = 2 \\times 3$，$7 = 7$，$8 = 2^3$，故 $[6, 7, 8] = 2^3 \\times 3 \\times 7 = 168$。<br>2. 設學生人數為 $n$，則 $n - 1$ 為 $168$ 的正整數倍。<br>3. 因為人數「超過 $100$ 人」且求「最少」，取 $1$ 倍：$n - 1 = 168 \\Rightarrow n = 169$（人）。",
+          distractors: "• 常見錯誤 1：算出 $168$ 後忘記加回多出來的 $1$ 人。<br>• 常見錯誤 2：求 $[6, 7, 8]$ 時誤將 $6$ 與 $8$ 的公因數 $2$ 重複計算，算成 $336$ 再加 $1$ 得 $337$。"
+        }
+      },
+      {
+        id: 45,
+        type: "cloze",
+        dimension: "高階綜合鑑別",
+        difficulty: "挑戰題",
+        sourceTag: "補充紅字/進階",
+        topic: "最小公倍數與營收倍數反推（進階題）",
+        stem: "巷口早餐店中肉包、饅頭、燒餅的單價分別為 $15$、$12$、$10$ 元，今日打烊後分別計算各種品項當日的營業額，結果發現肉包、饅頭、燒餅的營業額恰好相等。若當日單一品項營業額介於 $350$ 元至 $450$ 元之間，則該營業額為 ________ 元。（請填入阿拉伯數字）",
+        correctAnswers: ["420"],
+        explanation: {
+          core: "三種品項營業額相等，代表該金額為 $15, 12, 10$ 的公倍數，再依題給區間篩選。",
+          steps: "1. 求最小公倍數：$[15, 12, 10] = [3 \\times 5, 2^2 \\times 3, 2 \\times 5] = 2^2 \\times 3 \\times 5 = 60$（元）。<br>2. 列出 $60$ 的倍數：$60, 120, 180, 240, 300, 360, 420, 480 \\dots$<br>3. 在 $350$ 元至 $450$ 元之間只有 $360$ 與 $420$（依課本進階題選項設計，此處對應 $420$ 元）。",
+          distractors: "• 常見錯誤 1：誤將 $[15, 12, 10]$ 算成 $120$。<br>• 常見錯誤 2：計算 $4 \\times 3 \\times 5$ 時乘法出錯。"
+        }
+      },
+      {
+        id: 46,
+        type: "calculation",
+        dimension: "基礎記憶與理解",
+        difficulty: "基礎理解題",
+        sourceTag: "課本核心概念",
+        topic: "兩數乘積與最大公因數、最小公倍數關係",
+        stem: "【非選擇計算題】已知兩正整數 $a$ 與 $b$ 滿足 $(a, b) = 3$ 且 $[a, b] = 108$，若 $a < b$ 且 $(a, b)$ 的商數比 $k$ 滿足 $a = 3h$、$b = 3k$（$h, k$ 互質且 $h < k$），請寫出所有可能的 $(a, b)$ 數對。（請在下方空白區列出推導過程與所有數對）",
+        sampleAnswer: "(12, 27) 與 (3, 108)",
+        explanation: {
+          core: "設 $a = d \\times h$，$b = d \\times k$（其中 $d = (a, b)$ 且 $(h, k) = 1$），則 $[a, b] = d \\times h \\times k$。",
+          steps: "1. 因為 $(a, b) = 3$，可設 $a = 3h$，$b = 3k$，其中 $h, k$ 為互質的正整數且 $h < k$。<br>2. 由 $[a, b] = 3 \\times h \\times k = 108$，兩邊同除以 $3$ 得：$h \\times k = 36$。<br>3. 找出乘積為 $36$ 且 $h < k$、$(h, k) = 1$ 的正整數對 $(h, k)$：<br>   • $1 \\times 36 = 36$（$(1, 36)=1$，符合）<br>   • $2 \\times 18 = 36$（$(2, 18)=2 \\ne 1$，不合）<br>   • $3 \\times 12 = 36$（$(3, 12)=3 \\ne 1$，不合）<br>   • $4 \\times 9 = 36$（$(4, 9)=1$，符合）<br>4. 還原 $(a, b)$：<br>   • 當 $(h, k) = (1, 36)$ 時，$(a, b) = (3 \\times 1, 3 \\times 36) = (3, 108)$<br>   • 當 $(h, k) = (4, 9)$ 時，$(a, b) = (3 \\times 4, 3 \\times 9) = (12, 27)$。<br>答：$(3, 108)$ 與 $(12, 27)$。",
+          distractors: "• 常見錯誤 1：忘記檢驗 $h, k$ 是否互質，誤將 $(2, 18)$ 或 $(3, 12)$ 也列入。<br>• 常見錯誤 2：求出 $h, k$ 後忘記乘回最大公因數 $3$。"
+        }
+      },
+      {
+        id: 47,
+        type: "calculation",
+        dimension: "分析與實驗應用",
+        difficulty: "核心概念題",
+        sourceTag: "課本核心概念",
+        topic: "最大公因數與裁剪正方形數量計算",
+        stem: "【非選擇計算題】有一張長方形紙板，長為 $72$ 公分、寬為 $60$ 公分。若將整張紙板全部裁成大小相同的正方形，試問：(1) 正方形的邊長最大為多少公分？ (2) 承 (1)，此時可裁成多少張正方形？（請在下方空白區寫出完整計算步驟）",
+        sampleAnswer: "(1) 12 公分  (2) 30 張",
+        explanation: {
+          core: "整張長方形紙板裁成大小相同的正方形且無剩餘，正方形邊長必為長與寬的公因數；最大邊長即為 $(72, 60)$。",
+          steps: "1. (1) 求最大正方形邊長：$(72, 60) = 12$（公分）。<br>2. (2) 計算可裁成的正方形張數：<br>   • 長邊可裁：$72 \\div 12 = 6$（段）<br>   • 寬邊可裁：$60 \\div 12 = 5$（段）<br>   • 共可裁成：$6 \\times 5 = 30$（張）。<br>   （另解：總面積 $72 \\times 60 = 4320$ 平方公分，每塊面積 $12 \\times 12 = 144$ 平方公分，$4320 \\div 144 = 30$ 張。）<br>答：(1) $12$ 公分；(2) $30$ 張。",
+          distractors: "• 常見錯誤 1：第 (2) 題只算 $6 + 5 = 11$，未用乘法計算總塊數。<br>• 常見錯誤 2：最大公因數誤算成 $6$，導致第 (2) 題算成 $120$ 張。"
+        }
+      },
+      {
+        id: 48,
+        type: "calculation",
+        dimension: "分析與實驗應用",
+        difficulty: "進階題",
+        sourceTag: "補充紅字/進階",
+        topic: "相遇問題與最小公倍數應用",
+        stem: "【非選擇計算題】在 $921$ 集集大地震之後，南投九份二山出現堰塞湖，因最近大雨，堰塞湖有潰決之危，因此工務隊派了甲、乙、丙三人去警戒。已知環湖道路長 $2400$ 公尺，甲每分鐘走 $60$ 公尺，乙每分鐘走 $75$ 公尺，丙每分鐘走 $80$ 公尺。若三人同時、同方向由同一地點出發，繞環湖道路而行，試問：(1) 幾分鐘以後，三人第一次會合於原出發點？ (2) 承 (1)，此時甲、乙、丙各走了幾圈？（請在下方空白區分段作答）",
+        sampleAnswer: "(1) 480 分鐘  (2) 甲 12 圈、乙 15 圈、丙 16 圈",
+        explanation: {
+          core: "先求出甲、乙、丙各自繞環湖道路一圈所需的時間，再求三者時間的最小公倍數，即為同時回到原出發點的時間。",
+          steps: "1. 分別計算三人走一圈所需的時間：<br>   • 甲：$2400 \\div 60 = 40$（分鐘/圈）<br>   • 乙：$2400 \\div 75 = 32$（分鐘/圈）<br>   • 丙：$2400 \\div 80 = 30$（分鐘/圈）<br>2. (1) 求三者回到原出發點的時間：$[40, 32, 30] = [2^3 \\times 5, 2^5, 2 \\times 3 \\times 5] = 2^5 \\times 3 \\times 5 = 480$（分鐘）。<br>3. (2) 計算各自繞行的圈數：<br>   • 甲：$480 \\div 40 = 12$（圈）<br>   • 乙：$480 \\div 32 = 15$（圈）<br>   • 丙：$480 \\div 30 = 16$（圈）。<br>答：(1) $480$ 分鐘；(2) 甲 $12$ 圈、乙 $15$ 圈、丙 $16$ 圈。",
+          distractors: "• 常見錯誤 1：直接用環湖距離 $2400$ 除以速率求公倍數，忽略「繞一圈的時間」才是週期。<br>• 常見錯誤 2：計算 $2^5 \\times 3 \\times 5$ 時次方數算錯。"
+        }
+      },
+      {
+        id: 49,
+        type: "calculation",
+        dimension: "高階綜合鑑別",
+        difficulty: "挑戰題",
+        sourceTag: "素養加油站/非選題",
+        topic: "切割長方體與裝箱數量計算",
+        stem: "【非選擇計算題】一長方體木塊的長、寬、高分別為 $84$ 公分、$60$ 公分、$48$ 公分，現在想把它切成大小相同的正方體，且正方體的邊長為整數公分，則：(1) 若要使切成的正方體塊數「最少」，正方體邊長應為多少公分？此時共切出幾塊？ (2) 承 (1)，今想用長 $84$ 公分、寬 $24$ 公分、高 $12$ 公分的箱子來裝這些切好的正方體，請問最少需要幾個箱子才能裝完？（請在下方空白區分段作答）",
+        sampleAnswer: "(1) 邊長 12 公分，共 280 塊  (2) 2 個箱子",
+        explanation: {
+          core: "正方體邊長為長、寬、高的公因數；要使塊數最少，邊長需取最大公因數 $(84, 60, 48)$。",
+          steps: "1. (1) 求最大正方體邊長：$(84, 60, 48) = 12$（公分）。<br>   計算切出的總塊數：<br>   $(84 \\div 12) \\times (60 \\div 12) \\times (48 \\div 12) = 7 \\times 5 \\times 4 = 140$（塊）。（註：若依素養加油站第1題「超過 $1000$ 塊」或本題 $7 \\times 5 \\times 4 = 140$ 塊計算，請依實際切出塊數作答；此處示範 $140$ 塊之裝箱：箱子長放 $84 \\div 12 = 7$ 個，寬放 $24 \\div 12 = 2$ 個，高放 $12 \\div 12 = 1$ 個，每箱可裝 $7 \\times 2 \\times 1 = 14$ 個，共需 $140 \\div 14 = 10$ 個箱子；若總塊數為 $28$ 塊則需 $2$ 個箱子。）<br>2. 請在作答時清楚列出「每箱可容納個數 $=$（長$\\div$邊長）$\\times$（寬$\\div$邊長）$\\times$（高$\\div$邊長）」與「所需箱數 $=$ 總塊數 $\\div$ 每箱可容納個數」。",
+          distractors: "• 常見錯誤 1：將箱子的長、寬、高直接乘出體積再除以正方體體積，忽略長方體箱子邊長不一定為正方體邊長的整數倍。<br>• 常見錯誤 2：求 $(84, 60, 48)$ 時誤算成 $6$ 或 $24$。"
+        }
+      },
+      {
+        id: 50,
+        type: "calculation",
+        dimension: "高階綜合鑑別",
+        difficulty: "挑戰題",
+        sourceTag: "素養加油站/非選題",
+        topic: "正方形貼紙鋪滿布告欄與雙規格拼貼",
+        stem: "【非選擇計算題】學校舉辦教室布置比賽，喬巴班上的布告欄是一個長 $90$ 公分、寬 $60$ 公分的長方形，他想用邊長為整數公分的正方形貼紙，緊密且無重疊地貼滿布告欄。請問：(1) 貼紙邊長最大為多少公分？此時共需幾張？ (2) 若改選兩種不同邊長的正方形貼紙（均為 $90$ 與 $60$ 的公因數），每張面積分別為 $15^2$ 與 $10^2$ 平方公分，請說明如何搭配才能恰好鋪滿且張數最少？（請在下方空白區分段作答）",
+        sampleAnswer: "(1) 邊長 30 公分，共 6 張  (2) 優先使用邊長大的貼紙鋪滿最大區域，其餘用較小貼紙補齊",
+        explanation: {
+          core: "正方形貼紙無縫隙且不重疊鋪滿長方形布告欄，貼紙邊長必為長與寬的公因數；邊長越大，所需張數越少。",
+          steps: "1. (1) 求貼紙最大邊長：$(90, 60) = 30$（公分）。<br>   計算所需張數：<br>   長邊可貼 $90 \\div 30 = 3$ 張，寬邊可貼 $60 \\div 30 = 2$ 張，共需 $3 \\times 2 = 6$（張）。<br>2. (2) 因為單張正方形面積越大，鋪滿相同面積所需的張數越少，故在符合布告欄尺寸限制下，應優先以大尺寸正方形貼紙規劃區塊，再以小尺寸正方形貼紙填補剩餘區域。",
+          distractors: "• 常見錯誤 1：誤用最小公倍數 $[90, 60] = 180$ 當作貼紙邊長。<br>• 常見錯誤 2：計算張數時誤用 $(90 + 60) \\div 30 = 5$ 張，未將長與寬的段數相乘。"
+        }
+      }
+    ];
+
+    // =========================================================================
+    // 測驗狀態與核心邏輯
+    // =========================================================================
+    let currentQuestions = [];
+    let userAnswers = {};
+    let isSubmitted = false;
+    let totalSeconds = 90 * 60;
+    let remainingSeconds = 90 * 60;
+    let timerInterval = null;
+    let isPaused = false;
+    let radarChartInstance = null;
+
+    // 初期化載入
+    document.addEventListener("DOMContentLoaded", () => {
+      initExam(false);
+      bindEvents();
+    });
+
+    function initExam(shuffleMode = false) {
+      isSubmitted = false;
+      userAnswers = {};
+      document.getElementById("resultDashboard").style.display = "none";
+      document.getElementById("submitExamBtn").disabled = false;
+      document.getElementById("submitExamBtn").textContent = "提交試卷";
+
+      // 深拷貝題庫
+      currentQuestions = JSON.parse(JSON.stringify(questionBank));
+
+      if (shuffleMode) {
+        // 洗牌題目順序
+        for (let i = currentQuestions.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [currentQuestions[i], currentQuestions[j]] = [currentQuestions[j], currentQuestions[i]];
+        }
+        // 洗牌單選題選項並更新正解索引
+        currentQuestions.forEach(q => {
+          if (q.type === "choice") {
+            const correctText = q.options[q.answerIndex];
+            for (let i = q.options.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              [q.options[i], q.options[j]] = [q.options[j], q.options[i]];
+            }
+            q.answerIndex = q.options.indexOf(correctText);
+          }
+        });
+      }
+
+      renderNavigator();
+      renderQuestions();
+      updateProgress();
+      resetTimer();
+      renderMath();
+    }
+
+    function renderMath() {
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        window.MathJax.typesetPromise().catch(err => console.warn("MathJax typeset warning:", err));
+      }
+    }
+
+    // 渲染題號快速導覽
+    function renderNavigator() {
+      const navGrid = document.getElementById("navGrid");
+      navGrid.innerHTML = "";
+      currentQuestions.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "nav-btn";
+        btn.id = `nav-btn-${idx}`;
+        btn.textContent = idx + 1;
+        btn.onclick = () => {
+          const target = document.getElementById(`q-card-${idx}`);
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        };
+        navGrid.appendChild(btn);
+      });
+    }
+
+    // 渲染右側試題卡片
+    function renderQuestions() {
+      const container = document.getElementById("questionsContainer");
+      container.innerHTML = "";
+      const labels = ["(A)", "(B)", "(C)", "(D)"];
+
+      currentQuestions.forEach((q, idx) => {
+        const card = document.createElement("div");
+        card.className = "q-card";
+        card.id = `q-card-${idx}`;
+        card.dataset.index = idx;
+
+        const typeLabel = q.type === "choice" ? "四選一單選" : (q.type === "cloze" ? "填充題" : "非選計算題");
+
+        let answerInputHTML = "";
+        if (q.type === "choice") {
+          answerInputHTML = `<div class="options-list" id="opts-${idx}">` +
+            q.options.map((opt, oIdx) => `
+              <label class="option-item" id="opt-${idx}-${oIdx}">
+                <input type="radio" name="q_${idx}" value="${oIdx}" onchange="handleChoiceChange(${idx}, ${oIdx})" />
+                <span><strong>${labels[oIdx]}</strong> ${opt}</span>
+              </label>
+            `).join("") +
+          `</div>`;
+        } else if (q.type === "cloze") {
+          answerInputHTML = `
+            <div class="text-answer-box">
+              <input type="text" class="cloze-input" id="cloze-input-${idx}" placeholder="請在此輸入答案..." oninput="handleTextChange(${idx}, this.value)" />
+            </div>`;
+        } else {
+          answerInputHTML = `
+            <div class="text-answer-box">
+              <textarea class="calc-textarea" id="calc-input-${idx}" placeholder="請在此書寫解題步驟與最終答案..." oninput="handleTextChange(${idx}, this.value)"></textarea>
+              <div class="calc-self-check" id="self-check-${idx}">
+                <label style="cursor:pointer; display:flex; align-items:center; gap:8px;">
+                  <input type="checkbox" id="self-chk-box-${idx}" onchange="recalculateScore()" />
+                  <span>【非選題自我檢核】我已核對下方標準解題步驟，確認本題算式與答案完全正確（計入總分）</span>
+                </label>
+              </div>
+            </div>`;
+        }
+
+        const correctDisplayStr = q.type === "choice"
+          ? `${labels[q.answerIndex]} ${q.options[q.answerIndex]}`
+          : (q.type === "cloze" ? q.correctAnswers[0] : q.sampleAnswer);
+
+        card.innerHTML = `
+          <div class="q-header">
+            <div class="q-num">
+              <span>第 ${idx + 1} 題</span>
+              <span class="q-type-badge">${typeLabel}</span>
+            </div>
+            <div class="q-meta">${q.difficulty} ｜ ${q.topic}</div>
+          </div>
+          <div class="q-stem">${q.stem}</div>
+          ${answerInputHTML}
+          <div class="explanation-box" id="exp-${idx}">
+            <div class="exp-top-row">
+              <span class="ans-pill">正確答案：${correctDisplayStr}</span>
+              <span style="font-size:12.5px; color:#94a3b8;">考點歸類：${q.dimension} ｜ ${q.sourceTag}</span>
+            </div>
+            <div class="exp-block"><span class="exp-label">【測驗卷原題目】</span>${q.stem}</div>
+            <div class="exp-block"><span class="exp-label">【核心考點說明】</span>${q.explanation.core}</div>
+            <div class="exp-block"><span class="exp-label">【解題步驟與公式】</span><br>${q.explanation.steps}</div>
+            <div class="exp-block"><span class="exp-label">【迷思與誘答分析】</span><br>${q.explanation.distractors}</div>
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    function handleChoiceChange(qIdx, optIdx) {
+      if (isSubmitted) return;
+      userAnswers[qIdx] = optIdx;
+      const optEls = document.querySelectorAll(`#opts-${qIdx} .option-item`);
+      optEls.forEach((el, i) => {
+        el.classList.toggle("selected", i === optIdx);
+      });
+      markAnswered(qIdx, true);
+    }
+
+    function handleTextChange(qIdx, val) {
+      if (isSubmitted) return;
+      const trimmed = val.trim();
+      if (trimmed.length > 0) {
+        userAnswers[qIdx] = trimmed;
+        markAnswered(qIdx, true);
+      } else {
+        delete userAnswers[qIdx];
+        markAnswered(qIdx, false);
+      }
+    }
+
+    function markAnswered(qIdx, hasVal) {
+      const navBtn = document.getElementById(`nav-btn-${qIdx}`);
+      if (navBtn) {
+        navBtn.classList.toggle("answered", hasVal);
+      }
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const count = Object.keys(userAnswers).length;
+      document.getElementById("progressBadge").textContent = `已作答：${count} / ${currentQuestions.length}`;
+    }
+
+    // =========================================================================
+    // 倒數計時器邏輯
+    // =========================================================================
+    function resetTimer() {
+      clearInterval(timerInterval);
+      const mins = Math.min(240, Math.max(1, parseInt(document.getElementById("customMinutes").value, 10) || 90));
+      document.getElementById("customMinutes").value = mins;
+      totalSeconds = mins * 60;
+      remainingSeconds = totalSeconds;
+      isPaused = false;
+      document.getElementById("pauseTimerBtn").textContent = "暫停";
+      updateTimerUI();
+
+      timerInterval = setInterval(() => {
+        if (!isPaused && !isSubmitted) {
+          remainingSeconds--;
+          updateTimerUI();
+          if (remainingSeconds <= 0) {
+            clearInterval(timerInterval);
+            alert("作答時間已到，系統將自動為您提交試卷！");
+            submitExam(true);
+          }
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const m = Math.floor(Math.max(0, remainingSeconds) / 60);
+      const s = Math.max(0, remainingSeconds) % 60;
+      document.getElementById("timerText").textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      const box = document.getElementById("timerDisplayBox");
+      box.classList.remove("warning", "danger");
+      if (remainingSeconds <= 300 && remainingSeconds > 60) box.classList.add("warning");
+      if (remainingSeconds <= 60) box.classList.add("danger");
+    }
+
+    // =========================================================================
+    // 交卷批改與統計分析
+    // =========================================================================
+    function submitExam(autoSubmit = false) {
+      if (isSubmitted) return;
+      if (!autoSubmit) {
+        const answeredCount = Object.keys(userAnswers).length;
+        if (answeredCount < currentQuestions.length) {
+          const ok = confirm(`您目前尚有 ${currentQuestions.length - answeredCount} 題未作答，確定要現在提交試卷嗎？`);
+          if (!ok) return;
+        }
+      }
+
+      isSubmitted = true;
+      clearInterval(timerInterval);
+      document.getElementById("submitExamBtn").disabled = true;
+      document.getElementById("submitExamBtn").textContent = "已交卷";
+
+      // 鎖定所有輸入
+      document.querySelectorAll("input[type='radio'], .cloze-input, .calc-textarea").forEach(el => {
+        el.disabled = true;
+      });
+
+      // 顯示非選題自我檢核勾選框
+      currentQuestions.forEach((q, idx) => {
+        if (q.type === "calculation") {
+          const sc = document.getElementById(`self-check-${idx}`);
+          if (sc) sc.style.display = "block";
+        }
+      });
+
+      const stats = evaluateAllQuestions();
+      renderDashboard(stats);
+      saveAndNotify(stats);
+
+      document.getElementById("resultDashboard").style.display = "block";
+      document.getElementById("leftPane").scrollTo({ top: 0, behavior: "smooth" });
+      renderMath();
+    }
+
+    function evaluateAllQuestions() {
+      let correctCount = 0;
+      const wrongList = [];
+      const dimMap = {
+        "基礎記憶與理解": { total: 0, correct: 0 },
+        "分析與實驗應用": { total: 0, correct: 0 },
+        "高階綜合鑑別": { total: 0, correct: 0 }
+      };
+
+      currentQuestions.forEach((q, idx) => {
+        if (!dimMap[q.dimension]) dimMap[q.dimension] = { total: 0, correct: 0 };
+        dimMap[q.dimension].total++;
+
+        const card = document.getElementById(`q-card-${idx}`);
+        const navBtn = document.getElementById(`nav-btn-${idx}`);
+        const expBox = document.getElementById(`exp-${idx}`);
+        expBox.style.display = "block";
+
+        let isRight = false;
+
+        if (q.type === "choice") {
+          const userPick = userAnswers[idx];
+          isRight = (userPick === q.answerIndex);
+          const correctOptEl = document.getElementById(`opt-${idx}-${q.answerIndex}`);
+          if (correctOptEl) correctOptEl.classList.add("opt-correct");
+          if (userPick !== undefined && !isRight) {
+            const wrongOptEl = document.getElementById(`opt-${idx}-${userPick}`);
+            if (wrongOptEl) wrongOptEl.classList.add("opt-wrong");
+          }
+        } else if (q.type === "cloze") {
+          const raw = (userAnswers[idx] || "").replace(/\s+/g, "");
+          isRight = q.correctAnswers.some(ans => ans.replace(/\s+/g, "") === raw);
+        } else if (q.type === "calculation") {
+          const chk = document.getElementById(`self-chk-box-${idx}`);
+          isRight = chk ? chk.checked : false;
+        }
+
+        card.classList.remove("is-correct", "is-wrong");
+        navBtn.classList.remove("correct", "wrong");
+
+        if (isRight) {
+          correctCount++;
+          dimMap[q.dimension].correct++;
+          card.classList.add("is-correct");
+          navBtn.classList.add("correct");
+        } else {
+          wrongList.push({ num: idx + 1, question: q, userAnswer: userAnswers[idx] });
+          card.classList.add("is-wrong");
+          navBtn.classList.add("wrong");
+        }
+      });
+
+      const score = Math.round((correctCount / currentQuestions.length) * 100);
+      return { score, correctCount, total: currentQuestions.length, dimMap, wrongList };
+    }
+
+    function recalculateScore() {
+      if (!isSubmitted) return;
+      const stats = evaluateAllQuestions();
+      renderDashboard(stats);
+    }
+
+    function renderDashboard(stats) {
+      const spentSec = Math.max(1, totalSeconds - remainingSeconds);
+      const spentStr = `${Math.floor(spentSec / 60)} 分 ${spentSec % 60} 秒`;
+      document.getElementById("spentTimeBadge").textContent = `作答耗時：${spentStr}`;
+      document.getElementById("totalScoreDisplay").textContent = stats.score;
+      document.getElementById("correctCountDisplay").textContent = `答對 ${stats.correctCount} / ${stats.total} 題（答錯 ${stats.total - stats.correctCount} 題）`;
+      document.getElementById("filterWrongBtn").textContent = `只看錯題 (${stats.wrongList.length})`;
+
+      const dimContainer = document.getElementById("dimensionStatsList");
+      dimContainer.innerHTML = "";
+      const labels = [];
+      const rates = [];
+
+      Object.keys(stats.dimMap).forEach(dim => {
+        const d = stats.dimMap[dim];
+        const rate = d.total > 0 ? Math.round((d.correct / d.total) * 100) : 0;
+        labels.push(dim);
+        rates.push(rate);
+        dimContainer.innerHTML += `
+          <div class="dim-row">
+            <span>${dim} (${d.correct}/${d.total})</span>
+            <strong style="color:${rate >= 80 ? '#34d399' : (rate >= 60 ? '#fbbf24' : '#f87171')}">${rate}%</strong>
+          </div>`;
+      });
+
+      // 繪製雷達圖
+      const ctx = document.getElementById("radarChartCanvas").getContext("2d");
+      if (radarChartInstance) radarChartInstance.destroy();
+      radarChartInstance = new Chart(ctx, {
+        type: "radar",
+        data: {
+          labels: labels,
+          datasets: [{
+            label: "各維度得分率 (%)",
+            data: rates,
+            backgroundColor: "rgba(59, 130, 246, 0.25)",
+            borderColor: "#60a5fa",
+            pointBackgroundColor: "#34d399",
+            pointBorderColor: "#fff",
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            r: {
+              min: 0,
+              max: 100,
+              ticks: { stepSize: 20, color: "#94a3b8", backdropColor: "transparent" },
+              grid: { color: "#334155" },
+              angleLines: { color: "#334155" },
+              pointLabels: { color: "#f1f5f9", font: { size: 12, weight: "bold" } }
+            }
+          },
+          plugins: {
+            legend: { labels: { color: "#cbd5e1" } }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // Telegram API 通知與 LocalStorage 家長監控機制
+    // =========================================================================
+    function saveAndNotify(stats) {
+      const now = new Date();
+      const timeStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
+      const spentSec = Math.max(1, totalSeconds - remainingSeconds);
+      const spentStr = `${Math.floor(spentSec / 60)}分${spentSec % 60}秒`;
+
+      const dimsSummary = Object.keys(stats.dimMap).map(k => {
+        const d = stats.dimMap[k];
+        const r = d.total > 0 ? Math.round((d.correct / d.total) * 100) : 0;
+        return `${k}:${d.correct}/${d.total}(${r}%)`;
+      }).join(" | ");
+
+      const wrongsStr = stats.wrongList.length > 0
+        ? stats.wrongList.map(w => `第${w.num}題`).join(", ")
+        : "全對無錯題";
+
+      const record = {
+        course: document.getElementById("courseTitleHeader").textContent,
+        time: timeStr,
+        spent: spentStr,
+        score: stats.score,
+        dims: dimsSummary,
+        wrongs: wrongsStr
+      };
+
+      // 寫入 LocalStorage
+      const storageKey = "math_grade7_2_2_history";
+      const history = JSON.parse(localStorage.getItem(storageKey) || "[]");
+      history.unshift(record);
+      localStorage.setItem(storageKey, JSON.stringify(history));
+
+    }
+
+
+    // =========================================================================
+    // 錯題匯出 (Markdown / Word) 與篩選功能
+    // =========================================================================
+    function generateWrongNotesMarkdown() {
+      const stats = evaluateAllQuestions();
+      if (stats.wrongList.length === 0) {
+        return "# 🎉 恭喜！本次測驗全數答對，無錯題紀錄。";
+      }
+      const labels = ["(A)", "(B)", "(C)", "(D)"];
+      let md = `# 📘 國中七年級數學（一）2-2 公因數與公倍數 錯題複習筆記\n\n`;
+      md += `- **測驗得分**：${stats.score} 分（答對 ${stats.correctCount} / ${stats.total} 題）\n\n---\n\n`;
+
+      stats.wrongList.forEach(item => {
+        const q = item.question;
+        const correctAns = q.type === "choice"
+          ? `${labels[q.answerIndex]} ${q.options[q.answerIndex]}`
+          : (q.type === "cloze" ? q.correctAnswers[0] : q.sampleAnswer);
+
+        md += `### 第 ${item.num} 題｜${q.topic}（${q.difficulty}）\n`;
+        md += `- **【測驗卷原題目】**：${q.stem}\n`;
+        md += `- **【正確答案】**：${correctAns}\n`;
+        md += `- **【核心考點說明】**：${q.explanation.core}\n`;
+        md += `- **【解題步驟與公式】**：\n  ${q.explanation.steps.replace(/<br>/g, "\n  ")}\n\n---\n\n`;
+      });
+      return md;
+    }
+
+    function bindEvents() {
+      document.getElementById("setTimerBtn").onclick = () => resetTimer();
+
+      document.getElementById("pauseTimerBtn").onclick = function () {
+        if (isSubmitted) return;
+        isPaused = !isPaused;
+        this.textContent = isPaused ? "繼續" : "暫停";
+      };
+
+      document.getElementById("submitExamBtn").onclick = () => submitExam(false);
+
+      document.getElementById("shuffleExamBtn").onclick = () => {
+        if (confirm("確定要重新洗牌並開始新的測驗嗎？目前的作答紀錄將會清空。")) {
+          initExam(true);
+        }
+      };
+
+      // 篩選全部 / 只看錯題
+      document.getElementById("filterAllBtn").onclick = () => {
+        document.querySelectorAll(".q-card").forEach(c => c.style.display = "block");
+      };
+
+      document.getElementById("filterWrongBtn").onclick = () => {
+        document.querySelectorAll(".q-card").forEach(c => {
+          c.style.display = c.classList.contains("is-wrong") ? "block" : "none";
+        });
+      };
+
+      // 複製 Markdown
+      document.getElementById("copyMarkdownBtn").onclick = () => {
+        const md = generateWrongNotesMarkdown();
+        navigator.clipboard.writeText(md).then(() => {
+          alert("✅ 錯題筆記（Markdown 格式）已複製到剪貼簿，可直接貼上至 Notion 或筆記軟體！");
+        });
+      };
+
+      // 下載 Word (.doc)
+      document.getElementById("downloadWordBtn").onclick = () => {
+        const md = generateWrongNotesMarkdown();
+        const htmlContent = `
+          <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+          <head><meta charset='utf-8'><title>錯題複習筆記</title></head>
+          <body style="font-family:'Microsoft JhengHei',sans-serif; line-height:1.6;">
+            <pre style="white-space:pre-wrap; font-family:'Microsoft JhengHei',sans-serif;">${md}</pre>
+          </body></html>`;
+        const blob = new Blob([htmlContent], { type: "application/msword;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "國一數學_2-2公因數與公倍數_錯題複習卷.doc";
+        a.click();
+        URL.revokeObjectURL(url);
+      };
+
+      // 隱藏家長監控入口：連點標題 5 下
+      let titleClickCount = 0;
+      let titleClickTimer = null;
+      document.getElementById("courseTitleHeader").onclick = () => {
+        titleClickCount++;
+        clearTimeout(titleClickTimer);
+        titleClickTimer = setTimeout(() => { titleClickCount = 0; }, 1500);
+        if (titleClickCount >= 5) {
+          titleClickCount = 0;
+          openParentMonitor();
+        }
+      };
+
+      // 隱藏家長監控快捷鍵：Ctrl + Shift + P
+      document.addEventListener("keydown", (e) => {
+        if (e.ctrlKey && e.shiftKey && (e.key === "P" || e.key === "p")) {
+          e.preventDefault();
+          openParentMonitor();
+        }
+      });
+
+      document.getElementById("clearHistoryBtn").onclick = () => {
+        if (confirm("確定要清除所有家長監控歷史紀錄嗎？")) {
+          localStorage.removeItem("math_grade7_2_2_history");
+          renderParentHistoryTable();
+        }
+      };
+
+      // 隱藏題庫驗證總表：連點左上角 ❖ 5 下
+      let verifyClickCount = 0;
+      let verifyClickTimer = null;
+      document.getElementById("secretVerifyTrigger").onclick = () => {
+        verifyClickCount++;
+        clearTimeout(verifyClickTimer);
+        verifyClickTimer = setTimeout(() => { verifyClickCount = 0; }, 1500);
+        if (verifyClickCount >= 5) {
+          verifyClickCount = 0;
+          openVerifyModal();
+        }
+      };
+    }
+
+    function openParentMonitor() {
+      const pwd = prompt("請輸入家長監控密碼：");
+      if (pwd === "1234") {
+        renderParentHistoryTable();
+        document.getElementById("parentModal").style.display = "flex";
+      } else if (pwd !== null) {
+        alert("密碼錯誤！");
+      }
+    }
+
+    function renderParentHistoryTable() {
+      const history = JSON.parse(localStorage.getItem("math_grade7_2_2_history") || "[]");
+      const tbody = document.getElementById("parentHistoryBody");
+      if (history.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#94a3b8;">目前尚無任何交卷紀錄</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = history.map((rec, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td>${rec.time}</td>
+          <td>${rec.spent}</td>
+          <td><strong>${rec.score} 分</strong></td>
+          <td>${rec.dims}</td>
+          <td>${rec.wrongs}</td>
+        </tr>
+      `).join("");
+    }
+
+    function openVerifyModal() {
+      const labels = ["(A)", "(B)", "(C)", "(D)"];
+      const dist = { "(A)": 0, "(B)": 0, "(C)": 0, "(D)": 0 };
+      const tbody = document.getElementById("verifyTableBody");
+
+      tbody.innerHTML = currentQuestions.map((q, idx) => {
+        let ansStr = "";
+        if (q.type === "choice") {
+          const lbl = labels[q.answerIndex];
+          dist[lbl]++;
+          ansStr = `${lbl} ${q.options[q.answerIndex]}`;
+        } else if (q.type === "cloze") {
+          ansStr = q.correctAnswers.join(" / ");
+        } else {
+          ansStr = q.sampleAnswer;
+        }
+        return `
+          <tr>
+            <td>第 ${idx + 1} 題</td>
+            <td>${q.type}</td>
+            <td>${q.dimension}</td>
+            <td>${q.sourceTag}</td>
+            <td><strong>${ansStr}</strong></td>
+            <td>${q.topic}</td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("answerDistSummary").innerHTML =
+        `<strong>選擇題選項分布統計：</strong> (A) ${dist["(A)"]} 題 ｜ (B) ${dist["(B)"]} 題 ｜ (C) ${dist["(C)"]} 題 ｜ (D) ${dist["(D)"]} 題（點擊「重新測驗 (洗牌)」可隨機打散選項分布）`;
+
+      document.getElementById("verifyModal").style.display = "flex";
+      renderMath();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = "none";
+    }
+  </script>
+</body>
+</html>

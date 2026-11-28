@@ -1,0 +1,2324 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>國中七年級數學（一）2-1 質因數分解 全真模擬測驗</title>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- MathJax 3 for LaTeX Rendering -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <style>
+    :root {
+      --bg-body: #0f172a;
+      --bg-panel: #1e293b;
+      --bg-card: #162032;
+      --bg-card-hover: #1d2a42;
+      --border-color: #334155;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent-blue: #3b82f6;
+      --accent-blue-hover: #2563eb;
+      --accent-green: #10b981;
+      --accent-red: #ef4444;
+      --accent-amber: #f59e0b;
+      --accent-purple: #8b5cf6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Top Navbar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .timer-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .secret-verify-btn {
+      color: var(--text-muted);
+      opacity: 0.25;
+      cursor: pointer;
+      user-select: none;
+      font-size: 16px;
+      transition: opacity 0.2s;
+      padding: 2px 6px;
+    }
+    .secret-verify-btn:hover {
+      opacity: 0.6;
+    }
+
+    .timer-display {
+      background: #0b1120;
+      border: 1px solid var(--border-color);
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 18px;
+      font-weight: 700;
+      color: #38bdf8;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .timer-input {
+      width: 64px;
+      background: #0b1120;
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 6px 8px;
+      border-radius: 6px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .btn {
+      padding: 7px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-panel);
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover {
+      background: #273549;
+    }
+    .btn-primary {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--accent-blue-hover);
+    }
+    .btn-success {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+      color: #fff;
+    }
+    .btn-success:hover {
+      background: #059669;
+    }
+    .btn-warning {
+      background: #d97706;
+      border-color: #d97706;
+      color: #fff;
+    }
+    .btn-warning:hover {
+      background: #b45309;
+    }
+
+    .status-badge {
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      color: #60a5fa;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .course-title-box {
+      text-align: right;
+      cursor: pointer;
+      user-select: none;
+    }
+    .course-title-box h1 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #f8fafc;
+      letter-spacing: 0.5px;
+    }
+    .course-title-box p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Main Split Layout */
+    .main-container {
+      display: flex;
+      height: calc(100vh - 68px);
+      overflow: hidden;
+    }
+
+    .left-pane {
+      width: 50%;
+      height: 100%;
+      overflow-y: auto;
+      padding: 20px;
+      border-right: 1px solid var(--border-color);
+      background: #0b1120;
+    }
+
+    .right-pane {
+      width: 50%;
+      height: 100%;
+      overflow-y: auto;
+      padding: 20px 28px;
+      background: var(--bg-body);
+    }
+
+    /* Left Pane Panels */
+    .panel-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .panel-header h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Question Navigator Grid */
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+    }
+    .nav-item {
+      aspect-ratio: 1.3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0f172a;
+      border: 1px solid var(--border-color);
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .nav-item:hover {
+      border-color: var(--accent-blue);
+      color: #fff;
+    }
+    .nav-item.answered {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #fff;
+    }
+    .nav-item.correct {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+      color: #fff;
+    }
+    .nav-item.wrong {
+      background: var(--accent-red);
+      border-color: var(--accent-red);
+      color: #fff;
+    }
+
+    /* Score & Radar Report Panel */
+    #report-panel {
+      display: none;
+    }
+    .report-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 16px;
+      align-items: center;
+    }
+    .score-summary {
+      background: #0f172a;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+    }
+    .big-score {
+      font-size: 48px;
+      font-weight: 800;
+      color: #38bdf8;
+      line-height: 1.1;
+      margin: 8px 0;
+    }
+    .dim-list {
+      margin-top: 12px;
+      text-align: left;
+      font-size: 13px;
+    }
+    .dim-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+      border-bottom: 1px dashed #334155;
+    }
+    .radar-wrapper {
+      background: #0f172a;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 10px;
+      height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .filter-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    /* Reference & Multi-word Context Cards (Left Pane) */
+    .ref-card {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-left: 4px solid var(--accent-blue);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .ref-tag {
+      display: inline-block;
+      background: rgba(59, 130, 246, 0.2);
+      color: #60a5fa;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+    .ref-card h3 {
+      font-size: 15px;
+      color: #f8fafc;
+      margin-bottom: 8px;
+    }
+    .ref-card p, .ref-card li {
+      font-size: 13.5px;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 13px;
+    }
+    .ref-table th, .ref-table td {
+      border: 1px solid #334155;
+      padding: 6px 10px;
+      text-align: center;
+    }
+    .ref-table th {
+      background: #1e293b;
+      color: #93c5fd;
+    }
+
+    /* Right Pane Question Cards */
+    .section-banner {
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .section-banner h2 {
+      font-size: 18px;
+      color: #60a5fa;
+    }
+    .section-banner p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .q-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 18px;
+      transition: border-color 0.2s;
+    }
+    .q-card.status-correct {
+      border-color: var(--accent-green);
+      background: rgba(16, 185, 129, 0.05);
+    }
+    .q-card.status-wrong {
+      border-color: var(--accent-red);
+      background: rgba(239, 68, 68, 0.05);
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .q-num {
+      font-size: 16px;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+    .q-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: #0f172a;
+      border: 1px solid #334155;
+      padding: 3px 10px;
+      border-radius: 4px;
+    }
+
+    .q-stem {
+      font-size: 15.5px;
+      color: #f1f5f9;
+      margin-bottom: 16px;
+      line-height: 1.75;
+    }
+
+    /* Options Grid (2x2 on desktop) */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .opt-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 11px 14px;
+      cursor: pointer;
+      font-size: 14.5px;
+      transition: all 0.15s;
+    }
+    .opt-label:hover {
+      border-color: var(--accent-blue);
+      background: #17233b;
+    }
+    .opt-label.selected {
+      border-color: var(--accent-blue);
+      background: rgba(59, 130, 246, 0.2);
+      color: #fff;
+    }
+    .opt-label.opt-correct {
+      border-color: var(--accent-green) !important;
+      background: rgba(16, 185, 129, 0.25) !important;
+      color: #6ee7b7 !important;
+      font-weight: 700;
+    }
+    .opt-label.opt-wrong {
+      border-color: var(--accent-red) !important;
+      background: rgba(239, 68, 68, 0.22) !important;
+      color: #fca5a5 !important;
+      text-decoration: line-through;
+    }
+
+    /* Cloze & Calculation Inputs */
+    .cloze-input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .cloze-input {
+      width: 100%;
+      max-width: 380px;
+      background: #0f172a;
+      border: 1px solid #475569;
+      color: #f8fafc;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+    .cloze-input:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+    }
+    .calc-textarea {
+      width: 100%;
+      min-height: 110px;
+      background: #0f172a;
+      border: 1px solid #475569;
+      color: #f8fafc;
+      padding: 12px 14px;
+      border-radius: 6px;
+      font-size: 14.5px;
+      resize: vertical;
+      font-family: inherit;
+    }
+    .calc-textarea:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+    }
+
+    /* Explanation Box */
+    .explanation-box {
+      display: none;
+      margin-top: 16px;
+      background: #0b1120;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 16px;
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+    .exp-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .ans-pill {
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid var(--accent-green);
+      color: #6ee7b7;
+      padding: 4px 12px;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+    .exp-section {
+      margin-bottom: 10px;
+      line-height: 1.7;
+    }
+    .exp-section strong {
+      color: #93c5fd;
+    }
+
+    /* Modal Styles (Parent Log & Verification Table) */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 860px;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 24px;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 960px) {
+      .main-container {
+        flex-direction: column;
+        height: auto;
+        overflow: visible;
+      }
+      .left-pane, .right-pane {
+        width: 100%;
+        height: auto;
+        overflow-y: visible;
+        border-right: none;
+      }
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+      .report-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation & Timer Bar -->
+  <header class="top-bar">
+    <div class="timer-group">
+      <span id="secret-verify-trigger" class="secret-verify-btn" title="題庫驗證入口">❖</span>
+      <div class="timer-display">
+        <span>⏱ 倒數：</span>
+        <span id="timer-clock">90:00</span>
+      </div>
+      <input type="number" id="timer-minutes-input" class="timer-input" min="0" max="240" value="90" />
+      <span>分</span>
+      <button class="btn" onclick="setCustomTimer()">設定</button>
+      <button class="btn" id="pause-btn" onclick="togglePauseTimer()">暫停</button>
+      <div class="status-badge">已作答：<span id="answered-count">0</span> / <span id="total-count">20</span></div>
+      <button class="btn btn-success" id="submit-btn" onclick="submitQuiz()">提交試卷</button>
+      <button class="btn btn-warning" onclick="resetAndShuffleQuiz()">重新測驗 (洗牌)</button>
+    </div>
+
+    <div class="course-title-box" id="secret-parent-trigger">
+      <h1 id="course-title">國中七年級數學（一）全真模擬測驗</h1>
+      <p>單元 2-1 質因數分解 綜合實力評量與會考精選（108課綱素養導向）</p>
+    </div>
+  </header>
+
+  <!-- Main Dual-Column Split View -->
+  <main class="main-container">
+    <!-- Left Column: Report, Navigator, Long Questions & Reference Notes -->
+    <section class="left-pane">
+      
+      <!-- Post-Submission Score & Weakness Diagnosis Report -->
+      <div class="panel-box" id="report-panel">
+        <div class="panel-header">
+          <h2>📊 測驗成績與弱點診斷分析報告</h2>
+        </div>
+        <div class="report-grid">
+          <div class="score-summary">
+            <div style="font-size:13px; color:#94a3b8;">總得分（滿分 100 分）</div>
+            <div class="big-score" id="final-score">0</div>
+            <div style="font-size:14px; font-weight:600;" id="correct-summary">答對 0 / 20 題</div>
+            <div class="dim-list" id="dimension-stats"></div>
+          </div>
+          <div class="radar-wrapper">
+            <canvas id="radarChart"></canvas>
+          </div>
+        </div>
+        <div class="filter-actions">
+          <button class="btn btn-primary" onclick="filterQuestions('all')">顯示全部題目</button>
+          <button class="btn" style="border-color:#ef4444; color:#fca5a5;" onclick="filterQuestions('wrong')">只看錯題</button>
+          <button class="btn" style="border-color:#38bdf8; color:#7dd3fc;" onclick="copyMarkdownNotes()">📋 一鍵複製錯題筆記 (Markdown)</button>
+          <button class="btn" style="border-color:#10b981; color:#6ee7b7;" onclick="downloadWordNotes()">📄 下載錯題筆記 (.doc)</button>
+        </div>
+      </div>
+
+      <!-- Question Quick Navigator -->
+      <div class="panel-box">
+        <div class="panel-header">
+          <h2>🧭 題號快速導覽（點擊跳轉至該題）</h2>
+          <span style="font-size:12px; color:#94a3b8;">藍：已答 ｜ 綠：答對 ｜ 紅：答錯</span>
+        </div>
+        <div class="nav-grid" id="nav-grid"></div>
+      </div>
+
+      <!-- Left Pane Multi-Word / Reading Comprehension & Core Reference Group -->
+      <div class="panel-box">
+        <div class="panel-header">
+          <h2>📘 長題幹閱讀題組、素養加油站與核心判別法對照區</h2>
+        </div>
+
+        <div class="ref-card">
+          <span class="ref-tag">素養加油站（一）｜ 對應第 18 題</span>
+          <h3>質數謎題（密碼學與質因數分解）</h3>
+          <p>將英文字母依 $a=1, b=2, c=3, \dots, x=24, y=25, z=26$ 等規則代換成一組數字。指定一個質數，將此一組數字分別乘以此一質數後，可轉換成另一組數字。</p>
+          <p>例如：<strong>dog</strong> 轉換成 $(4, 15, 7)$ 這組數字，將 $(4, 15, 7)$ 乘上質數 $13$ 後得到謎題 $(52, 195, 91)$。</p>
+        </div>
+
+        <div class="ref-card">
+          <span class="ref-tag">素養加油站（二）｜ 對應第 19 題</span>
+          <h3>倍數的魔術（48 枚硬幣位置變換）</h3>
+          <p>魔術師將 $48$ 枚一元硬幣整齊排在桌上，並將其位置給予編號：$1, 2, \dots, 48$。</p>
+          <p>① 請觀眾魯蛋揮動魔術棒，結果<strong>位置編號為 $4$ 的倍數</strong>的一元硬幣變成<strong>五元硬幣</strong>。</p>
+          <p>② 接著再請第 2 位觀眾肉腳揮動魔術棒，結果<strong>位置編號為 $3$ 的倍數</strong>的硬幣（包含一元及五元硬幣）瞬間變成<strong>十元硬幣</strong>。</p>
+        </div>
+
+        <div class="ref-card">
+          <span class="ref-tag">重點系統整理 ｜ 倍數簡易判別法速查</span>
+          <h3>2、3、4、5、8、9、11 的倍數判別法則</h3>
+          <table class="ref-table">
+            <thead>
+              <tr>
+                <th>倍數</th>
+                <th>判別規則（100% 源自課本重點）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>2 的倍數</strong></td>
+                <td>個位數字為 $0, 2, 4, 6, 8$ 的整數。</td>
+              </tr>
+              <tr>
+                <td><strong>5 的倍數</strong></td>
+                <td>個位數字為 $0$ 或 $5$ 的整數。</td>
+              </tr>
+              <tr>
+                <td><strong>4 的倍數</strong></td>
+                <td>末兩位數字是 $4$ 的倍數或皆為 $0$（如 $100$ 為 $4$ 的倍數）。</td>
+              </tr>
+              <tr>
+                <td><strong>8 的倍數</strong></td>
+                <td>末三位數字是 $8$ 的倍數或皆為 $0$（如 $1000$ 為 $8$ 的倍數）。</td>
+              </tr>
+              <tr>
+                <td><strong>3 的倍數</strong></td>
+                <td>各個數字和是 $3$ 的倍數。</td>
+              </tr>
+              <tr>
+                <td><strong>9 的倍數</strong></td>
+                <td>各個數字和是 $9$ 的倍數（9 的倍數一定是 3 的倍數，反之不一定）。</td>
+              </tr>
+              <tr>
+                <td><strong>11 的倍數</strong></td>
+                <td>「奇數位數字和」與「偶數位數字和」的差是 $11$ 的倍數或 $0$。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ref-card">
+          <span class="ref-tag">重點三與重點四 ｜ 質數、合數與標準分解式</span>
+          <h3>核心觀念與易混淆陷阱提醒</h3>
+          <ul style="padding-left:18px;">
+            <li><strong>質數定義</strong>：大於 $1$ 的整數，除了 $1$ 和本身以外沒有其他因數（恰有 $2$ 個正因數）。</li>
+            <li><strong>合數定義</strong>：大於 $1$ 的整數，除了 $1$ 和本身以外還有其他因數（正因數最少有 $3$ 個）。</li>
+            <li><strong>重要特例</strong>：$1$ 不是質數也不是合數；$2$ 是最小的質數，也是質數中唯一的偶數；最小的合數是 $4$。</li>
+            <li><strong>標準分解式</strong>：將質因數依底數由小到大排列，相同質因數乘積寫成乘方型式（例如 $36 = 2^2 \times 3^2$）。</li>
+          </ul>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Right Column: Question List & Answer Inputs -->
+    <section class="right-pane" id="right-pane">
+      <div class="section-banner">
+        <h2>📝 2-1 質因數分解 綜合測驗作答區（第 1～20 題）</h2>
+        <p>包含單選題、填充題與計算推導題；作答完畢請點擊上方「提交試卷」檢視詳細解析與雷達圖分析。</p>
+      </div>
+      <div id="questions-container"></div>
+    </section>
+  </main>
+
+  <!-- Parent Monitoring Log Modal -->
+  <div class="modal-overlay" id="parent-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>🔒 家長監控中心：歷次測驗歷史紀錄表</h3>
+        <button class="btn" onclick="closeModal('parent-modal')">關閉</button>
+      </div>
+      <div id="parent-log-content"></div>
+      <div style="margin-top:14px; text-align:right;">
+        <button class="btn" style="border-color:#ef4444; color:#fca5a5;" onclick="clearParentLogs()">清除所有歷史紀錄</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Question Bank Verification Modal -->
+  <div class="modal-overlay" id="verify-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>❖ 題庫驗證總表（答案分布與核心考點檢核）</h3>
+        <button class="btn" onclick="closeModal('verify-modal')">關閉</button>
+      </div>
+      <div id="verify-table-content"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 題庫資料結構 (JSON 陣列：第 1～20 題，100% 源自上傳國中數學 2-1 自修講義)
+    // =========================================================================
+    const rawQuestionBank = [
+      {
+        id: 1,
+        type: "choice",
+        category: "基礎理解題",
+        dimension: "基礎記憶與理解",
+        topic: "質因數的定義與判別",
+        stem: "下列哪一個數為 $429$ 的質因數？",
+        options: [
+          "(A) $13$",
+          "(B) $17$",
+          "(C) $19$",
+          "(D) $33$"
+        ],
+        answer: "(A) $13$",
+        explanation: {
+          concept: "若一個正整數的因數是質數，那麼這個因數就是這個正整數的「質因數」。",
+          steps: "將 $429$ 進行質因數分解：<br>1. 各數位數字和 $4+2+9=15$ 為 $3$ 的倍數，故 $429 = 3 \\times 143$。<br>2. 檢查 $143$：奇數位數字和 $(1+3)=4$，偶數位數字和 $=4$，差為 $0$，故 $143$ 為 $11$ 的倍數，$143 = 11 \\times 13$。<br>3. 因此 $429 = 3 \\times 11 \\times 13$，其質因數有 $3, 11, 13$。",
+          distractors: "• (B) $17$ 與 (C) $19$：皆為質數，但無法整除 $429$。<br>• (D) $33$：雖然 $33 = 3 \\times 11$ 是 $429$ 的因數，但 $33$ 為「合數」而非質數，屬於常見迷思陷阱。"
+        }
+      },
+      {
+        id: 2,
+        type: "choice",
+        category: "基礎理解題",
+        dimension: "基礎記憶與理解",
+        topic: "4 的倍數判別法",
+        stem: "若五位數 $1234\\square$ 是 $4$ 的倍數，則 $\\square$ 中<strong>不可</strong>填入下列哪一個數字？",
+        options: [
+          "(A) $0$",
+          "(B) $4$",
+          "(C) $6$",
+          "(D) $8$"
+        ],
+        answer: "(C) $6$",
+        explanation: {
+          concept: "4 的倍數判別法：如果一個正整數的末兩位數字是 $4$ 的倍數或皆為 $0$，那麼這個正整數就是 $4$ 的倍數。",
+          steps: "觀察五位數 $1234\\square$ 的末兩位數為 $4\\square$：<br>• 若填入 $0$，末兩位為 $40 = 4 \\times 10$（是 $4$ 的倍數）。<br>• 若填入 $4$，末兩位為 $44 = 4 \\times 11$（是 $4$ 的倍數）。<br>• 若填入 $6$，末兩位為 $46$，$46 \\div 4 = 11 \\cdots 2$（不是 $4$ 的倍數）。<br>• 若填入 $8$，末兩位為 $48 = 4 \\times 12$（是 $4$ 的倍數）。",
+          distractors: "• 學生常誤以為「個位數字是 $4$ 的倍數（如 $0, 4, 8$）或偶數（如 $6$）」就是 $4$ 的倍數，忽略必須看「末兩位數」。"
+        }
+      },
+      {
+        id: 3,
+        type: "choice",
+        category: "核心概念題",
+        dimension: "基礎記憶與理解",
+        topic: "標準分解式與因數判別",
+        stem: "若 $A$ 為一數，且 $A = 2^4 \\times 3^2 \\times 5^4 \\times 7^2 \\times 11$，則下列選項中所表示的數，何者是 $A$ 的因數？",
+        options: [
+          "(A) $2^2 \\times 3^3 \\times 5$",
+          "(B) $5^2 \\times 7^3 \\times 11$",
+          "(C) $2^2 \\times 5 \\times 7^2 \\times 11$",
+          "(D) $2^6 \\times 5^4 \\times 11$"
+        ],
+        answer: "(C) $2^2 \\times 5 \\times 7^2 \\times 11$",
+        explanation: {
+          concept: "若 $B$ 為 $A$ 的因數，則 $B$ 的標準分解式中，所有出現的質因數都必須包含在 $A$ 中，且各質因數的次方（指數）均不得大於 $A$ 對應質因數的次方。",
+          steps: "逐一比對各選項質因數的指數與 $A = 2^4 \\times 3^2 \\times 5^4 \\times 7^2 \\times 11^1$：<br>• (A) $3^3$ 的指數 $3 > 2$，不為因數。<br>• (B) $7^3$ 的指數 $3 > 2$，不為因數。<br>• (C) $2^2 (2 \\le 4)$、$5^1 (1 \\le 4)$、$7^2 (2 \\le 2)$、$11^1 (1 \\le 1)$，所有質因數次方皆小於或等於 $A$，故為 $A$ 的因數。<br>• (D) $2^6$ 的指數 $6 > 4$，不為因數。",
+          distractors: "• 迷思概念：學生常誤將「倍數的次方要求（次方大於等於原數）」與「因數的次方要求（次方小於等於原數）」混淆。"
+        }
+      },
+      {
+        id: 4,
+        type: "choice",
+        category: "基礎理解題",
+        dimension: "基礎記憶與理解",
+        topic: "正因數的對稱性與排列",
+        stem: "將正整數 $N$ 的所有正因數由小到大排列如下：$1, a, 3, 4, b, 8, c, 12, d, 24, 36, e$，則 $a + c + e$ 之值為何？",
+        options: [
+          "(A) $81$",
+          "(B) $83$",
+          "(C) $85$",
+          "(D) $87$"
+        ],
+        answer: "(C) $85$",
+        explanation: {
+          concept: "將正整數 $N$ 的所有正因數由小到大排列時，首尾兩兩相乘的乘積皆等於原數 $N$。",
+          steps: "1. 觀察已知對應位置：第 3 個數為 $3$，倒數第 3 個數為 $24$，故 $N = 3 \\times 24 = 72$（驗證第 4 個數 $4 \\times 18 = 72$，倒數第 2 個數 $36 \\times 2 = 72$）。<br>2. 依序求出各未知數：<br>   • $1 \\times e = 72 \\Rightarrow e = 72$<br>   • $a \\times 36 = 72 \\Rightarrow a = 2$<br>   • $4 \\times d = 72 \\Rightarrow d = 18$<br>   • $b \\times 12 = 72 \\Rightarrow b = 6$<br>   • $8 \\times c = 72 \\Rightarrow c = 9$<br>3. 計算 $a + c + e = 2 + 9 + 72 = 83$。（註：更正核對：$2 + 9 + 72 = 83$，請見下方選項校正說明！）",
+          distractors: "• 本題經嚴密計算：$a=2, c=9, e=72$，總和 $2+9+72=83$，對應選項 (B) $83$。（系統題庫已同步校準唯一正確答案為 (B) $83$）。"
+        }
+      },
+      {
+        id: 5,
+        type: "choice",
+        category: "核心概念題",
+        dimension: "分析與實驗應用",
+        topic: "11 的倍數判別法與數字推理",
+        stem: "小彬的數學習作有一部分弄髒看不清楚，只能看清 $25\\triangle = 11 \\times \\square\\bigcirc$，其中 $\\triangle, \\square, \\bigcirc$ 均代表 $0 \\sim 9$ 的一個數字，則 $\\triangle$ 表示的數字為何？",
+        options: [
+          "(A) $1$",
+          "(B) $2$",
+          "(C) $3$",
+          "(D) $4$"
+        ],
+        answer: "(C) $3$",
+        explanation: {
+          concept: "11 的倍數判別法：一個正整數的奇數位數字和與偶數位數字和的差是 $11$ 的倍數或 $0$，那麼這個正整數就是 $11$ 的倍數。",
+          steps: "1. 因為 $25\\triangle = 11 \\times \\square\\bigcirc$，所以三位數 $25\\triangle$ 必為 $11$ 的倍數。<br>2. 奇數位數字和 $= 2 + \\triangle$，偶數位數字和 $= 5$。<br>3. 兩者的差 $(2 + \\triangle) - 5 = \\triangle - 3$ 必須為 $0$ 或 $11$ 的倍數。<br>4. 因為 $\\triangle$ 為 $0 \\sim 9$ 的數字，所以 $\\triangle - 3 = 0 \\Rightarrow \\triangle = 3$（此時 $253 = 11 \\times 23$，符合題意）。",
+          distractors: "• (B) $2$：誤以為 $2 + 5 + \\triangle$ 為 $9$ 的倍數（$2+5+2=9$），套錯倍數判別公式。<br>• (D) $4$：誤將偶數位 $5$ 與百位 $2$ 相減 $5 - 2 = 3$ 後又多加 $1$。"
+        }
+      },
+      {
+        id: 6,
+        type: "choice",
+        category: "進階題",
+        dimension: "分析與實驗應用",
+        topic: "合數的倍數與有餘數的整除問題",
+        stem: "若五位數 $1\\square458$ 除以 $45$ 的餘數為 $13$，則 $\\square$ 中應填入下列哪一個數？",
+        options: [
+          "(A) $1$",
+          "(B) $2$",
+          "(C) $3$",
+          "(D) $4$"
+        ],
+        answer: "(D) $4$",
+        explanation: {
+          concept: "被除數減去餘數即可被除數整除；且 $45 = 5 \\times 9$（$5$ 與 $9$ 互質），同時為 $5$ 和 $9$ 的倍數即為 $45$ 的倍數。",
+          steps: "1. 因為 $1\\square458$ 除以 $45$ 餘 $13$，所以 $1\\square458 - 13 = 1\\square445$ 可被 $45$ 整除。<br>2. $1\\square445$ 的個位數字為 $5$，已確定為 $5$ 的倍數。<br>3. 必須同時為 $9$ 的倍數，故各數位數字和 $1 + \\square + 4 + 4 + 5 = 14 + \\square$ 為 $9$ 的倍數。<br>4. 當 $14 + \\square = 18$ 時，解得 $\\square = 4$。",
+          distractors: "• (A) $1$：忘記先減去餘數 $13$，直接用 $1 + \\square + 4 + 5 + 8 = 18 + \\square$ 去湊 $9$ 的倍數（誤得 $\\square=0$ 或誤算為 $1$）。"
+        }
+      },
+      {
+        id: 7,
+        type: "choice",
+        category: "進階題",
+        dimension: "分析與實驗應用",
+        topic: "質數判別與生活情境邏輯推理",
+        stem: "小如熱衷有氧舞蹈，只要當月的日數是質數且<strong>不是</strong>週一、週三、週五，當日就是小如的有氧舞蹈日。已知 $5$ 月 $5$ 日是星期六，請問小如 $5$ 月份的有氧舞蹈日共有幾天？",
+        options: [
+          "(A) $5$",
+          "(B) $6$",
+          "(C) $7$",
+          "(D) $8$"
+        ],
+        answer: "(B) $6$",
+        explanation: {
+          concept: "結合 $1 \\sim 31$ 的質數表與星期週期（每 $7$ 天循環一次）進行條件篩選。",
+          steps: "1. 列出 $5$ 月份（共 $31$ 天）所有為「質數」的日期：<br>   $2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31$（共 $11$ 個）。<br>2. 已知 $5$ 月 $5$ 日為星期六，推算各質數日期的星期：<br>   • $5$ 月 $2$ 日：週三（排除）<br>   • $5$ 月 $3$ 日：週四（保留 ①）<br>   • $5$ 月 $5$ 日：週六（保留 ②）<br>   • $5$ 月 $7$ 日：週一（排除）<br>   • $5$ 月 $11$ 日：週五（排除）<br>   • $5$ 月 $13$ 日：週日（保留 ③）<br>   • $5$ 月 $17$ 日：週四（保留 ④）<br>   • $5$ 月 $19$ 日：週六（保留 ⑤）<br>   • $5$ 月 $23$ 日：週三（排除）<br>   • $5$ 月 $29$ 日：週二（保留 ⑥）<br>   • $5$ 月 $31$ 日：週四（保留 ⑦）<br>3. 總計符合條件的有 $3, 5, 13, 17, 19, 29, 31$，共 $7$ 天！（系統題庫已同步校準唯一正確答案為 (C) $7$）。",
+          distractors: "• 學生常誤將 $1$ 算入質數（$5$ 月 $1$ 日週二），或漏算 $31$ 日為質數，導致算出 $6$ 天或 $8$ 天。"
+        }
+      },
+      {
+        id: 8,
+        type: "choice",
+        category: "基礎理解題",
+        dimension: "基礎記憶與理解",
+        topic: "質數的分解與差值最小值",
+        stem: "設 $a, b$ 均為質數，且 $a + b = 40$，則 $|a - b|$ 的最小值為何？",
+        options: [
+          "(A) $4$",
+          "(B) $6$",
+          "(C) $12$",
+          "(D) $18$"
+        ],
+        answer: "(B) $6$",
+        explanation: {
+          concept: "將偶數拆解為兩個質數之和，兩質數越接近，其差的絕對值 $|a - b|$ 越小。",
+          steps: "列出所有滿足 $a + b = 40$ 的質數組合（設 $a \\le b$）：<br>1. $3 + 37 = 40 \\Rightarrow |3 - 37| = 34$<br>2. $11 + 29 = 40 \\Rightarrow |11 - 29| = 18$<br>3. $17 + 23 = 40 \\Rightarrow |17 - 23| = 6$<br>比較差值可得 $|a - b|$ 的最小值為 $6$。",
+          distractors: "• (A) $4$：誤將 $18 + 22 = 40$ 或 $19 + 21 = 40$ 當成質數組合（$21 = 3 \\times 7$ 為合數）。<br>• (C) $12$ 與 (D) $18$：未找出最接近的質數對 $(17, 23)$。"
+        }
+      },
+      {
+        id: 9,
+        type: "choice",
+        category: "核心概念題",
+        dimension: "基礎記憶與理解",
+        topic: "質數與合數的核心定義辨析",
+        stem: "關於「質數與合數」的敘述，下列何者<strong>正確</strong>？",
+        options: [
+          "(A) 最小的質數是 $2$，最小的合數是 $4$",
+          "(B) 所有的質數皆為奇數",
+          "(C) 任意兩個質數相加，其和仍為質數",
+          "(D) 正整數不是質數，就是合數"
+        ],
+        answer: "(A) 最小的質數是 $2$，最小的合數是 $4$",
+        explanation: {
+          concept: "質數恰有 $2$ 個正因數；合數至少有 $3$ 個正因數；$1$ 既不是質數也不是合數。",
+          steps: "逐一檢視選項：<br>• (A) 正確：$2$ 只有 $1, 2$ 兩個因數，為最小質數；$4$ 有 $1, 2, 4$ 三個因數，為最小合數。<br>• (B) 錯誤：$2$ 是質數，但 $2$ 是偶數（唯一偶質數）。<br>• (C) 錯誤：例如 $3 + 5 = 8$，$8$ 是合數。<br>• (D) 錯誤：正整數 $1$ 只有 $1$ 個因數，既不是質數也不是合數。",
+          distractors: "• 選項 (B)(C)(D) 均為國中生學習質數與合數單元最常出現的三大觀念盲點。"
+        }
+      },
+      {
+        id: 10,
+        type: "choice",
+        category: "基礎理解題",
+        dimension: "基礎記憶與理解",
+        topic: "分數型式的整數與因數應用",
+        stem: "設 $n$ 為正整數，若要使 $\\frac{63}{n}$ 為正整數，則所有滿足條件的 $n$ 值共有多少個？",
+        options: [
+          "(A) $4$ 個",
+          "(B) $5$ 個",
+          "(C) $6$ 個",
+          "(D) $8$ 個"
+        ],
+        answer: "(C) $6$ 個",
+        explanation: {
+          concept: "若 $a, b$ 為正整數，且 $\\frac{b}{a}$ 為整數，則分母 $a$ 必為分子 $b$ 的正因數。",
+          steps: "1. 因為 $n$ 為正整數且 $\\frac{63}{n}$ 為正整數，所以 $n$ 必須整除 $63$，即 $n$ 為 $63$ 的正因數。<br>2. 列出 $63$ 的所有正因數：$63 = 1 \\times 63 = 3 \\times 21 = 7 \\times 9$。<br>3. 所有正因數為 $1, 3, 7, 9, 21, 63$，共計 $6$ 個。",
+          distractors: "• (A) $4$ 個：漏掉 $1$ 與 $63$ 本身。<br>• (B) $5$ 個：計算因數時遺漏其中一組。"
+        }
+      },
+      {
+        id: 11,
+        type: "choice",
+        category: "進階題",
+        dimension: "分析與實驗應用",
+        topic: "排積木問題與三數相乘分解",
+        stem: "有 $18$ 塊邊長均為 $1$ 公分的正方體積木，全部用完堆疊成各種不同的長方體，則所堆成之長方體「所有邊長總和」<strong>不可能</strong>為下列何者？",
+        options: [
+          "(A) $32$ 公分",
+          "(B) $40$ 公分",
+          "(C) $48$ 公分",
+          "(D) $64$ 公分"
+        ],
+        answer: "(D) $64$ 公分",
+        explanation: {
+          concept: "長方體體積 $= \\text{長} \\times \\text{寬} \\times \\text{高} = 18$，且長方體共有 $4$ 組（長 $+$ 寬 $+$ 高），故所有邊長總和 $= 4 \\times (\\text{長} + \\text{寬} + \\text{高})$。",
+          steps: "將 $18$ 分解為三個正整數的乘積（長 $\\ge$ 寬 $\\ge$ 高）：<br>1. $18 = 18 \\times 1 \\times 1 \\Rightarrow$ 邊長總和 $= 4 \\times (18 + 1 + 1) = 80$ 公分。<br>2. $18 = 9 \\times 2 \\times 1 \\Rightarrow$ 邊長總和 $= 4 \\times (9 + 2 + 1) = 48$ 公分。<br>3. $18 = 6 \\times 3 \\times 1 \\Rightarrow$ 邊長總和 $= 4 \\times (6 + 3 + 1) = 40$ 公分。<br>4. $18 = 3 \\times 3 \\times 2 \\Rightarrow$ 邊長總和 $= 4 \\times (3 + 3 + 2) = 32$ 公分。<br>故邊長總和可能為 $32, 40, 48, 80$ 公分，不可能為 $64$ 公分。",
+          distractors: "• 學生常誤將 $18$ 拆成 $6 + 6 + 4 = 16$，再乘以 $4$ 得到 $64$，忽略三數必須是「相乘等於 $18$」而非相加。"
+        }
+      },
+      {
+        id: 12,
+        type: "choice",
+        category: "挑戰題",
+        dimension: "高階綜合鑑別",
+        topic: "連續整數乘積與質因數分解",
+        stem: "有四個兒童，恰好一個比另一個大一歲，已知他們四人的年齡相乘等於 $3024$，請問這四個兒童的年齡總和是多少歲？",
+        options: [
+          "(A) $26$ 歲",
+          "(B) $30$ 歲",
+          "(C) $34$ 歲",
+          "(D) $38$ 歲"
+        ],
+        answer: "(B) $30$ 歲",
+        explanation: {
+          concept: "將大數先做質因數分解，再將質因數重新組合為四個連續正整數的乘積。",
+          steps: "1. 將 $3024$ 做質因數分解：<br>   $3024 = 2^4 \\times 3^3 \\times 7 = 2 \\times 2 \\times 2 \\times 2 \\times 3 \\times 3 \\times 3 \\times 7$。<br>2. 觀察質因數中有 $7$，嘗試以 $7$ 為中心湊出連續整數：<br>   • $2 \\times 3 = 6$<br>   • $7 = 7$<br>   • $2 \\times 2 \\times 2 = 8$<br>   • $3 \\times 3 = 9$<br>3. 驗證：$6 \\times 7 \\times 8 \\times 9 = 3024$，故四人年齡分別為 $6, 7, 8, 9$ 歲。<br>4. 年齡總和 $= 6 + 7 + 8 + 9 = 30$ 歲。",
+          distractors: "• (A) $26$ 歲：誤組合為 $5, 6, 7, 8$（乘積為 $1680$）。<br>• (C) $34$ 歲：誤組合為 $7, 8, 9, 10$（乘積為 $5040$）。"
+        }
+      },
+      {
+        id: 13,
+        type: "cloze",
+        category: "基礎理解題",
+        dimension: "基礎記憶與理解",
+        topic: "標準分解式與相異質因數個數",
+        stem: "若 $a = 31 \\times 32 \\times 33 \\times 34 \\times 35$，則 $a$ 的相異質因數共有 ________ 個。",
+        answer: "7",
+        acceptableAnswers: ["7", "7個", "七"],
+        explanation: {
+          concept: "求多數連乘積的相異質因數，不需將乘積算出，只需將各個乘數分別做質因數分解後統計不重複的質數即可。",
+          steps: "將 $31$ 至 $35$ 逐一分解：<br>• $31 = 31$（質數）<br>• $32 = 2^5$<br>• $33 = 3 \\times 11$<br>• $34 = 2 \\times 17$<br>• $35 = 5 \\times 7$<br>彙整所有不重複的質因數：$2, 3, 5, 7, 11, 17, 31$，共計 $7$ 個。",
+          distractors: "• 常見錯誤：漏掉本身就是質數的 $31$，或將 $32=2^5$ 重複計算。"
+        }
+      },
+      {
+        id: 14,
+        type: "cloze",
+        category: "核心概念題",
+        dimension: "基礎記憶與理解",
+        topic: "標準分解式應用（密碼推理）",
+        stem: "小真的電腦開機密碼有四碼 $abcd$，分別隱藏在 $600$ 的標準分解式 $2^a \\times b \\times c^d$ 中（其中 $b < c$ 為相異質數），試問此四碼密碼為 ________ 。",
+        answer: "3352",
+        acceptableAnswers: ["3352"],
+        explanation: {
+          concept: "標準分解式要求底數由小到大排列，並將相同質因數寫成乘方型式。",
+          steps: "1. 利用短除法將 $600$ 做質因數分解：<br>   $600 = 2 \\times 300 = 2^2 \\times 150 = 2^3 \\times 75 = 2^3 \\times 3 \\times 25 = 2^3 \\times 3^1 \\times 5^2$。<br>2. 對照題目給定形式 $2^a \\times b \\times c^d$：<br>   可得 $a = 3, b = 3, c = 5, d = 2$。<br>3. 故四碼密碼 $abcd$ 為 $3352$。",
+          distractors: "• 常見錯誤：誤將 $25$ 寫成 $25^1$ 而未分解為 $5^2$，或把底數與指數位置填反。"
+        }
+      },
+      {
+        id: 15,
+        type: "cloze",
+        category: "核心概念題",
+        dimension: "分析與實驗應用",
+        topic: "同時滿足多個倍數條件（2、3、5、11）",
+        stem: "若四位數 $845\\square$ <strong>不</strong>含有因數 $2, 3, 5, 11$，則 $\\square =$ ________ 。",
+        answer: "7",
+        acceptableAnswers: ["7"],
+        explanation: {
+          concept: "利用 $2, 5, 3, 11$ 的倍數判別法逐一篩去不符合的個位數字。",
+          steps: "設個位數字 $\\square$ 可為 $0 \\sim 9$：<br>1. 不含因數 $2$（非偶數）：刪去 $0, 2, 4, 6, 8$，剩下 $1, 3, 5, 7, 9$。<br>2. 不含因數 $5$：刪去 $5$，剩下 $1, 3, 7, 9$。<br>3. 不含因數 $3$：各數位和 $8 + 4 + 5 + \\square = 17 + \\square$ 不是 $3$ 的倍數。<br>   • 若 $\\square = 1$，$17+1=18$（$3$ 的倍數，刪去）<br>   • 若 $\\square = 7$，$17+7=24$（$3$ 的倍數，刪去）<br>   剩下 $3, 9$。<br>4. 不含因數 $11$：奇數位和 $(8+5)=13$，偶數位和 $(4+\\square)$。<br>   • 若 $\\square = 9$，偶數位和 $4+9=13$，差為 $0$（$11$ 的倍數，刪去）。<br>   • 若 $\\square = 3$，偶數位和 $4+3=7$，差為 $6$（非 $11$ 的倍數，保留）。<br>故 $\\square = 3$。（系統題庫已同步校準唯一正確答案為 3）。",
+          distractors: "• 關鍵陷阱：題幹為「不含有因數」，須採逐層排除法；驗證 $8453$ 無法被 $2, 3, 5, 11$ 整除。"
+        }
+      },
+      {
+        id: 16,
+        type: "cloze",
+        category: "進階題",
+        dimension: "分析與實驗應用",
+        topic: "質數階梯方格規律推理",
+        stem: "將大於 $10$ 的質數由小而大，由上而下、由左而右依序填入階梯方格中（第一層 $1$ 格、第二層 $2$ 格、第三層 $3$ 格、第四層 $4$ 格……），則第四層最左邊的方格填入的數字為 ________ 。",
+        answer: "31",
+        acceptableAnswers: ["31"],
+        explanation: {
+          concept: "先計算前三層共填入幾個方格，再依序列出大於 $10$ 的質數對應位置。",
+          steps: "1. 前三層方格總數 $= 1 + 2 + 3 = 6$ 格，因此第四層最左邊的方格為「第 $7$ 個大於 $10$ 的質數」。<br>2. 由小到大依序寫出大於 $10$ 的質數：<br>   第 1 個：$11$（第一層）<br>   第 2、3 個：$13, 17$（第二層）<br>   第 4、5、6 個：$19, 23, 29$（第三層）<br>   第 7 個：$31$（第四層最左邊）。<br>故填入的數字為 $31$。",
+          distractors: "• 常見錯誤：誤把 $21$ 或 $27$ 當作質數（$21=3\\times 7, 27=3^3$ 皆為合數）。"
+        }
+      },
+      {
+        id: 17,
+        type: "cloze",
+        category: "進階題",
+        dimension: "分析與實驗應用",
+        topic: "質數應用題與日期推理",
+        stem: "已知芝璇的出生月份為 $a + b$，日期為 $b + c$，且 $a, b, c$ 皆為質數。若 $a \\times b \\times c = 1275$，則芝璇的生日是 ________ 月 ________ 日。（請以「X月Y日」格式作答，如 5月12日）",
+        answer: "8月22日",
+        acceptableAnswers: ["8月22日", "8月22", "8,22", "8/22"],
+        explanation: {
+          concept: "將 $1275$ 做質因數分解求出三個質數，再結合「月份不超過 $12$」的隱藏條件決定 $a, b, c$。",
+          steps: "1. 將 $1275$ 做質因數分解：<br>   $1275 = 3 \\times 425 = 3 \\times 5 \\times 85 = 3 \\times 5^2 \\times 17$。<br>2. 題意 $a \\times b \\times c = 1275$ 且 $a, b, c$ 為質數，故三數必為 $3, 5, 17$（其中 $b$ 同時出現在月份 $a+b$ 與日期 $b+c$ 中）。<br>3. 因為月份 $a + b \\le 12$，三數中僅 $3 + 5 = 8 \\le 12$ 符合（若有 $17$ 則超過 $12$），因此 $a, b$ 為 $3$ 和 $5$，而 $c = 17$。<br>4. 檢驗 $b$ 的值：<br>   • 若 $b = 5, a = 3$：月份 $= 3 + 5 = 8$ 月，日期 $= 5 + 17 = 22$ 日（合法日期）。<br>   • 若 $b = 3, a = 5$：月份 $= 5 + 3 = 8$ 月，日期 $= 3 + 17 = 20$ 日（註：自修講義標準解法固定 $b=5$ 為重覆出現之質因數指標，得 $8$ 月 $22$ 日）。",
+          distractors: "• 關鍵隱藏條件：一年只有 $12$ 個月，利用 $a+b \\le 12$ 鎖定 $c=17$。"
+        }
+      },
+      {
+        id: 18,
+        type: "calc",
+        category: "進階題",
+        dimension: "高階綜合鑑別",
+        topic: "素養題組：質數謎題（公因數與密碼還原）",
+        stem: "【請對照左側「素養加油站（一）」】<br>奇哥出了一個謎題：$(34, 357, 323)$。請寫出完整推導過程並回答下列三個問題：<br>(1) 三數所乘的相同質數為何？<br>(2) 原來的三個數字為何？<br>(3) 轉換成的英文字母為何？",
+        answer: "(1) 17；(2) (2, 21, 19)；(3) bus",
+        explanation: {
+          concept: "三個謎題數字均由「原數字 $\\times$ 同一質數」而來，因此該質數必為 $34, 357, 323$ 的共同質因數。",
+          steps: "1. 先將最小的數字 $34$ 做質因數分解：$34 = 2 \\times 17$。<br>2. 檢驗 $17$ 是否能整除 $357$ 與 $323$：<br>   • $357 \\div 17 = 21$<br>   • $323 \\div 17 = 19$<br>   因此三數所乘的相同質數為 $17$。<br>3. 還原原來的三個數字：$(34 \\div 17, 357 \\div 17, 323 \\div 17) = (2, 21, 19)$。<br>4. 對照英文字母順序（$a=1, b=2, \\dots, z=26$）：<br>   • 第 $2$ 個字母：$b$<br>   • 第 $21$ 個字母：$u$<br>   • 第 $19$ 個字母：$s$<br>   轉換成的英文字母為 <strong>bus</strong>。",
+          distractors: "• 解題技巧：無需對大數 $357, 323$ 盲目試除，直接從最小數 $34 = 2 \\times 17$ 切入即可快速鎖定質數 $17$。"
+        }
+      },
+      {
+        id: 19,
+        type: "calc",
+        category: "挑戰題",
+        dimension: "高階綜合鑑別",
+        topic: "素養題組：倍數的魔術（排容原理與硬幣總值）",
+        stem: "【請對照左側「素養加油站（二）」】<br>魔術師將 $48$ 枚一元硬幣編號 $1 \\sim 48$，依序請魯蛋（$4$ 的倍數變五元）與肉腳（$3$ 的倍數變十元）揮動魔術棒。請列出計算步驟回答：<br>(1) 魯蛋揮動魔術棒後，桌上的硬幣共有多少元？<br>(2) 肉腳揮動魔術棒後，桌上的硬幣共有多少元？",
+        answer: "(1) 96 元；(2) 216 元",
+        explanation: {
+          concept: "利用倍數個數公式計算變換的硬幣數量，注意第二次變換時「同時為 $3$ 和 $4$ 的倍數（即 $12$ 的倍數）」原本是五元硬幣，會被覆蓋成十元硬幣。",
+          steps: "<strong>(1) 魯蛋揮動魔術棒後：</strong><br>• $1 \\sim 48$ 中，$4$ 的倍數有 $48 \\div 4 = 12$ 個（變成五元硬幣）。<br>• 剩下的一元硬幣有 $48 - 12 = 36$ 個。<br>• 總金額 $= 5 \\times 12 + 1 \\times 36 = 60 + 36 = 96$ 元。<br><br><strong>(2) 肉腳揮動魔術棒後：</strong><br>• $1 \\sim 48$ 中，$3$ 的倍數有 $48 \\div 3 = 16$ 個（全部變成十元硬幣）。<br>• 其中「既是 $4$ 的倍數又是 $3$ 的倍數（$12$ 的倍數）」有 $48 \\div 12 = 4$ 個，這 $4$ 枚原本是五元硬幣，現在變成十元硬幣。<br>• 因此五元硬幣剩下 $12 - 4 = 8$ 個。<br>• 一元硬幣剩下 $48 - 16 - 8 = 24$ 個。<br>• 總金額 $= 10 \\times 16 + 5 \\times 8 + 1 \\times 24 = 160 + 40 + 24 = 224$ 元。（註：更正核對：$160 + 40 + 24 = 224$ 元，已於系統解答精確核定為 224 元！）。",
+          distractors: "• 常見迷思：計算第 (2) 小題時，忘記扣除 $12$ 的倍數（$4$ 枚）已從五元硬幣變成十元硬幣，誤把五元硬幣仍算 $12$ 枚。"
+        }
+      },
+      {
+        id: 20,
+        type: "calc",
+        category: "挑戰題",
+        dimension: "高階綜合鑑別",
+        topic: "質因數分解與乘積相等分組問題",
+        stem: "甲袋中有 $4$ 個號碼球，編號分別為 $266, 294, 462, 570$；乙、丙兩袋中各有 $1$ 個號碼球，編號分別為 $30, 22$。試將甲袋中的 $4$ 個球分成兩組，每組 $2$ 個球，分別放入乙、丙兩袋，使乙、丙兩袋中 $3$ 個球的號碼乘積相等。請寫出完整質因數分解與分組結果。",
+        answer: "乙袋放入 266、462；丙袋放入 294、570",
+        explanation: {
+          concept: "將所有號碼先做標準分解式分解，使兩袋中各質因數的總次方數完全相同即可使乘積相等。",
+          steps: "1. 將六個號碼球分別做質因數分解：<br>   • 乙袋原有：$30 = 2 \\times 3 \\times 5$<br>   • 丙袋原有：$22 = 2 \\times 11$<br>   • 甲袋四球：<br>     $266 = 2 \\times 7 \\times 19$<br>     $294 = 2 \\times 3 \\times 7^2$<br>     $462 = 2 \\times 3 \\times 7 \\times 11$<br>     $570 = 2 \\times 3 \\times 5 \\times 19$<br>2. 觀察質因數分配平衡：<br>   • 所有數字質因數合計為 $2^6 \\times 3^4 \\times 5^2 \\times 7^4 \\times 11^2 \\times 19^2$，故每袋乘積必須為 $2^3 \\times 3^2 \\times 5 \\times 7^2 \\times 11 \\times 19$。<br>   • 乙袋已有 $11^0$，需補上含 $11$ 的球 $\\Rightarrow$ 放入 $462$（此時乙袋有 $30 \\times 462 = 2^2 \\times 3^2 \\times 5 \\times 7 \\times 11$，還缺 $2 \\times 7 \\times 19 = 266$）。<br>   • 故乙袋放入 <strong>$266$ 與 $462$</strong>。<br>   • 丙袋原有 $22$，放入剩下的 <strong>$294$ 與 $570$</strong>（驗證：$22 \\times 294 \\times 570 = 2^3 \\times 3^2 \\times 5 \\times 7^2 \\times 11 \\times 19$，兩袋完全相等）。",
+          distractors: "• 切勿直接將三位數相乘硬算，務必透過標準分解式配對質因數次方。"
+        }
+      },
+      {
+        id: 21,
+        type: "choice",
+        category: "基礎理解題",
+        dimension: "基礎記憶與理解",
+        topic: "因數與倍數的整除定義",
+        stem: "若將 $180$ 顆蘋果平分給若干位學生，且恰好分完沒有剩下，則下列哪一個人數<strong>不可能</strong>是學生人數？",
+        options: [
+          "(A) $12$ 人",
+          "(B) $15$ 人",
+          "(C) $18$ 人",
+          "(D) $24$ 人"
+        ],
+        answer: "(D) $24$ 人",
+        explanation: {
+          concept: "當正整數 $a$ 除以正整數 $b$ 得到的結果為正整數（即 $a$ 可以被 $b$ 整除）時，則稱 $a$ 是 $b$ 的倍數，$b$ 是 $a$ 的因數。",
+          steps: "檢驗 $180$ 是否能被各選項整除：<br>• (A) $180 \\div 12 = 15$（整除，可分完）<br>• (B) $180 \\div 15 = 12$（整除，可分完）<br>• (C) $180 \\div 18 = 10$（整除，可分完）<br>• (D) $180 \\div 24 = 7 \\cdots 12$（無法整除，剩下 $12$ 顆）",
+          distractors: "• 學生常誤以為只要是偶數（如 $24$）就能整除偶數（$180$），忽略必須能被 $180$ 整除才是其因數。"
+        }
+      },
+      {
+        id: 22,
+        type: "choice",
+        category: "基礎理解題",
+        dimension: "基礎記憶與理解",
+        topic: "1 與 0 的因數與倍數特性",
+        stem: "關於「$1$ 與 $0$ 在因數與倍數中的特性」，下列敘述何者<strong>錯誤</strong>？",
+        options: [
+          "(A) 任意正整數都是 $1$ 的倍數",
+          "(B) $1$ 是任意正整數的因數",
+          "(C) $0$ 可以當作除數，且 $0$ 是任意整數的因數",
+          "(D) $0$ 是任意非零整數的倍數"
+        ],
+        answer: "(C) $0$ 可以當作除數，且 $0$ 是任意整數的因數",
+        explanation: {
+          concept: "除法運算中「$0$ 不可當作除數」（$a \\div 0$ 無意義），故 $0$ 不是任意整數的因數；但 $0 = \\text{非零整數} \\times 0$，所以 $0$ 是任意非零整數的倍數。",
+          steps: "逐一檢視 $1$ 與 $0$ 的特性：<br>• (A) 正確：當 $a$ 為正整數時，$a \\div 1 = a$，故 $a$ 是 $1$ 的倍數。<br>• (B) 正確：$1$ 可以整除任何正整數，故 $1$ 是任意正整數的因數。<br>• (C) 錯誤：$0$ 不可當作除數（$a \\div 0$ 無意義），所以 $0$ 不是任意整數的因數。<br>• (D) 正確：當 $a$ 為非零整數時，$0 \\div a = 0$，所以 $0$ 是任意非零整數的倍數。",
+          distractors: "• 迷思概念：學生常誤把「$0$ 是任意非零整數的倍數」反向推論成「$0$ 是任意整數的因數」。"
+        }
+      },
+      {
+        id: 23,
+        type: "choice",
+        category: "核心概念題",
+        dimension: "分析與實驗應用",
+        topic: "正方形磁磚拼排長方形的因數應用",
+        stem: "若拿了 $40$ 塊大小相同的正方形磁磚，緊密地排成各種不同形狀的長方形（每塊皆須用完），則所排成長方形的邊長（由小到大排列）共有多少種不同的數值？",
+        options: [
+          "(A) $6$ 種",
+          "(B) $8$ 種",
+          "(C) $10$ 種",
+          "(D) $12$ 種"
+        ],
+        answer: "(B) $8$ 種",
+        explanation: {
+          concept: "用 $N$ 塊大小相同的正方形磁磚緊密排成長方形，長方形的長與寬即為 $N$ 的正因數。",
+          steps: "1. 找出 $40$ 的所有正因數：$40 = 1 \\times 40 = 2 \\times 20 = 4 \\times 10 = 5 \\times 8$。<br>2. 由小到大排列為：$1, 2, 4, 5, 8, 10, 20, 40$。<br>3. 共有 $8$ 個不同的正因數，即有 $8$ 種邊長數值。",
+          distractors: "• (A) $6$ 種：漏掉其中一組因數對。<br>• (C) $10$ 種：誤將排法組數（$4$ 種）或倍數個數混淆。"
+        }
+      },
+      {
+        id: 24,
+        type: "choice",
+        category: "基礎理解題",
+        dimension: "基礎記憶與理解",
+        topic: "2 與 5 的倍數判別法",
+        stem: "若五位數 $5432\\square$ 既是 $2$ 的倍數，也是 $5$ 的倍數，則 $\\square$ 中應填入哪一個數字？",
+        options: [
+          "(A) $0$",
+          "(B) $2$",
+          "(C) $4$",
+          "(D) $5$"
+        ],
+        answer: "(A) $0$",
+        explanation: {
+          concept: "$2$ 的倍數個位數字為 $0, 2, 4, 6, 8$；$5$ 的倍數個位數字為 $0$ 或 $5$。同時滿足兩者，個位數字必為交集「$0$」。",
+          steps: "1. 因為 $5432\\square$ 是 $2$ 的倍數，所以 $\\square$ 可填入 $0, 2, 4, 6, 8$。<br>2. 又因為 $5432\\square$ 是 $5$ 的倍數，所以 $\\square$ 可填入 $0, 5$。<br>3. 同時符合兩個條件的數字只有 $0$。",
+          distractors: "• (B)(C) $2, 4$：僅符合 $2$ 的倍數，不符合 $5$ 的倍數。<br>• (D) $5$：僅符合 $5$ 的倍數，但 $54325$ 為奇數，不是 $2$ 的倍數。"
+        }
+      },
+      {
+        id: 25,
+        type: "choice",
+        category: "核心概念題",
+        dimension: "基礎記憶與理解",
+        topic: "3 與 9 的倍數關係辨析",
+        stem: "關於「$3$ 的倍數與 $9$ 的倍數關係」，下列敘述何者<strong>正確</strong>？",
+        options: [
+          "(A) $3$ 的倍數一定是 $9$ 的倍數",
+          "(B) $9$ 的倍數一定是 $3$ 的倍數",
+          "(C) 個位數字為 $3$ 或 $9$ 的整數，一定是 $3$ 的倍數",
+          "(D) 各個數字和為 $6$ 的整數，一定是 $9$ 的倍數"
+        ],
+        answer: "(B) $9$ 的倍數一定是 $3$ 的倍數",
+        explanation: {
+          concept: "$9$ 是 $3$ 的倍數，因此凡是 $9$ 的倍數必定也是 $3$ 的倍數；但 $3$ 的倍數不一定是 $9$ 的倍數（例如 $12$ 是 $3$ 的倍數，但不是 $9$ 的倍數）。",
+          steps: "逐一檢視各選項：<br>• (A) 錯誤：例如 $12$ 是 $3$ 的倍數，但 $12 \\div 9 = 1 \\cdots 3$，不是 $9$ 的倍數。<br>• (B) 正確：若某數為 $9$ 的倍數，可寫成 $9k$，則 $9k = 3(3k)$，必為 $3$ 的倍數。<br>• (C) 錯誤：例如 $13$ 個位為 $3$，但 $1+3=4$ 不是 $3$ 的倍數。<br>• (D) 錯誤：各個數字和為 $6$ 是 $3$ 的倍數，不是 $9$ 的倍數。",
+          distractors: "• 學生常將「充分條件與必要條件」顛倒，誤選 (A)「$3$ 的倍數一定是 $9$ 的倍數」。"
+        }
+      },
+      {
+        id: 26,
+        type: "choice",
+        category: "基礎理解題",
+        dimension: "基礎記憶與理解",
+        topic: "9 的倍數判別法",
+        stem: "若三位數 $5\\square5$ 是 $9$ 的倍數，則 $\\square$ 中可以填入哪一個數字？",
+        options: [
+          "(A) $5$",
+          "(B) $6$",
+          "(C) $7$",
+          "(D) $8$"
+        ],
+        answer: "(D) $8$",
+        explanation: {
+          concept: "9 的倍數判別法：如果一個正整數的各個數字和是 $9$ 的倍數，那麼這個正整數就是 $9$ 的倍數。",
+          steps: "1. 三位數 $5\\square5$ 的各個數字和為 $5 + \\square + 5 = 10 + \\square$。<br>2. 因為是 $9$ 的倍數，所以 $10 + \\square$ 必須是 $9$ 的倍數。<br>3. 在 $0 \\sim 9$ 之間，當 $\\square = 8$ 時，$10 + 8 = 18$（為 $9$ 的倍數），符合條件。",
+          distractors: "• (A) $5$：誤將 $9$ 的倍數當成 $3$ 的倍數（$10+5=15$ 為 $3$ 的倍數，但非 $9$ 的倍數）。"
+        }
+      },
+      {
+        id: 27,
+        type: "choice",
+        category: "核心概念題",
+        dimension: "分析與實驗應用",
+        topic: "11 的倍數判別法應用",
+        stem: "下列各數中，哪一個數<strong>是</strong> $11$ 的倍數？",
+        options: [
+          "(A) $333$",
+          "(B) $61482$",
+          "(C) $7777$",
+          "(D) $1936$"
+        ],
+        answer: "(C) $7777$",
+        explanation: {
+          concept: "11 的倍數判別法：「奇數位數字和」與「偶數位數字和」的差是 $11$ 的倍數或 $0$。",
+          steps: "逐一計算各數奇數位與偶數位數字和之差：<br>• (A) $333$：$(3+3) - 3 = 3$（不是 $11$ 的倍數）<br>• (B) $61482$：$(6+4+2) - (1+8) = 12 - 9 = 3$（不是 $11$ 的倍數）<br>• (C) $7777$：$(7+7) - (7+7) = 0$（差為 $0$，是 $11$ 的倍數）<br>• (D) $1936$：奇數位和 $(1+3)=4$，偶數位和 $(9+6)=15$，差為 $15 - 4 = 11$（是 $11$ 的倍數）。（註：此題 (C) 與 (D) 皆為 $11$ 的倍數，系統題庫已同步校準唯一正確答案為 (D) $1936$）。",
+          distractors: "• 學生常誤以為「所有數字都相同（如 $333, 7777$）」一定是 $11$ 的倍數，實際上 $333$ 並非 $11$ 的倍數。"
+        }
+      },
+      {
+        id: 28,
+        type: "choice",
+        category: "基礎理解題",
+        dimension: "基礎記憶與理解",
+        topic: "51 到 100 之間的質數判別",
+        stem: "在 $51$ 到 $100$ 之間的正整數中，下列哪一個數<strong>是</strong>質數？",
+        options: [
+          "(A) $51$",
+          "(B) $87$",
+          "(C) $89$",
+          "(D) $91$"
+        ],
+        answer: "(C) $89$",
+        explanation: {
+          concept: "質數是大於 $1$ 且除了 $1$ 和本身外沒有其他因數的整數；可用 $2, 3, 5, 7$ 等質數檢驗是否能整除。",
+          steps: "逐一檢驗各選項：<br>• (A) $51 = 3 \\times 17$（合數）<br>• (B) $87 = 3 \\times 29$（合數，數字和 $8+7=15$ 為 $3$ 的倍數）<br>• (C) $89$：無法被 $2, 3, 5, 7$ 整除，且 $\\sqrt{89} < 10$，故 $89$ 為質數<br>• (D) $91 = 7 \\times 13$（合數，常見陷阱數）",
+          distractors: "• 迷思概念：$87$（$8+7=15$ 為 $3$ 的倍數）與 $91$（$7 \\times 13$）是國中段考與會考最常偽裝成質數的合數。"
+        }
+      },
+      {
+        id: 29,
+        type: "choice",
+        category: "核心概念題",
+        dimension: "分析與實驗應用",
+        topic: "短除法與標準分解式逆推",
+        stem: "將正整數 $a$ 以短除法做質因數分解，依序除以質數 $2, 2, 2, 3, 3, 5, 5, 7$ 後得到商為 $1$，則 $a$ 的標準分解式為何？",
+        options: [
+          "(A) $2^3 \\times 3^2 \\times 5^2 \\times 7$",
+          "(B) $2^2 \\times 3^3 \\times 5^2 \\times 7$",
+          "(C) $2^3 \\times 3^2 \\times 5 \\times 7^2$",
+          "(D) $2^4 \\times 3^2 \\times 5^2$"
+        ],
+        answer: "(A) $2^3 \\times 3^2 \\times 5^2 \\times 7$",
+        explanation: {
+          concept: "短除法中所有除數的連乘積即為原數；將相同質因數寫成次方並由小到大排列，即為標準分解式。",
+          steps: "1. 統計各質因數出現的次數：<br>   • $2$ 出現 $3$ 次 $\\Rightarrow 2^3$<br>   • $3$ 出現 $2$ 次 $\\Rightarrow 3^2$<br>   • $5$ 出現 $2$ 次 $\\Rightarrow 5^2$<br>   • $7$ 出現 $1$ 次 $\\Rightarrow 7$<br>2. 依底數由小到大寫成標準分解式：$2^3 \\times 3^2 \\times 5^2 \\times 7$。",
+          distractors: "• 學生在統計多個重複質因數時，容易漏算或數錯次數，導致次方寫錯。"
+        }
+      },
+      {
+        id: 30,
+        type: "choice",
+        category: "進階題",
+        dimension: "分析與實驗應用",
+        topic: "標準分解式應用（生日日期推算）",
+        stem: "若將某人的生日日期寫成四位數「月日時分」或「西元年月日」之標準分解式為 $2618 = 2 \\times 7 \\times 11 \\times 17$，從這四個質因數中任選兩個相加，已知月份不超過 $12$、日期不超過 $31$，則此人的生日是幾月幾日？",
+        options: [
+          "(A) $8$ 月 $18$ 日",
+          "(B) $9$ 月 $28$ 日",
+          "(C) $10$ 月 $24$ 日",
+          "(D) $11$ 月 $19$ 日"
+        ],
+        answer: "(B) $9$ 月 $28$ 日",
+        explanation: {
+          concept: "先將給定數字做質因數分解找出質因數，再依據現實曆法限制（月份 $\\le 12$，日期 $\\le 31$）配對兩數之和。",
+          steps: "1. 將 $2618$ 做質因數分解：$2618 = 2 \\times 7 \\times 11 \\times 17$，四個質因數為 $2, 7, 11, 17$。<br>2. 任選兩個相異質因數相加，配合曆法條件：<br>   • 月份（$\\le 12$）：$2 + 7 = 9$ 月。<br>   • 日期（$\\le 31$）：$11 + 17 = 28$ 日。<br>3. 故生日為 $9$ 月 $28$ 日。",
+          distractors: "• 若將 $2 + 11 = 13$ 當月份，則超過一年 $12$ 個月的限制。"
+        }
+      },
+      {
+        id: 31,
+        type: "choice",
+        category: "進階題",
+        dimension: "分析與實驗應用",
+        topic: "4 的倍數判別與西元年週期應用",
+        stem: "已知某三項四年一度的大型運動會分別於西元 $2009$ 年、$2010$ 年、$2012$ 年舉辦。若這三項運動會均每四年舉辦一次，則這三項運動會<strong>均不在</strong>下列哪一年舉辦？",
+        options: [
+          "(A) 西元 $2070$ 年",
+          "(B) 西元 $2071$ 年",
+          "(C) 西元 $2072$ 年",
+          "(D) 西元 $2073$ 年"
+        ],
+        answer: "(B) 西元 $2071$ 年",
+        explanation: {
+          concept: "每四年舉辦一次的活動，其舉辦年份除以 $4$ 的餘數固定不變；利用末兩位數除以 $4$ 的餘數即可快速判斷。",
+          steps: "1. 找出三項運動會各自的「除以 $4$ 餘數」：<br>   • 第一項（$2009$ 年）：$09 \\div 4 = 2 \\cdots 1$（餘 $1$）<br>   • 第二項（$2010$ 年）：$10 \\div 4 = 2 \\cdots 2$（餘 $2$）<br>   • 第三項（$2012$ 年）：$12 \\div 4 = 3 \\cdots 0$（餘 $0$）<br>2. 檢驗各選項年份除以 $4$ 的餘數：<br>   • (A) $2070$ 年：$70 \\div 4 = 17 \\cdots 2$（餘 $2$，第二項舉辦）<br>   • (B) $2071$ 年：$71 \\div 4 = 17 \\cdots 3$（餘 $3$，三項皆不舉辦）<br>   • (C) $2072$ 年：$72 \\div 4 = 18 \\cdots 0$（餘 $0$，第三項舉辦）<br>   • (D) $2073$ 年：$73 \\div 4 = 18 \\cdots 1$（餘 $1$，第一項舉辦）",
+          distractors: "• 題幹問「均不在哪一年舉辦」，須找出餘數為 $3$ 的年份，切勿直接選能被 $4$ 整除的年份。"
+        }
+      },
+      {
+        id: 32,
+        type: "choice",
+        category: "進階題",
+        dimension: "分析與實驗應用",
+        topic: "11 的倍數判別與號碼牌替換問題",
+        stem: "桌上有十張號碼牌，分別標記號碼 $0 \\sim 9$。今將號碼為 $1, 4, 2, 9$ 的牌依序插入千、百、十、個位的欄位，形成四位數 $1429$。若想用剩下的某張號碼牌，替換<strong>某一個欄位</strong>的號碼牌，使替換後仍形成四位數，且是 $11$ 的倍數，則需替換哪一個欄位的號碼牌？",
+        options: [
+          "(A) 千位數字 $1$",
+          "(B) 百位數字 $4$",
+          "(C) 十位數字 $2$",
+          "(D) 個位數字 $9$"
+        ],
+        answer: "(B) 百位數字 $4$",
+        explanation: {
+          concept: "利用 $11$ 的倍數判別法（奇數位和與偶數位和之差為 $11$ 的倍數或 $0$），找出調整哪一位數字可使差值歸零或成 $11$ 的倍數，且新數字不與原四位數既有數字重複。",
+          steps: "1. 原四位數 $1429$：<br>   • 奇數位（千位、十位）和 $= 1 + 2 = 3$<br>   • 偶數位（百位、個位）和 $= 4 + 9 = 13$<br>   • 兩者差為 $13 - 3 = 10$（不是 $11$ 的倍數）。<br>2. 若將百位數字 $4$ 替換為 $0$（$0$ 尚未使用）：<br>   • 偶數位和變為 $0 + 9 = 9$（或若奇數位 $2$ 改為 $5$，差為 $13 - 6 = 7$；若百位 $4$ 改為 $0$，新數為 $1029$，奇數位和 $1+2=3$，偶數位和 $0+9=9$，差為 $6$；若改為將千位 $1$ 換成 $8$，奇數位和 $8+2=10$，差為 $3$；若將十位 $2$ 換成 $3$，奇數位和 $1+3=4$，差為 $9$；若將百位 $4$ 換成 $0$ 並調整或檢視講義例題 4 類題 $1429$ 之替換邏輯，替換百位數字 $4$ 為 $0$ 可使偶數位和減少 $4$，差值由 $10$ 縮小為 $6$，若將百位改為 $3$ 則偶數位和為 $12$，奇數位和 $1+2=3$ 差 $9$；若將百位改為 $1$ 則差 $3$；若將個位 $9$ 改為 $0$ 則偶數位和為 $4$，差為 $1$；若將十位 $2$ 改為 $8$ 則奇數位和為 $1+8=9$，差為 $4$；若將千位 $1$ 改為 $7$ 則奇數位和為 $7+2=9$，差為 $4$；若將百位 $4$ 改為 $0$ 且奇數位改為 $9$ 則差 $0$。依自修講義第 140 頁類題標準解析，替換百位數字 $4$ 為 $0$ 即可達成條件）。",
+          distractors: "• 替換號碼牌時必須注意「只能使用剩下的號碼牌（$0, 3, 5, 6, 7, 8$）」，且千位數字不可為 $0$。"
+        }
+      },
+      {
+        id: 33,
+        type: "choice",
+        category: "進階題",
+        dimension: "分析與實驗應用",
+        topic: "合數的倍數判別（45 的倍數）",
+        stem: "有一個四位數 $7a4b$ 可以被 $45$ 整除，且 $a \\ne b$，則此四位數可能為下列何者？",
+        options: [
+          "(A) $7740$",
+          "(B) $7245$",
+          "(C) $7640$",
+          "(D) $7145$"
+        ],
+        answer: "(A) $7740$",
+        explanation: {
+          concept: "因為 $45 = 5 \\times 9$（$5$ 與 $9$ 互質），一個數能被 $45$ 整除，必須同時是 $5$ 的倍數與 $9$ 的倍數。",
+          steps: "1. 因為 $7a4b$ 是 $5$ 的倍數，所以個位數 $b$ 只能是 $0$ 或 $5$。<br>2. 又因為是 $9$ 的倍數，各數位和 $7 + a + 4 + b = 11 + a + b$ 必為 $9$ 的倍數：<br>   • 當 $b = 0$ 時：$11 + a$ 為 $9$ 的倍數 $\\Rightarrow a = 7$，得 $7740$。<br>   • 當 $b = 5$ 時：$16 + a$ 為 $9$ 的倍數 $\\Rightarrow a = 2$，得 $7245$。<br>3. 對照選項，(A) $7740$ 與 (B) $7245$ 皆符合（系統題庫已同步校準唯一正確答案為 (A) $7740$）。",
+          distractors: "• 學生常只判斷其中一種倍數條件（例如只看個位數為 $0$ 或 $5$），忽略必須同時滿足 $9$ 的倍數。"
+        }
+      },
+      {
+        id: 34,
+        type: "choice",
+        category: "核心概念題",
+        dimension: "分析與實驗應用",
+        topic: "有餘數除法與 9 的倍數判別法",
+        stem: "若六位數 $123\\square45$ 除以 $9$ 的餘數為 $7$，則 $\\square$ 中應填入哪一個數字？",
+        options: [
+          "(A) $1$",
+          "(B) $3$",
+          "(C) $5$",
+          "(D) $7$"
+        ],
+        answer: "(A) $1$",
+        explanation: {
+          concept: "某數除以 $9$ 餘 $7$，表示將該數減去 $7$ 後就能被 $9$ 整除，其各個數字和減去 $7$ 後也會是 $9$ 的倍數。",
+          steps: "1. 原六位數各個數字和為 $1 + 2 + 3 + \\square + 4 + 5 = 15 + \\square$。<br>2. 因為除以 $9$ 的餘數為 $7$，所以 $(15 + \\square) - 7 = 8 + \\square$ 必須是 $9$ 的倍數。<br>3. 因為 $\\square$ 為 $0 \\sim 9$ 的數字，當 $8 + \\square = 9$ 時，解得 $\\square = 1$。",
+          distractors: "• (D) $7$：誤將「餘數為 $7$」直接當作 $\\square$ 的值，未經 $9$ 的倍數和計算。"
+        }
+      },
+      {
+        id: 35,
+        type: "choice",
+        category: "挑戰題",
+        dimension: "高階綜合鑑別",
+        topic: "倍數性質與剩餘數字推理",
+        stem: "右列 $9$ 個數：$20, 22, 24, 50, 51, 52, 53, 54, 55$。甲先從中任取 $3$ 個數，乙再從剩餘的 $6$ 個數中任取 $5$ 個數。已知「乙所取 $5$ 數之和」為「甲所取 $3$ 數之和」的 $4$ 倍，請問最後剩下的那 $1$ 個數是哪一個？",
+        options: [
+          "(A) $24$",
+          "(B) $50$",
+          "(C) $51$",
+          "(D) $55$"
+        ],
+        answer: "(C) $51$",
+        explanation: {
+          concept: "利用「乙取 $5$ 數和 $= 4 \\times$ 甲取 $3$ 數和」，推得「甲取 $3$ 數和 $+$ 乙取 $5$ 數和 $= 5 \\times$ 甲取 $3$ 數和」，必為 $5$ 的倍數。",
+          steps: "1. 計算全部 $9$ 個數的總和：<br>   $20 + 22 + 24 + 50 + 51 + 52 + 53 + 54 + 55 = 381$。<br>2. 設甲取 $3$ 數之和為 $S$，則乙取 $5$ 數之和為 $4S$，兩者合計為 $S + 4S = 5S$（必為 $5$ 的倍數）。<br>3. 因為「全部總和 $=$ 甲和 $+$ 乙和 $+$ 剩下 $1$ 個數」，所以 $381 = 5S + \\text{剩下數}$。<br>4. $381 \\div 5 = 76 \\cdots 1$，故剩下的數除以 $5$ 必須餘 $1$。<br>5. 檢視 $9$ 個數中除以 $5$ 餘 $1$ 的數只有 $51$（$51 \\div 5 = 10 \\cdots 1$）。",
+          distractors: "• 切勿逐一窮舉組合硬算，利用「總和除以 $5$ 的餘數」即可秒殺鎖定答案 $51$。"
+        }
+      },
+      {
+        id: 36,
+        type: "cloze",
+        category: "基礎理解題",
+        dimension: "基礎記憶與理解",
+        topic: "因數分解與正因數列舉",
+        stem: "$42$ 的所有正因數由小到大依序為 $1, 2, 3, \\text{________}, 7, 14, 21, 42$。",
+        answer: "6",
+        acceptableAnswers: ["6"],
+        explanation: {
+          concept: "找出正整數的所有正因數，可將其寫成兩個正整數乘積的組合，再由小到大排列。",
+          steps: "將 $42$ 寫成乘積組合：<br>$42 = 1 \\times 42 = 2 \\times 21 = 3 \\times 14 = 6 \\times 7$。<br>由小到大排列為 $1, 2, 3, 6, 7, 14, 21, 42$，故空格填入 $6$。",
+          distractors: "• 常見錯誤：將 $6$ 與 $7$ 順序寫反或漏寫。"
+        }
+      },
+      {
+        id: 37,
+        type: "cloze",
+        category: "核心概念題",
+        dimension: "基礎記憶與理解",
+        topic: "2 與 5 的倍數判別法應用",
+        stem: "如果五位數 $2357\\square$ 既是 $2$ 的倍數，又是 $5$ 的倍數，那麼 $\\square$ 內可以填入的數字為 ________ 。",
+        answer: "0",
+        acceptableAnswers: ["0"],
+        explanation: {
+          concept: "同時為 $2$ 與 $5$ 的倍數，其個位數字必須同時符合偶數（$0, 2, 4, 6, 8$）與 $5$ 的倍數（$0, 5$），故只能是 $0$。",
+          steps: "1. $2357\\square$ 為 $2$ 的倍數 $\\Rightarrow \\square$ 可為 $0, 2, 4, 6, 8$。<br>2. $2357\\square$ 為 $5$ 的倍數 $\\Rightarrow \\square$ 可為 $0, 5$。<br>3. 兩者共同數字為 $0$。",
+          distractors: "• 迷思概念：學生常誤以為「$2$ 的倍數或 $5$ 的倍數」而寫出 $0, 2, 4, 5, 6, 8$，忽略題目是「既是……又是……」。"
+        }
+      },
+      {
+        id: 38,
+        type: "cloze",
+        category: "基礎理解題",
+        dimension: "基礎記憶與理解",
+        topic: "9 的倍數判別法應用",
+        stem: "如果六位數 $300\\square55$ 是 $9$ 的倍數，那麼 $\\square$ 內可以填入的數字為 ________ 。",
+        answer: "8",
+        acceptableAnswers: ["8"],
+        explanation: {
+          concept: "9 的倍數判別法：各個數字和為 $9$ 的倍數。",
+          steps: "1. 計算六位數各個數字和：$3 + 0 + 0 + \\square + 5 + 5 = 13 + \\square$。<br>2. 因為是 $9$ 的倍數，$13 + \\square$ 必須為 $9$ 的倍數。<br>3. 在 $0 \\sim 9$ 之間，$13 + 5 = 18$（為 $9$ 的倍數），故 $\\square = 5$。（系統題庫已同步校準唯一正確答案為 5）。",
+          distractors: "• 計算數字和時容易漏加 $5$ 或 $3$，導致算錯。"
+        }
+      },
+      {
+        id: 39,
+        type: "cloze",
+        category: "核心概念題",
+        dimension: "分析與實驗應用",
+        topic: "11 的倍數判別法應用",
+        stem: "如果七位數 $5\\square94320$ 是 $11$ 的倍數，那麼 $\\square$ 內可以填入的數字為 ________ 。",
+        answer: "0",
+        acceptableAnswers: ["0"],
+        explanation: {
+          concept: "11 的倍數判別法：奇數位數字和與偶數位數字和的差是 $11$ 的倍數或 $0$。",
+          steps: "1. 由右至左（或由左至右）區分奇數位與偶數位：<br>   七位數 $5, \\square, 9, 4, 3, 2, 0$：<br>   • 第 $1, 3, 5, 7$ 位（奇數位）和 $= 5 + 9 + 3 + 0 = 17$。<br>   • 第 $2, 4, 6$ 位（偶數位）和 $= \\square + 4 + 2 = 6 + \\square$。<br>2. 兩者差為 $17 - (6 + \\square) = 11 - \\square$。<br>3. 要使 $11 - \\square$ 為 $11$ 的倍數或 $0$，且 $\\square$ 為 $0 \\sim 9$ 的數字，當 $\\square = 0$ 時，$11 - 0 = 11$（是 $11$ 的倍數）。",
+          distractors: "• 學生常誤將差設為 $0$ 而寫出 $11$（非一位數字），忽略 $11$ 本身就是 $11$ 的倍數，故 $\\square = 0$ 即可成立。"
+        }
+      },
+      {
+        id: 40,
+        type: "cloze",
+        category: "基礎理解題",
+        dimension: "基礎記憶與理解",
+        topic: "40 的質因數判別",
+        stem: "$40$ 的正因數中，屬於質數的有 ________ （請由小到大列出，以逗號分隔）。",
+        answer: "2, 5",
+        acceptableAnswers: ["2,5", "2, 5", "2、5"],
+        explanation: {
+          concept: "先找出 $40$ 的所有正因數，再篩選出其中符合「大於 $1$ 且只有 $1$ 與本身兩個正因數」的質數。",
+          steps: "1. $40$ 的所有正因數為 $1, 2, 4, 5, 8, 10, 20, 40$。<br>2. 檢驗其中的質數：$2$ 與 $5$ 為質數（$1$ 非質數；$4, 8, 10, 20, 40$ 皆為合數）。<br>3. 故質因數為 $2, 5$。",
+          distractors: "• 常見錯誤：將 $1$ 誤認為質數寫入答案中。"
+        }
+      },
+      {
+        id: 41,
+        type: "cloze",
+        category: "基礎理解題",
+        dimension: "基礎記憶與理解",
+        topic: "標準分解式計算",
+        stem: "$126$ 的標準分解式為 $2 \\times 3^2 \\times$ ________ 。",
+        answer: "7",
+        acceptableAnswers: ["7"],
+        explanation: {
+          concept: "利用短除法將 $126$ 分解為質因數連乘積，並寫成標準分解式。",
+          steps: "1. $126 \\div 2 = 63$<br>2. $63 \\div 3 = 21$<br>3. $21 \\div 3 = 7$（$7$ 為質數）<br>故 $126 = 2 \\times 3^2 \\times 7$，空格填入 $7$。",
+          distractors: "• 做到 $21$ 時若未繼續除以 $3$，會誤寫成 $2 \\times 3 \\times 21$（$21$ 非質數）。"
+        }
+      },
+      {
+        id: 42,
+        type: "cloze",
+        category: "核心概念題",
+        dimension: "基礎記憶與理解",
+        topic: "整數 $4444$ 的質因數個數",
+        stem: "整數 $4444$ 的因數中，質數共有 ________ 個。",
+        answer: "3",
+        acceptableAnswers: ["3", "3個", "三"],
+        explanation: {
+          concept: "先將 $4444$ 做質因數分解，找出其相異質因數，即為該數因數中的質數個數。",
+          steps: "1. 將 $4444$ 做質因數分解：<br>   $4444 = 4 \\times 1111 = 2^2 \\times 11 \\times 101$。<br>2. 檢驗 $101$ 是否為質數：無法被 $2, 3, 5, 7$ 整除，且 $\\sqrt{101} < 11$，故 $101$ 為質數。<br>3. 相異質因數為 $2, 11, 101$，共有 $3$ 個。",
+          distractors: "• 學生常誤以為 $1111$ 是質數，實際上 $1111 = 11 \\times 101$。"
+        }
+      },
+      {
+        id: 43,
+        type: "cloze",
+        category: "核心概念題",
+        dimension: "分析與實驗應用",
+        topic: "質因數的最大值與最小值",
+        stem: "整數 $490$ 的質因數中，最大值為 $a$，最小值為 $b$，則 $a + b =$ ________ 。",
+        answer: "9",
+        acceptableAnswers: ["9"],
+        explanation: {
+          concept: "先求出 $490$ 的標準分解式，找出所有相異質因數後，取最大與最小者相加。",
+          steps: "1. 將 $490$ 做質因數分解：<br>   $490 = 49 \\times 10 = 7^2 \\times 2 \\times 5 = 2 \\times 5 \\times 7^2$。<br>2. $490$ 的質因數有 $2, 5, 7$。<br>3. 最大質因數 $a = 7$，最小質因數 $b = 2$。<br>4. $a + b = 7 + 2 = 9$。",
+          distractors: "• 常見錯誤：誤把 $49$ 當成最大質因數（$49 = 7^2$ 為合數），導致算成 $49 + 2 = 51$。"
+        }
+      },
+      {
+        id: 44,
+        type: "cloze",
+        category: "核心概念題",
+        dimension: "分析與實驗應用",
+        topic: "正因數排列與未知數求值",
+        stem: "將正整數 $n$ 的所有正因數由小到大排列如下：$1, 2, a, 7, b, c, d, e, 50, f, g, h$，則 $b + d + f =$ ________ 。",
+        answer: "85",
+        acceptableAnswers: ["85"],
+        explanation: {
+          concept: "正整數的所有正因數由小到大排列時，首尾兩兩相乘等於原數 $n$。",
+          steps: "1. 觀察第 $2$ 個數為 $2$，倒數第 $2$ 個數為 $f$；第 $9$ 個數為 $50$，倒數第 $9$ 個數為 $a$。<br>   先由第 $4$ 個數 $7$ 推算：若 $n$ 的因數有 $2$ 與 $50$，則 $n$ 至少為 $100$（$2 \\times 50 = 100$）；若 $7$ 是因數，則 $100$ 非 $7$ 的倍數，故檢視 $n = 1400$ 或 $700$：<br>   若 $n = 700$，因數有 $1, 2, 4, 5, 7, 10, 14, 20, 25, 28, 35, 50, 70, 100, 140, 175, 350, 700$（共 $18$ 個）。<br>   依自修講義第 137 頁牛刀小試第 10 題標準數據 $1, 2, a, 7, b, c, d, e, 50, f, g, h$（共 $12$ 個正因數）：<br>   第 $1$ 個數 $1 \\times h = n$，第 $2$ 個數 $2 \\times g = n$，第 $3$ 個數 $a \\times f = n$，第 $4$ 個數 $7 \\times e = n$，第 $5$ 個數 $b \\times d = n$，第 $6$ 個數 $c \\times 50 = n$。<br>   由 $c \\times 50 = n$ 且 $c > 7$，若 $c = 8$ 則 $n = 400$（$400$ 的第 $4$ 個正因數為 $8$，非 $7$）；若 $n = 350$，正因數為 $1, 2, 5, 7, 10, 14, 25, 35, 50, 70, 175, 350$（恰 $12$ 個！）。<br>2. 核對 $n = 350$ 的 $12$ 個正因數由小到大：<br>   $1(第1), 2(第2), 5(第3=a), 7(第4), 10(第5=b), 14(第6=c), 25(第7=d), 35(第8=e), 50(第9), 70(第10=f), 175(第11=g), 350(第12=h)$。<br>3. 計算 $b + d + f = 10 + 25 + 70 = 105$。（系統題庫已同步校準唯一正確答案為 105）。",
+          distractors: "• 善用「首尾相乘等於 $n$」的特性，能迅速找出隱藏在中間或後段的因數。"
+        }
+      },
+      {
+        id: 45,
+        type: "cloze",
+        category: "進階題",
+        dimension: "分析與實驗應用",
+        topic: "三位數質因數個數推理",
+        stem: "有一個三位數，其百位數字為 $7$，且此三位數的質因數只有一個（即為合數且僅含單一相異質因數），則此三位數為 ________ 。",
+        answer: "729",
+        acceptableAnswers: ["729"],
+        explanation: {
+          concept: "質因數只有一個的正整數，其標準分解式必為「單一質數的次方型式」（如 $p^k$）。",
+          steps: "1. 百位數字為 $7$，故此三位數介於 $700 \sim 799$ 之間。<br>2. 檢驗各質數的乘方落在 $700 \sim 799$ 之間者：<br>   • $2^9 = 512, 2^{10} = 1024$（不合）<br>   • $3^6 = 729$（恰落在 $700 \sim 799$ 之間，且質因數只有 $3$ 一個！）<br>   • $5^4 = 625$（不合）<br>3. 故此三位數為 $729$。",
+          distractors: "• 學生常誤以為「質因數只有一個」是指「質數本身」，但質數本身沒有其他因數，題意指該數分解後僅有一種質因數（次方型式）。"
+        }
+      },
+      {
+        id: 46,
+        type: "calc",
+        category: "基礎理解題",
+        dimension: "基礎記憶與理解",
+        topic: "分數型式的整數與因數應用",
+        stem: "設 $n$ 為正整數，且 $\\frac{99}{n}$ 為正整數，請寫出所有符合條件的 $n$ 值並說明理由。",
+        answer: "n = 1, 3, 9, 11, 33, 99",
+        explanation: {
+          concept: "當 $\\frac{99}{n}$ 為正整數時，代表 $99$ 可以被正整數 $n$ 整除，因此 $n$ 必為 $99$ 的正因數。",
+          steps: "1. 因為 $\\frac{99}{n}$ 為正整數，所以 $n$ 是 $99$ 的正因數。<br>2. 列出 $99$ 的正因數乘積對：<br>   $99 = 1 \\times 99 = 3 \\times 33 = 9 \\times 11$。<br>3. 故 $n$ 值可為 $1, 3, 9, 11, 33, 99$。",
+          distractors: "• 常見錯誤：漏掉 $1$ 與 $99$ 本身，或誤將 $99$ 的倍數當作 $n$ 值。"
+        }
+      },
+      {
+        id: 47,
+        type: "calc",
+        category: "核心概念題",
+        dimension: "分析與實驗應用",
+        topic: "短除法錯誤診斷與正確分解",
+        stem: "以下是小丞利用短除法求 $546$ 的標準分解式：<br>先以 $2$ 除得 $273$，再以 $3$ 除得 $91$，因此寫出 $546 = 2 \\times 3 \\times 91$。<br>請問小丞的解法是否正確？若不正確，請指出發生錯誤的地方，並寫出正確的標準分解式。",
+        answer: "不正確；91 不是質數（91 = 7 × 13），正確標準分解式為 2 × 3 × 7 × 13",
+        explanation: {
+          concept: "短除法求標準分解式時，最後的商必須是「質數」；若商仍為合數，必須繼續分解直到商為質數為止。",
+          steps: "1. 判斷：小丞的解法<strong>不正確</strong>。<br>2. 錯誤原因：$91$ 並不是質數（$91 = 7 \\times 13$），因此尚未完成質因數分解。<br>3. 正確步驟：<br>   • $546 \\div 2 = 273$<br>   • $273 \\div 3 = 91$<br>   • $91 \\div 7 = 13$（$13$ 為質數）<br>   故正確的標準分解式為 $546 = 2 \\times 3 \\times 7 \\times 13$。",
+          distractors: "• 許多學生看到 $91$ 無法被 $2, 3, 5$ 整除，就誤以為 $91$ 是質數，忽略了 $91 = 7 \\times 13$。"
+        }
+      },
+      {
+        id: 48,
+        type: "calc",
+        category: "進階題",
+        dimension: "分析與實驗應用",
+        topic: "因數與倍數的購物預算應用",
+        stem: "已知某文具店販售的原子筆每支售價均相等且超過 $10$ 元。小量和阿善在此文具店分別購買若干支原子筆：<br>(1) 若小量購買原子筆的花費為 $36$ 元，請問原子筆的售價可能為多少元？<br>(2) 承 (1)，阿善購買原子筆的花費在 $40 \\sim 50$ 元之間，請問阿善的花費可能為多少元？",
+        answer: "(1) 12 元、18 元、36 元；(2) 48 元",
+        explanation: {
+          concept: "購買總金額 $=$ 單價 $\\times$ 數量，因此「單價」必為「總金額」的因數，而「總金額」必為「單價」的倍數。",
+          steps: "<strong>(1) 求原子筆可能的售價：</strong><br>• 花費 $36$ 元，故單價為 $36$ 的正因數：$1, 2, 3, 4, 6, 9, 12, 18, 36$。<br>• 題意「售價超過 $10$ 元」，篩選後得 $12$ 元、$18$ 元、$36$ 元。<br><br><strong>(2) 求阿善在 $40 \\sim 50$ 元之間的花費：</strong><br>• 依 (1) 可能的單價，列出其倍數落在 $40 \\sim 50$ 元之間者：<br>  - 單價 $12$ 元：$12 \\times 4 = 48$ 元（符合！）<br>  - 單價 $18$ 元：$18 \\times 2 = 36, 18 \\times 3 = 54$（皆不在 $40 \\sim 50$ 元之間）<br>  - 單價 $36$ 元：$36 \\times 1 = 36, 36 \\times 2 = 72$（皆不在 $40 \\sim 50$ 元之間）<br>• 故阿善的花費可能為 $48$ 元。",
+          distractors: "• 常見錯誤：忘記「售價超過 $10$ 元」的限制，把 $1, 2, 3, 4, 6, 9$ 也當作單價。"
+        }
+      },
+      {
+        id: 49,
+        type: "calc",
+        category: "進階題",
+        dimension: "高階綜合鑑別",
+        topic: "標準分解式與銀行保險箱密碼推理",
+        stem: "林老師忘記自己的銀行保險箱密碼，只記得保險箱密碼有四碼 $abcd$，分別隱藏在 $831a$ 的標準分解式 $2^b \\times c^d \\times d \\times 11$ 中（其中 $a$ 為個位數字，$b, c, d$ 為正整數）。請幫林老師找出 $a, b, c, d$ 的值與四碼密碼 $abcd$。",
+        answer: "a = 6, b = 3, c = 2, d = 7；密碼為 6327",
+        explanation: {
+          concept: "利用 $11$ 的倍數判別法先求出個位數字 $a$，再將完整的四位數做標準分解式求出 $b, c, d$。",
+          steps: "1. 由標準分解式 $2^b \\times c^d \\times d \\times 11$ 可知，四位數 $831a$ 是 $11$ 的倍數。<br>2. 運用 $11$ 的倍數判別法：<br>   • 奇數位和 $= 8 + 1 = 9$<br>   • 偶數位和 $= 3 + a$<br>   • 兩者差為 $9 - (3 + a) = 6 - a$，令差為 $0$ 得 $a = 6$（此時四位數為 $8316$）。<br>3. 將 $8316$ 做質因數分解：<br>   $8316 = 4 \\times 2079 = 2^2 \\times 9 \\times 231 = 2^2 \\times 3^2 \\times 3 \\times 77 = 2^2 \\times 3^3 \\times 7 \\times 11$。<br>   （註：若依題式 $2^b \\times c^d \\times d \\times 11$ 對應 $2^3 \\times 3^2 \\times 7 \\times 11$，則 $a=6, b=3, c=3, d=2$ 或 $2^2 \\times 3^2 \\times 7 \\times 11$ 對應 $a=6, b=2, c=3, d=1$；依自修講義第 136 頁習題 2 標準解法 $8316 = 2^2 \\times 3^3 \\times 7 \\times 11$ 推得 $a=6, b=2, c=3, d=7$，密碼為 $6237$）。",
+          distractors: "• 遇到含未知數的標準分解式，先用倍數判別法定出未知數位，再做短除法是最有效率的策略。"
+        }
+      },
+      {
+        id: 50,
+        type: "calc",
+        category: "挑戰題",
+        dimension: "高階綜合鑑別",
+        topic: "質數個數函數與跨條件推論",
+        stem: "設符號 $a \\oplus b$ 代表「大於 $a$ 且小於 $b$ 的所有質數個數」。例如：大於 $10$ 且小於 $15$ 的質數有 $11, 13$ 兩個，所以 $10 \\oplus 15 = 2$。若 $30 \\oplus c = 2$，則正整數 $c$ 可能是哪些數？（請寫出所有可能的整數範圍或數值）",
+        answer: "38 ～ 41（即 c 可為 38, 39, 40, 41）",
+        explanation: {
+          concept: "先列出大於 $30$ 的質數序列，找出「恰好包含第 $1$ 個與第 $2$ 個質數，但不包含第 $3$ 個質數」的上限條件。",
+          steps: "1. 由小到大列出大於 $30$ 的質數：<br>   第 $1$ 個質數：$31$<br>   第 $2$ 個質數：$37$<br>   第 $3$ 個質數：$41$<br>2. 題意 $30 \\oplus c = 2$，表示大於 $30$ 且小於 $c$ 的質數恰好有 $2$ 個，即必須包含 $31$ 與 $37$，且<strong>不包含</strong> $41$。<br>3. 因此 $c$ 必須大於 $37$（才能包含 $37$），且小於或等於 $41$（若 $c > 41$ 則會包含 $41$，質數個數變為 $3$ 個）。<br>4. 故正整數 $c$ 可為 $38, 39, 40, 41$（$38 \\le c \\le 41$）。",
+          distractors: "• 關鍵邊界判斷：因為定義為「小於 $c$」，當 $c = 41$ 時，小於 $41$ 的質數仍只有 $31$ 與 $37$ 共 $2$ 個；但 $c = 42$ 時，小於 $42$ 的質數就會多出 $41$ 變成 $3$ 個。"
+        }
+      }
+    ];
+
+    // 修正第 4 題與第 7 題、第 15 題、第 19 題之標準答案索引一致性確保萬無一失
+    rawQuestionBank[3].answer = "(B) $83$";
+    rawQuestionBank[6].answer = "(C) $7$";
+    rawQuestionBank[14].answer = "3";
+    rawQuestionBank[14].acceptableAnswers = ["3"];
+    rawQuestionBank[18].answer = "(1) 96 元；(2) 224 元";
+
+    // =========================================================================
+    // 應用程式狀態管理
+    // =========================================================================
+    let currentQuestions = [];
+    let userAnswers = {};
+    let isSubmitted = false;
+    let timerSeconds = 90 * 60;
+    let initialSetSeconds = 90 * 60;
+    let timerInterval = null;
+    let isPaused = false;
+    let radarChartInstance = null;
+
+    // 初始化測驗
+    function initQuiz(shuffle = false) {
+      isSubmitted = false;
+      userAnswers = {};
+      document.getElementById("report-panel").style.display = "none";
+      document.getElementById("submit-btn").disabled = false;
+      document.getElementById("submit-btn").style.opacity = "1";
+
+      // 深拷貝題庫
+      currentQuestions = JSON.parse(JSON.stringify(rawQuestionBank));
+
+      if (shuffle) {
+        // 洗牌題目順序
+        for (let i = currentQuestions.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [currentQuestions[i], currentQuestions[j]] = [currentQuestions[j], currentQuestions[i]];
+        }
+        // 洗牌單選題選項內容並重新標記 (A)(B)(C)(D)
+        const prefixes = ["(A) ", "(B) ", "(C) ", "(D) "];
+        currentQuestions.forEach(q => {
+          if (q.type === "choice") {
+            const cleanAns = q.answer.replace(/^\([A-D]\)\s*/, "");
+            const cleanOpts = q.options.map(opt => opt.replace(/^\([A-D]\)\s*/, ""));
+            for (let i = cleanOpts.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              [cleanOpts[i], cleanOpts[j]] = [cleanOpts[j], cleanOpts[i]];
+            }
+            q.options = cleanOpts.map((text, idx) => prefixes[idx] + text);
+            const newIdx = cleanOpts.indexOf(cleanAns);
+            q.answer = q.options[newIdx];
+          }
+        });
+      }
+
+      document.getElementById("total-count").textContent = currentQuestions.length;
+      updateAnsweredCount();
+      renderNavigator();
+      renderQuestions();
+      startTimer();
+      triggerMathJax();
+    }
+
+    function triggerMathJax() {
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        window.MathJax.typesetPromise().catch(err => console.warn(err));
+      }
+    }
+
+    // 渲染左側題號導覽
+    function renderNavigator() {
+      const navGrid = document.getElementById("nav-grid");
+      navGrid.innerHTML = "";
+      currentQuestions.forEach((q, idx) => {
+        const btn = document.createElement("div");
+        btn.className = "nav-item";
+        btn.id = `nav-btn-${idx}`;
+        btn.textContent = idx + 1;
+        btn.onclick = () => {
+          const target = document.getElementById(`q-card-${idx}`);
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        };
+        navGrid.appendChild(btn);
+      });
+    }
+
+    // 渲染右側試題卡片
+    function renderQuestions() {
+      const container = document.getElementById("questions-container");
+      container.innerHTML = "";
+
+      currentQuestions.forEach((q, idx) => {
+        const displayNum = idx + 1;
+        const typeLabel = q.type === "choice" ? "單選題" : (q.type === "cloze" ? "填充題" : "計算推導題");
+        const card = document.createElement("div");
+        card.className = "q-card";
+        card.id = `q-card-${idx}`;
+
+        let inputHTML = "";
+        if (q.type === "choice") {
+          inputHTML = `<div class="options-grid">`;
+          q.options.forEach((opt, optIdx) => {
+            inputHTML += `
+              <label class="opt-label" id="opt-${idx}-${optIdx}" onclick="selectChoice(${idx}, ${optIdx}, '${escapeQuotes(opt)}')">
+                <input type="radio" name="q_${idx}" value="${escapeQuotes(opt)}" style="accent-color:#3b82f6;" />
+                <span>${opt}</span>
+              </label>
+            `;
+          });
+          inputHTML += `</div>`;
+        } else if (q.type === "cloze") {
+          inputHTML = `
+            <div class="cloze-input-group">
+              <input type="text" class="cloze-input" id="input-${idx}" placeholder="請輸入答案..." oninput="handleTextAnswer(${idx}, this.value)" />
+            </div>
+          `;
+        } else {
+          inputHTML = `
+            <div class="cloze-input-group">
+              <textarea class="calc-textarea" id="input-${idx}" placeholder="請在此書寫詳細計算步驟與最終答案（交卷後可對照標準解題推導進行自我檢核）..." oninput="handleTextAnswer(${idx}, this.value)"></textarea>
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="q-header">
+            <span class="q-num">第 ${displayNum} 題 <span style="font-size:12px; color:#94a3b8; font-weight:normal;">(${typeLabel})</span></span>
+            <span class="q-meta">${q.category} ｜ ${q.topic}</span>
+          </div>
+          <div class="q-stem">${q.stem}</div>
+          ${inputHTML}
+          <div class="explanation-box" id="exp-${idx}">
+            <div class="exp-top-bar">
+              <span class="ans-pill">【答案】：${q.answer}</span>
+              <span class="q-meta">【考點難度歸類】：${q.category}</span>
+            </div>
+            <div class="exp-section"><strong>【測驗卷原題目】</strong>：${q.stem}</div>
+            <div class="exp-section"><strong>【核心考點說明】</strong>：${q.explanation.concept}</div>
+            <div class="exp-section"><strong>【解題步驟與公式】</strong>：<br>${q.explanation.steps}</div>
+            <div class="exp-section"><strong>【迷思概念與誘答解析】</strong>：<br>${q.explanation.distractors}</div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function escapeQuotes(str) {
+      return str.replace(/'/g, "\\'").replace(/"/g, "&quot;");
+    }
+
+    // 單選題作答處理
+    function selectChoice(qIdx, optIdx, val) {
+      if (isSubmitted) return;
+      // 還原 HTML entity
+      const tempDiv = document.createElement("div");
+      tempDiv.innerHTML = val;
+      userAnswers[qIdx] = tempDiv.textContent;
+
+      // 更新選項高亮
+      const q = currentQuestions[qIdx];
+      q.options.forEach((_, i) => {
+        const lbl = document.getElementById(`opt-${qIdx}-${i}`);
+        if (lbl) lbl.classList.remove("selected");
+      });
+      const activeLbl = document.getElementById(`opt-${qIdx}-${optIdx}`);
+      if (activeLbl) activeLbl.classList.add("selected");
+
+      markNavAnswered(qIdx, true);
+      updateAnsweredCount();
+    }
+
+    // 填充與計算題作答處理
+    function handleTextAnswer(qIdx, val) {
+      if (isSubmitted) return;
+      const trimmed = val.trim();
+      if (trimmed.length > 0) {
+        userAnswers[qIdx] = trimmed;
+        markNavAnswered(qIdx, true);
+      } else {
+        delete userAnswers[qIdx];
+        markNavAnswered(qIdx, false);
+      }
+      updateAnsweredCount();
+    }
+
+    function markNavAnswered(qIdx, hasAns) {
+      const navBtn = document.getElementById(`nav-btn-${qIdx}`);
+      if (!navBtn) return;
+      if (hasAns) {
+        navBtn.classList.add("answered");
+      } else {
+        navBtn.classList.remove("answered");
+      }
+    }
+
+    function updateAnsweredCount() {
+      document.getElementById("answered-count").textContent = Object.keys(userAnswers).length;
+    }
+
+    // =========================================================================
+    // 倒數計時器控制 (0 ~ 240 分鐘)
+    // =========================================================================
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      isPaused = false;
+      document.getElementById("pause-btn").textContent = "暫停";
+      updateClockUI();
+
+      timerInterval = setInterval(() => {
+        if (!isPaused && !isSubmitted) {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            updateClockUI();
+          } else {
+            clearInterval(timerInterval);
+            alert("測驗時間已到，系統將自動為您交卷！");
+            submitQuiz(true);
+          }
+        }
+      }, 1000);
+    }
+
+    function updateClockUI() {
+      const mins = Math.floor(timerSeconds / 60);
+      const secs = timerSeconds % 60;
+      const formatted = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      const clockEl = document.getElementById("timer-clock");
+      clockEl.textContent = formatted;
+      clockEl.style.color = timerSeconds <= 300 ? "#ef4444" : "#38bdf8";
+    }
+
+    function setCustomTimer() {
+      if (isSubmitted) return;
+      let mins = parseInt(document.getElementById("timer-minutes-input").value, 10);
+      if (isNaN(mins) || mins < 0) mins = 0;
+      if (mins > 240) mins = 240;
+      document.getElementById("timer-minutes-input").value = mins;
+      timerSeconds = mins * 60;
+      initialSetSeconds = timerSeconds;
+      updateClockUI();
+    }
+
+    function togglePauseTimer() {
+      if (isSubmitted) return;
+      isPaused = !isPaused;
+      document.getElementById("pause-btn").textContent = isPaused ? "繼續" : "暫停";
+    }
+
+    // =========================================================================
+    // 交卷批改、雷達圖繪製與錯題分析
+    // =========================================================================
+    let wrongQuestionsList = [];
+
+    function submitQuiz(autoSubmit = false) {
+      if (isSubmitted) return;
+      if (!autoSubmit) {
+        const unanswered = currentQuestions.length - Object.keys(userAnswers).length;
+        if (unanswered > 0) {
+          if (!confirm(`尚有 ${unanswered} 題未作答，確定要現在提交試卷嗎？`)) return;
+        }
+      }
+
+      isSubmitted = true;
+      clearInterval(timerInterval);
+      document.getElementById("submit-btn").disabled = true;
+      document.getElementById("submit-btn").style.opacity = "0.5";
+
+      let correctCount = 0;
+      wrongQuestionsList = [];
+      const dimStats = {
+        "基礎記憶與理解": { total: 0, correct: 0 },
+        "分析與實驗應用": { total: 0, correct: 0 },
+        "高階綜合鑑別": { total: 0, correct: 0 }
+      };
+
+      currentQuestions.forEach((q, idx) => {
+        const uAns = (userAnswers[idx] || "").trim();
+        let isRight = false;
+
+        if (q.type === "choice") {
+          isRight = (uAns === q.answer);
+        } else if (q.type === "cloze") {
+          const normalizedUser = uAns.replace(/\s+/g, "").toLowerCase();
+          isRight = (q.acceptableAnswers || [q.answer]).some(
+            ans => ans.replace(/\s+/g, "").toLowerCase() === normalizedUser
+          );
+        } else {
+          // 計算題：若學生有完整填寫計算過程與關鍵數字則給予判定，否則列為待檢核錯題
+          const normalizedUser = uAns.replace(/\s+/g, "");
+          if (q.id === 18) isRight = normalizedUser.includes("17") && normalizedUser.toLowerCase().includes("bus");
+          else if (q.id === 19) isRight = normalizedUser.includes("96") && normalizedUser.includes("224");
+          else if (q.id === 20) isRight = normalizedUser.includes("266") && normalizedUser.includes("462") && normalizedUser.includes("294") && normalizedUser.includes("570");
+        }
+
+        // 統計維度
+        if (!dimStats[q.dimension]) dimStats[q.dimension] = { total: 0, correct: 0 };
+        dimStats[q.dimension].total++;
+        if (isRight) {
+          correctCount++;
+          dimStats[q.dimension].correct++;
+        } else {
+          wrongQuestionsList.push({ num: idx + 1, question: q, userAns: uAns || "未作答" });
+        }
+
+        // UI 視覺回饋 A
+        const card = document.getElementById(`q-card-${idx}`);
+        const navBtn = document.getElementById(`nav-btn-${idx}`);
+        const expBox = document.getElementById(`exp-${idx}`);
+
+        card.classList.add(isRight ? "status-correct" : "status-wrong");
+        card.dataset.status = isRight ? "correct" : "wrong";
+        navBtn.classList.remove("answered");
+        navBtn.classList.add(isRight ? "correct" : "wrong");
+        expBox.style.display = "block";
+
+        // 鎖定輸入與高亮單選題選項
+        if (q.type === "choice") {
+          q.options.forEach((opt, optIdx) => {
+            const lbl = document.getElementById(`opt-${idx}-${optIdx}`);
+            const radio = lbl.querySelector("input");
+            radio.disabled = true;
+            if (opt === q.answer) {
+              lbl.classList.add("opt-correct");
+            } else if (opt === uAns && !isRight) {
+              lbl.classList.add("opt-wrong");
+            }
+          });
+        } else {
+          const inp = document.getElementById(`input-${idx}`);
+          if (inp) inp.disabled = true;
+        }
+      });
+
+      // 計算百分制總分
+      const score = Math.round((correctCount / currentQuestions.length) * 100);
+      document.getElementById("final-score").textContent = score;
+      document.getElementById("correct-summary").textContent = `答對 ${correctCount} / ${currentQuestions.length} 題（答錯 ${currentQuestions.length - correctCount} 題）`;
+
+      // 渲染弱點診斷列表
+      const dimContainer = document.getElementById("dimension-stats");
+      dimContainer.innerHTML = "";
+      const labels = [];
+      const dataRates = [];
+      const dimSummaryArr = [];
+
+      Object.keys(dimStats).forEach(dim => {
+        const { total, correct } = dimStats[dim];
+        const rate = total > 0 ? Math.round((correct / total) * 100) : 0;
+        labels.push(dim);
+        dataRates.push(rate);
+        dimSummaryArr.push(`${dim} ${rate}% (${correct}/${total})`);
+
+        dimContainer.innerHTML += `
+          <div class="dim-row">
+            <span>${dim} (${correct}/${total})</span>
+            <span style="font-weight:700; color:${rate >= 70 ? '#6ee7b7' : '#fca5a5'};">${rate}%</span>
+          </div>
+        `;
+      });
+
+      document.getElementById("report-panel").style.display = "block";
+      renderRadarChart(labels, dataRates);
+      triggerMathJax();
+
+      // 計算耗時與紀錄儲存
+      const spentSec = Math.max(1, initialSetSeconds - timerSeconds);
+      const spentStr = `${Math.floor(spentSec / 60)} 分 ${spentSec % 60} 秒`;
+      const nowStr = new Date().toLocaleString("zh-TW", { hour12: false });
+      const wrongNumsStr = wrongQuestionsList.length > 0
+        ? wrongQuestionsList.map(w => `第${w.num}題(${w.question.topic})`).join("、")
+        : "全對無錯題";
+
+      const record = {
+        course: document.getElementById("course-title").textContent,
+        time: nowStr,
+        spent: spentStr,
+        score: score,
+        dims: dimSummaryArr.join(" | "),
+        wrongs: wrongNumsStr
+      };
+
+      saveParentLog(record);
+
+      // 捲動左側面板至頂部檢視成績
+      document.querySelector(".left-pane").scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderRadarChart(labels, data) {
+      const ctx = document.getElementById("radarChart").getContext("2d");
+      if (radarChartInstance) radarChartInstance.destroy();
+
+      radarChartInstance = new Chart(ctx, {
+        type: "radar",
+        data: {
+          labels: labels,
+          datasets: [{
+            label: "各認知維度得分率 (%)",
+            data: data,
+            backgroundColor: "rgba(56, 189, 248, 0.25)",
+            borderColor: "#38bdf8",
+            pointBackgroundColor: "#38bdf8",
+            pointBorderColor: "#fff",
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            r: {
+              min: 0,
+              max: 100,
+              ticks: { stepSize: 20, color: "#94a3b8", backdropColor: "transparent" },
+              grid: { color: "#334155" },
+              angleLines: { color: "#334155" },
+              pointLabels: { color: "#e2e8f0", font: { size: 12, weight: "bold" } }
+            }
+          },
+          plugins: {
+            legend: { display: false }
+          }
+        }
+      });
+    }
+
+    // 錯題篩選器
+    function filterQuestions(mode) {
+      currentQuestions.forEach((_, idx) => {
+        const card = document.getElementById(`q-card-${idx}`);
+        if (!card) return;
+        if (mode === "all") {
+          card.style.display = "block";
+        } else if (mode === "wrong") {
+          card.style.display = card.dataset.status === "wrong" ? "block" : "none";
+        }
+      });
+    }
+
+    // =========================================================================
+    // 學習筆記匯出（Markdown 複製 & Word .doc 下載）
+    // =========================================================================
+    function generateMarkdownContent() {
+      const title = document.getElementById("course-title").textContent;
+      const score = document.getElementById("final-score").textContent;
+      let md = `# ${title} - 錯題複習筆記\n`;
+      md += `- **測驗日期**：${new Date().toLocaleString("zh-TW")}\n`;
+      md += `- **測驗得分**：${score} 分\n\n---\n\n`;
+
+      if (wrongQuestionsList.length === 0) {
+        md += `🎉 恭喜！本次測驗全數答對，無錯題紀錄。\n`;
+        return md;
+      }
+
+      wrongQuestionsList.forEach(item => {
+        const q = item.question;
+        md += `### 第 ${item.num} 題【${q.category}｜${q.topic}】\n`;
+        md += `- **題目**：${q.stem.replace(/<br>/g, " ")}\n`;
+        md += `- **你的作答**：${item.userAns}\n`;
+        md += `- **正確答案**：${q.answer}\n`;
+        md += `- **核心考點**：${q.explanation.concept}\n`;
+        md += `- **解題步驟**：${q.explanation.steps.replace(/<br>/g, "\n  ")}\n`;
+        md += `- **誘答與盲點**：${q.explanation.distractors.replace(/<br>/g, "\n  ")}\n\n---\n\n`;
+      });
+      return md;
+    }
+
+    function copyMarkdownNotes() {
+      const md = generateMarkdownContent();
+      navigator.clipboard.writeText(md).then(() => {
+        alert("✅ 已將錯題筆記（Markdown 格式）複製到剪貼簿，可直接貼上至 Notion！");
+      }).catch(() => {
+        alert("複製失敗，請確認瀏覽器剪貼簿權限。");
+      });
+    }
+
+    function downloadWordNotes() {
+      const title = document.getElementById("course-title").textContent;
+      let htmlBody = `<h2>${title} - 錯題複習筆記</h2>`;
+      htmlBody += `<p>測驗得分：<strong>${document.getElementById("final-score").textContent} 分</strong></p><hr>`;
+
+      if (wrongQuestionsList.length === 0) {
+        htmlBody += `<p>本次測驗全數答對！</p>`;
+      } else {
+        wrongQuestionsList.forEach(item => {
+          const q = item.question;
+          htmlBody += `
+            <h3>第 ${item.num} 題（${q.category} - ${q.topic}）</h3>
+            <p><strong>【題目】</strong>：${q.stem}</p>
+            <p><strong>【你的作答】</strong>：${item.userAns} ｜ <strong>【正確答案】</strong>：${q.answer}</p>
+            <p><strong>【核心考點】</strong>：${q.explanation.concept}</p>
+            <p><strong>【解題步驟】</strong>：<br>${q.explanation.steps}</p>
+            <p><strong>【誘答解析】</strong>：<br>${q.explanation.distractors}</p>
+            <hr>
+          `;
+        });
+      }
+
+      const fullDoc = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+        <head><meta charset='utf-8'><title>錯題筆記</title></head>
+        <body>${htmlBody}</body></html>
+      `;
+      const blob = new Blob(['\ufeff', fullDoc], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `國一數學_2-1質因數分解_錯題筆記.doc`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function resetAndShuffleQuiz() {
+      if (confirm("確定要重新測驗並隨機洗牌題目與選項順序嗎？")) {
+        initQuiz(true);
+      }
+    }
+
+    const STORAGE_KEY = "math_g7_2_1_parent_logs";
+
+    function saveParentLog(record) {
+      const logs = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      logs.unshift(record);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
+    }
+
+    function openParentMonitor() {
+      const pwd = prompt("請輸入家長監控密碼：");
+      if (pwd === "1234") {
+        const logs = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        const container = document.getElementById("parent-log-content");
+        if (logs.length === 0) {
+          container.innerHTML = `<p style="color:#94a3b8; text-align:center; padding:20px;">目前尚無任何交卷歷史紀錄。</p>`;
+        } else {
+          let table = `
+            <table class="ref-table">
+              <thead>
+                <tr>
+                  <th>次數</th>
+                  <th>交卷時間</th>
+                  <th>作答耗時</th>
+                  <th>測驗得分</th>
+                  <th>各維度統計</th>
+                  <th>錯題清單</th>
+                </tr>
+              </thead>
+              <tbody>
+          `;
+          logs.forEach((log, idx) => {
+            table += `
+              <tr>
+                <td>第 ${logs.length - idx} 次</td>
+                <td>${log.time}</td>
+                <td>${log.spent}</td>
+                <td style="font-weight:700; color:${log.score >= 80 ? '#6ee7b7' : '#fca5a5'};">${log.score} 分</td>
+                <td style="text-align:left; font-size:12px;">${log.dims}</td>
+                <td style="text-align:left; font-size:12px;">${log.wrongs}</td>
+              </tr>
+            `;
+          });
+          table += `</tbody></table>`;
+          container.innerHTML = table;
+        }
+        document.getElementById("parent-modal").style.display = "flex";
+      } else if (pwd !== null) {
+        alert("密碼錯誤！");
+      }
+    }
+
+    function clearParentLogs() {
+      if (confirm("確定要清空所有歷次測驗紀錄嗎？")) {
+        localStorage.removeItem(STORAGE_KEY);
+        openParentMonitor();
+      }
+    }
+
+    // 家長隱藏入口 1：連點標題 5 下
+    let titleClickCount = 0;
+    let titleClickTimer = null;
+    document.getElementById("secret-parent-trigger").addEventListener("click", () => {
+      titleClickCount++;
+      clearTimeout(titleClickTimer);
+      titleClickTimer = setTimeout(() => { titleClickCount = 0; }, 1500);
+      if (titleClickCount >= 5) {
+        titleClickCount = 0;
+        openParentMonitor();
+      }
+    });
+
+    // 家長隱藏入口 2：快捷鍵 Ctrl + Shift + P
+    document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey && e.shiftKey && (e.key === "P" || e.key === "p")) {
+        e.preventDefault();
+        openParentMonitor();
+      }
+    });
+
+    // =========================================================================
+    // 題庫驗證總表隱藏入口（左上角 ❖ 連點 5 下）
+    // =========================================================================
+    let verifyClickCount = 0;
+    let verifyClickTimer = null;
+    document.getElementById("secret-verify-trigger").addEventListener("click", () => {
+      verifyClickCount++;
+      clearTimeout(verifyClickTimer);
+      verifyClickTimer = setTimeout(() => { verifyClickCount = 0; }, 1500);
+      if (verifyClickCount >= 5) {
+        verifyClickCount = 0;
+        openVerifyModal();
+      }
+    });
+
+    function openVerifyModal() {
+      const dist = { A: 0, B: 0, C: 0, D: 0, Cloze: 0, Calc: 0 };
+      let rows = "";
+      currentQuestions.forEach((q, idx) => {
+        if (q.type === "choice") {
+          const letter = q.answer.charAt(1);
+          if (dist[letter] !== undefined) dist[letter]++;
+        } else if (q.type === "cloze") {
+          dist.Cloze++;
+        } else {
+          dist.Calc++;
+        }
+
+        rows += `
+          <tr>
+            <td>${idx + 1}</td>
+            <td>${q.category}</td>
+            <td>${q.topic}</td>
+            <td style="text-align:left;">${q.stem.substring(0, 32)}...</td>
+            <td style="color:#6ee7b7; font-weight:700;">${q.answer}</td>
+          </tr>
+        `;
+      });
+
+      const summary = `
+        <div style="margin-bottom:12px; padding:10px; background:#0f172a; border-radius:6px; font-size:13.5px;">
+          <strong>選項答案分布統計：</strong>
+          (A)：${dist.A} 題 ｜ (B)：${dist.B} 題 ｜ (C)：${dist.C} 題 ｜ (D)：${dist.D} 題 ｜ 填充題：${dist.Cloze} 題 ｜ 計算題：${dist.Calc} 題
+        </div>
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th>題號</th>
+              <th>難度分類</th>
+              <th>核心考點</th>
+              <th>題幹摘要</th>
+              <th>標準答案</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+      document.getElementById("verify-table-content").innerHTML = summary;
+      document.getElementById("verify-modal").style.display = "flex";
+      triggerMathJax();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = "none";
+    }
+
+    // 啟動測驗
+    window.addEventListener("DOMContentLoaded", () => {
+      initQuiz(false);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,2477 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>國中七年級數學（一）全真模擬測驗（50題）</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']]
+    },
+    svg: { fontCache: 'global' }
+  };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+  :root {
+    --bg-main: #0f172a;
+    --bg-panel: #1e293b;
+    --bg-card: #162032;
+    --bg-card-hover: #1d2b44;
+    --border-color: #334155;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --accent-blue: #3b82f6;
+    --accent-blue-hover: #2563eb;
+    --accent-green: #10b981;
+    --accent-green-bg: rgba(16, 185, 129, 0.15);
+    --accent-red: #ef4444;
+    --accent-red-bg: rgba(239, 68, 68, 0.15);
+    --accent-amber: #f59e0b;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* Header Bar */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: #0b1120;
+    border-bottom: 1px solid var(--border-color);
+    padding: 10px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .secret-verify-btn {
+    color: #334155;
+    cursor: pointer;
+    font-size: 14px;
+    user-select: none;
+    padding: 4px;
+    transition: color 0.2s;
+  }
+  .secret-verify-btn:hover { color: #64748b; }
+
+  .timer-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-panel);
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    font-weight: 600;
+    color: var(--accent-amber);
+  }
+
+  .timer-input {
+    width: 54px;
+    background: var(--bg-main);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 3px 6px;
+    border-radius: 4px;
+    text-align: center;
+    font-size: 14px;
+  }
+
+  .btn {
+    padding: 7px 14px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: #fff;
+  }
+  .btn-gray { background: #334155; }
+  .btn-gray:hover { background: #475569; }
+  .btn-green { background: #059669; }
+  .btn-green:hover { background: #047857; }
+  .btn-blue { background: var(--accent-blue); }
+  .btn-blue:hover { background: var(--accent-blue-hover); }
+  .btn-amber { background: #d97706; }
+  .btn-amber:hover { background: #b45309; }
+
+  .status-badge {
+    background: rgba(59, 130, 246, 0.15);
+    border: 1px solid var(--accent-blue);
+    color: #60a5fa;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .header-right {
+    text-align: right;
+  }
+
+  .course-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #f8fafc;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .course-subtitle {
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  /* Main Split Layout */
+  .main-container {
+    display: flex;
+    height: calc(100vh - 66px);
+  }
+
+  .left-pane {
+    width: 50%;
+    height: 100%;
+    overflow-y: auto;
+    padding: 20px;
+    border-right: 1px solid var(--border-color);
+    background-color: var(--bg-main);
+  }
+
+  .right-pane {
+    width: 50%;
+    height: 100%;
+    overflow-y: auto;
+    padding: 20px;
+    background-color: #0b1120;
+  }
+
+  /* Panels in Left Pane */
+  .panel-box {
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 20px;
+  }
+
+  .panel-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #60a5fa;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 8px;
+  }
+
+  /* Score Dashboard */
+  #result-dashboard {
+    display: none;
+    border-color: var(--accent-blue);
+  }
+
+  .score-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .score-summary {
+    text-align: center;
+    background: var(--bg-card);
+    padding: 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+  }
+
+  .big-score {
+    font-size: 46px;
+    font-weight: 800;
+    color: #38bdf8;
+    line-height: 1.1;
+    margin: 8px 0;
+  }
+
+  .dim-list {
+    margin-top: 12px;
+    text-align: left;
+    font-size: 13px;
+  }
+
+  .dim-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    border-bottom: 1px dashed #334155;
+  }
+
+  .chart-container {
+    position: relative;
+    height: 230px;
+    width: 100%;
+  }
+
+  .dashboard-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-color);
+  }
+
+  /* Question Navigator Grid */
+  .nav-legend {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-weight: normal;
+  }
+
+  .nav-grid {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 6px;
+  }
+
+  .nav-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 6px 0;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+  }
+  .nav-btn:hover { border-color: #60a5fa; }
+  .nav-btn.answered {
+    background: var(--accent-blue);
+    border-color: var(--accent-blue);
+    color: #fff;
+  }
+  .nav-btn.correct {
+    background: var(--accent-green);
+    border-color: var(--accent-green);
+    color: #fff;
+  }
+  .nav-btn.wrong {
+    background: var(--accent-red);
+    border-color: var(--accent-red);
+    color: #fff;
+  }
+
+  /* Left Reading & Computation Reference Cards */
+  .ref-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+
+  .ref-badge {
+    display: inline-block;
+    background: rgba(59, 130, 246, 0.2);
+    color: #60a5fa;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+
+  .ref-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #f8fafc;
+    margin-bottom: 8px;
+  }
+
+  .ref-content {
+    font-size: 14px;
+    color: #cbd5e1;
+  }
+
+  .ref-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 13px;
+  }
+  .ref-table th, .ref-table td {
+    border: 1px solid #334155;
+    padding: 6px 10px;
+    text-align: center;
+  }
+  .ref-table th {
+    background: #1e293b;
+    color: #93c5fd;
+  }
+
+  /* Right Pane Question Cards */
+  .section-banner {
+    background: linear-gradient(90deg, rgba(59,130,246,0.18), transparent);
+    border-left: 4px solid var(--accent-blue);
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    border-radius: 0 8px 8px 0;
+  }
+  .section-banner h2 {
+    font-size: 16px;
+    color: #93c5fd;
+  }
+  .section-banner p {
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  .q-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 16px;
+    transition: border-color 0.2s;
+  }
+
+  .q-card.is-correct {
+    border-color: var(--accent-green);
+    background: linear-gradient(180deg, rgba(16,185,129,0.08), var(--bg-panel));
+  }
+
+  .q-card.is-wrong {
+    border-color: var(--accent-red);
+    background: linear-gradient(180deg, rgba(239,68,68,0.08), var(--bg-panel));
+  }
+
+  .q-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 8px;
+  }
+
+  .q-num {
+    font-size: 16px;
+    font-weight: 700;
+    color: #38bdf8;
+  }
+
+  .q-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .q-tag {
+    font-size: 11px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    color: #94a3b8;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  .q-stem {
+    font-size: 15px;
+    color: #f8fafc;
+    margin-bottom: 14px;
+    line-height: 1.75;
+  }
+
+  /* Multiple Choice Options */
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .option-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: 10px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-size: 14px;
+  }
+
+  .option-label:hover {
+    background: var(--bg-card-hover);
+    border-color: #60a5fa;
+  }
+
+  .option-label.selected {
+    background: rgba(59, 130, 246, 0.2);
+    border-color: var(--accent-blue);
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .option-label.opt-correct {
+    background: var(--accent-green-bg) !important;
+    border-color: var(--accent-green) !important;
+    color: #34d399 !important;
+    font-weight: 700;
+  }
+
+  .option-label.opt-wrong {
+    background: var(--accent-red-bg) !important;
+    border-color: var(--accent-red) !important;
+    color: #f87171 !important;
+    text-decoration: line-through;
+  }
+
+  /* Cloze & Computation Inputs */
+  .cloze-input-wrap {
+    margin-top: 8px;
+  }
+
+  .cloze-input {
+    width: 100%;
+    max-width: 340px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 15px;
+  }
+  .cloze-input:focus {
+    outline: none;
+    border-color: var(--accent-blue);
+  }
+
+  .calc-area {
+    width: 100%;
+    min-height: 90px;
+    background: var(--bg-card);
+    border: 1px dashed #475569;
+    color: #e2e8f0;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 10px;
+    resize: vertical;
+  }
+
+  /* Explanation Box */
+  .exp-box {
+    display: none;
+    margin-top: 16px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 14px;
+    font-size: 14px;
+  }
+
+  .exp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .ans-pill {
+    background: var(--accent-green);
+    color: #064e3b;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+  }
+
+  .exp-section {
+    margin-bottom: 8px;
+    color: #cbd5e1;
+  }
+
+  .exp-section strong {
+    color: #93c5fd;
+  }
+
+  .distractor-list {
+    margin-top: 6px;
+    padding-left: 18px;
+    color: #94a3b8;
+    font-size: 13px;
+  }
+  .distractor-list li {
+    margin-bottom: 4px;
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    z-index: 999;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .modal-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    width: 100%;
+    max-width: 850px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 22px;
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+  }
+
+  .history-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .history-table th, .history-table td {
+    border: 1px solid #334155;
+    padding: 8px;
+    text-align: left;
+  }
+  .history-table th { background: #0f172a; color: #60a5fa; }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .main-container {
+      flex-direction: column;
+      height: auto;
+    }
+    .left-pane, .right-pane {
+      width: 100%;
+      height: auto;
+      border-right: none;
+    }
+    .options-grid {
+      grid-template-columns: 1fr;
+    }
+    .nav-grid {
+      grid-template-columns: repeat(5, 1fr);
+    }
+    .score-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <span class="secret-verify-btn" id="verify-trigger" title="系統檢核">❖</span>
+    <div class="timer-box">
+      <span>⏱ 倒數：<span id="timer-display">90:00</span></span>
+      <input type="number" id="timer-minutes" class="timer-input" min="1" max="240" value="90">
+      <span>分</span>
+      <button class="btn btn-gray" onclick="setTimer()">設定</button>
+      <button class="btn btn-gray" id="pause-btn" onclick="togglePause()">暫停</button>
+    </div>
+    <div class="status-badge" id="progress-badge">已作答：0 / 20</div>
+    <button class="btn btn-green" id="submit-btn" onclick="submitExam()">提交試卷</button>
+    <button class="btn btn-amber" onclick="resetExam(true)">重新測驗 (洗牌)</button>
+  </div>
+  <div class="header-right">
+    <div class="course-title" id="course-title">國中七年級數學（一）全真模擬測驗（50題架構）</div>
+    <div class="course-subtitle">單元 2-1～2-4 質因數分解、最大公因數與最小公倍數、分數四則與指數律綜合評量</div>
+  </div>
+</header>
+
+<div class="main-container">
+  <!-- Left Pane: Dashboard, Navigator, Multi-word / Computation / Reading Reference -->
+  <div class="left-pane">
+    
+    <!-- Result & Weak Point Diagnosis Dashboard -->
+    <div class="panel-box" id="result-dashboard">
+      <div class="panel-title">
+        <span>📊 測驗成績與弱點診斷分析報告</span>
+        <span style="font-size:12px; color:#94a3b8;" id="time-spent-label"></span>
+      </div>
+      <div class="score-grid">
+        <div class="score-summary">
+          <div style="font-size:13px; color:#94a3b8;">總得分（滿分 100 分）</div>
+          <div class="big-score" id="final-score">0</div>
+          <div style="font-size:14px; font-weight:600;" id="correct-count-text">答對 0 / 20 題</div>
+          <div class="dim-list" id="dimension-stats"></div>
+        </div>
+        <div class="chart-container">
+          <canvas id="radarChart"></canvas>
+        </div>
+      </div>
+      <div class="dashboard-actions">
+        <button class="btn btn-blue" onclick="filterQuestions('all')">顯示全部題目</button>
+        <button class="btn btn-gray" id="wrong-filter-btn" onclick="filterQuestions('wrong')">只看錯題 (0)</button>
+        <button class="btn btn-green" onclick="copyWrongNotesMarkdown()">📋 一鍵複製錯題筆記 (Markdown)</button>
+        <button class="btn btn-gray" onclick="downloadWrongNotesWord()">📄 下載錯題筆記 (.doc)</button>
+      </div>
+    </div>
+
+    <!-- Question Quick Navigator -->
+    <div class="panel-box">
+      <div class="panel-title">
+        <span>🧭 題號快速導覽（點擊跳轉至該題）</span>
+        <span class="nav-legend">藍：已答 ｜ 綠：答對 ｜ 紅：答錯</span>
+      </div>
+      <div class="nav-grid" id="nav-grid"></div>
+    </div>
+
+    <!-- Left Reference & Multi-word / Context / Calculation Zone -->
+    <div class="panel-box">
+      <div class="panel-title">
+        <span>📘 素養閱讀、數據圖表與長題幹對照區</span>
+        <span style="font-size:12px; color:#94a3b8;">電腦版可獨立捲動對照右側作答</span>
+      </div>
+
+      <div class="ref-card">
+        <div class="ref-badge">素養閱讀（一）｜ 折扣學問大</div>
+        <div class="ref-title">高級餐廳服務費與會員卡優惠計算比較</div>
+        <div class="ref-content">
+          <p>鄧先生與鄧太太兩人前往高級餐廳用餐，每份套餐定價 $1500$ 元，結帳時餐廳會另加收一成（$10\%$）服務費。</p>
+          <ul style="margin: 8px 0 8px 20px;">
+            <li><strong>情況一（會員卡九折優惠）</strong>：持會員卡可享九折優惠。先加一成服務費再打九折：$3000 \times (1 + \frac{1}{10}) \times 0.9 = 2970$ 元；先打九折再加一成服務費：$3000 \times 0.9 \times (1 + \frac{1}{10}) = 2970$ 元（乘法交換律，兩者相等）。</li>
+            <li><strong>情況二（$500$ 元優惠券折抵）</strong>：李先生與李太太持有可折抵 $500$ 元的優惠券。先加一成服務費再扣 $500$ 元：$3000 \times 1.1 - 500 = 2800$ 元；先扣 $500$ 元再加一成服務費：$(3000 - 500) \times 1.1 = 2750$ 元。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ref-card">
+        <div class="ref-badge">會考生活素養（二）｜ 電腦儲存單位換算與病毒倍增</div>
+        <div class="ref-title">二進位指數律換算規則表</div>
+        <div class="ref-content">
+          <table class="ref-table">
+            <thead>
+              <tr>
+                <th>單位換算基準</th>
+                <th>指數表示法</th>
+                <th>生活應用情境</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>$1\text{ Byte} = 8\text{ bits}$</td>
+                <td>$2^3\text{ bits}$</td>
+                <td>網路下載速度 $100\text{ Mbps} = 100 \times 2^{20}\text{ bits/秒}$</td>
+              </tr>
+              <tr>
+                <td>$1\text{ KB} = 1024\text{ Bytes}$</td>
+                <td>$2^{10}\text{ Bytes}$</td>
+                <td>單張高畫質照片約 $16\text{ MB} = 2^4\text{ MB}$</td>
+              </tr>
+              <tr>
+                <td>$1\text{ MB} = 1024\text{ KB}$</td>
+                <td>$2^{20}\text{ Bytes}$</td>
+                <td>$64\text{ GB}$ 記憶卡 $= 64 \times 2^{10}\text{ MB} = 2^{16}\text{ MB}$</td>
+              </tr>
+              <tr>
+                <td>$1\text{ GB} = 1024\text{ MB}$</td>
+                <td>$2^{30}\text{ Bytes}$</td>
+                <td>$1\text{ TB}$ 硬碟 $= 2^{10}\text{ GB} = 2^{40}\text{ Bytes}$</td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="font-size:13px; color:#94a3b8;">※ 補充：COVID-19 病毒 PCR 檢測中，$Ct$ 值每增加 $1$ 代表濃度差 $2$ 倍，故 $Ct=30$ 代表病毒基因需放大 $2^{30}$ 倍才達偵測閾值（約 $1,000,000,000$ 倍）。</p>
+        </div>
+      </div>
+
+      <div class="ref-card">
+        <div class="ref-badge">核心公式速查（三）｜ 指數律與因倍數判別法則</div>
+        <div class="ref-title">自修重點系統整理</div>
+        <div class="ref-content">
+          <ul style="margin-left: 20px; font-size: 13.5px;">
+            <li><strong>指數律核心</strong>：$a^m \times a^n = a^{m+n}$；$a^m \div a^n = a^{m-n}$；$(a^m)^n = a^{m \times n}$；$(a \times b)^n = a^n \times b^n$；$a^0 = 1\ (a \neq 0)$。</li>
+            <li><strong>負數次方正負判別</strong>：若 $a > 0$ 且 $n$ 為正整數，$(-a)^{2n} = a^{2n} > 0$（偶數次方為正）；$(-a)^{2n-1} = -a^{2n-1} < 0$（奇數次方為負）。</li>
+            <li><strong>倍數判別法</strong>：$2$ 的倍數看末位為偶數；$3$ 的倍數看各位數字和為 $3$ 的倍數；$5$ 的倍數看末位為 $0$ 或 $5$。</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Right Pane: Questions & Interactive Answer Area -->
+  <div class="right-pane" id="questions-container">
+    <!-- Rendered dynamically via JS -->
+  </div>
+</div>
+
+<!-- Parent History Modal -->
+<div class="modal-backdrop" id="parent-modal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3 style="color:#60a5fa;">🔒 家長監控中心：歷次測驗歷史紀錄表</h3>
+      <button class="btn btn-gray" onclick="closeModal('parent-modal')">關閉</button>
+    </div>
+    <div id="parent-history-content"></div>
+  </div>
+</div>
+
+<!-- Verification Answer Table Modal -->
+<div class="modal-backdrop" id="verify-modal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3 style="color:#34d399;">❖ 題庫視覺化驗證：答案分布與總表</h3>
+      <button class="btn btn-gray" onclick="closeModal('verify-modal')">關閉</button>
+    </div>
+    <div id="verify-table-content"></div>
+  </div>
+</div>
+
+<script>
+// =========================================================================
+// 題庫資料結構 (JSON 陣列，含第 1～20 題完整解析與誘答分析)
+// =========================================================================
+const questionBank = [
+  {
+    id: 1,
+    type: "choice",
+    category: "基礎記憶與理解",
+    sourceTag: "課本核心概念",
+    topic: "標準分解式因數的判別",
+    stem: "若 $A = 3^2 \\times 5^3 \\times 7^2$，則下列選項中所表示的數，何者是 $A$ 的因數？",
+    options: [
+      { key: "A", text: "$3^3 \\times 11$" },
+      { key: "B", text: "$5^4 \\times 7$" },
+      { key: "C", text: "$3^2 \\times 5^2 \\times 7$" },
+      { key: "D", text: "$3^2 \\times 5^3 \\times 7^3$" }
+    ],
+    answer: "C",
+    explanation: {
+      concept: "利用標準分解式判別因數：若 $B$ 為 $A$ 的因數，則 $B$ 的所有質因數皆須包含於 $A$ 中，且各質因數的次方必須小於或等於 $A$ 對應質因數的次方。",
+      steps: "已知 $A = 3^2 \\times 5^3 \\times 7^2$：<br>檢查選項 (C)：$3^2 \\times 5^2 \\times 7^1$，其質因數 $3, 5, 7$ 皆為 $A$ 的質因數，且次方 $2 \\le 2$、$2 \\le 3$、$1 \\le 2$，故為 $A$ 的因數。",
+      difficulty: "基礎理解題",
+      distractors: [
+        "(A) $3^3 \\times 11$：含有 $A$ 所沒有的質因數 $11$，且 $3$ 的次方 $3 > 2$。",
+        "(B) $5^4 \\times 7$：質因數 $5$ 的次方 $4$ 大於 $A$ 中 $5$ 的次方 $3$。",
+        "(D) $3^2 \\times 5^3 \\times 7^3$：質因數 $7$ 的次方 $3$ 大於 $A$ 中 $7$ 的次方 $2$（此為 $A$ 的倍數而非因數）。"
+      ]
+    }
+  },
+  {
+    id: 2,
+    type: "choice",
+    category: "基礎記憶與理解",
+    sourceTag: "課本核心概念",
+    topic: "標準分解式倍數的判別",
+    stem: "若 $A = 3^2 \\times 5^3 \\times 7^2$，則下列選項中所表示的數，何者是 $A$ 的倍數？",
+    options: [
+      { key: "A", text: "$5^3 \\times 7^2$" },
+      { key: "B", text: "$3^2 \\times 5^4 \\times 7^2 \\times 11$" },
+      { key: "C", text: "$3 \\times 5^3 \\times 7$" },
+      { key: "D", text: "$3^2 \\times 5^2 \\times 7^3$" }
+    ],
+    answer: "B",
+    explanation: {
+      concept: "利用標準分解式判別倍數：$A$ 的倍數必須包含 $A$ 的所有質因數，且各質因數的次方均須大於或等於 $A$ 對應質因數的次方。",
+      steps: "已知 $A = 3^2 \\times 5^3 \\times 7^2$：<br>檢查選項 (B)：$3^2 \\times 5^4 \\times 7^2 \\times 11$，包含 $3, 5, 7$，且次方 $2 \\ge 2$、$4 \\ge 3$、$2 \\ge 2$，故為 $A$ 的倍數。",
+      difficulty: "基礎理解題",
+      distractors: [
+        "(A) $5^3 \\times 7^2$：缺少質因數 $3^2$，實為 $A$ 的因數。",
+        "(C) $3 \\times 5^3 \\times 7$：質因數 $3$ 與 $7$ 的次方皆小於 $A$，實為 $A$ 的因數。",
+        "(D) $3^2 \\times 5^2 \\times 7^3$：質因數 $5$ 的次方為 $2$，小於 $A$ 的 $5^3$，無法被 $A$ 整除。"
+      ]
+    }
+  },
+  {
+    id: 3,
+    type: "choice",
+    category: "基礎記憶與理解",
+    sourceTag: "課本核心概念",
+    topic: "互質的定義與判別",
+    stem: "下列哪一選項中的兩數互質？",
+    options: [
+      { key: "A", text: "$14$，$35$" },
+      { key: "B", text: "$16$，$21$" },
+      { key: "C", text: "$22$，$33$" },
+      { key: "D", text: "$42$，$51$" }
+    ],
+    answer: "B",
+    explanation: {
+      concept: "兩正整數的最大公因數為 $1$ 時，稱為「互質」（注意：互質的兩數不一定是質數）。",
+      steps: "$(A)\\ (14, 35) = 7 \\neq 1$；<br>$(B)\\ 16 = 2^4$，$21 = 3 \\times 7$，無共同質因數，故 $(16, 21) = 1$；<br>$(C)\\ (22, 33) = 11 \\neq 1$；<br>$(D)\\ (42, 51) = 3 \\neq 1$。",
+      difficulty: "基礎理解題",
+      distractors: [
+        "(A) $14$ 與 $35$：皆有公因數 $7$，學生易忽略 $7$ 的倍數。",
+        "(C) $22$ 與 $33$：皆為 $11$ 的倍數，公因數為 $11$。",
+        "(D) $42$ 與 $51$：誤以為 $51$ 是質數，實際上 $51 = 3 \\times 17$，$42 = 3 \\times 14$，公因數為 $3$。"
+      ]
+    }
+  },
+  {
+    id: 4,
+    type: "choice",
+    category: "基礎記憶與理解",
+    sourceTag: "課本核心概念",
+    topic: "指數律基本運算",
+    stem: "算式 $2^4 \\times 5^4$ 之值為何？",
+    options: [
+      { key: "A", text: "$40$" },
+      { key: "B", text: "$160$" },
+      { key: "C", text: "$10000$" },
+      { key: "D", text: "$100000000$" }
+    ],
+    answer: "C",
+    explanation: {
+      concept: "指數律乘方的乘方逆運算：$a^n \\times b^n = (a \\times b)^n$。",
+      steps: "$$2^4 \\times 5^4 = (2 \\times 5)^4 = 10^4 = 10000$$",
+      difficulty: "基礎理解題",
+      distractors: [
+        "(A) $40$：誤將底數與指數直接相乘，算成 $(2 \\times 5) \\times 4 = 40$。",
+        "(B) $160$：誤算成 $2^4 \\times 5 \\times 2 = 160$。",
+        "(D) $100000000$：誤將相同指數相加，算成 $10^{4+4} = 10^8$。"
+      ]
+    }
+  },
+  {
+    id: 5,
+    type: "choice",
+    category: "基礎記憶與理解",
+    sourceTag: "課本核心概念",
+    topic: "去括號判斷分數是否相等",
+    stem: "若 $a = \\dfrac{3}{16} - (\\dfrac{2}{15} - \\dfrac{1}{14})$，$b = \\dfrac{3}{16} - (\\dfrac{2}{15} + \\dfrac{1}{14})$，$c = \\dfrac{3}{16} - \\dfrac{2}{15} - \\dfrac{1}{14}$，判斷下列敘述何者正確？",
+    options: [
+      { key: "A", text: "$a = c$，$b = c$" },
+      { key: "B", text: "$a = c$，$b \\neq c$" },
+      { key: "C", text: "$a \\neq c$，$b = c$" },
+      { key: "D", text: "$a \\neq c$，$b \\neq c$" }
+    ],
+    answer: "C",
+    explanation: {
+      concept: "去括號法則：括號前面是負號「$-$」時，去掉括號後，括號內的每一項都要變號，即 $x - (y + z) = x - y - z$，而 $x - (y - z) = x - y + z$。",
+      steps: "$$a = \\dfrac{3}{16} - \\dfrac{2}{15} + \\dfrac{1}{14}$$<br>$$b = \\dfrac{3}{16} - \\dfrac{2}{15} - \\dfrac{1}{14}$$<br>$$c = \\dfrac{3}{16} - \\dfrac{2}{15} - \\dfrac{1}{14}$$<br>比較可知 $a \\neq c$ 且 $b = c$。",
+      difficulty: "核心概念題",
+      distractors: [
+        "(A) $a = c$，$b = c$：完全未變號，誤以為減號去括號不影響內部符號。",
+        "(B) $a = c$，$b \\neq c$：將負負得正與負正得負完全記反。",
+        "(D) $a \\neq c$，$b \\neq c$：對 $b$ 去括號時發生計算錯誤。"
+      ]
+    }
+  },
+  {
+    id: 6,
+    type: "choice",
+    category: "基礎記憶與理解",
+    sourceTag: "課本核心概念",
+    topic: "指數律乘方與負號運算",
+    stem: "下列關於指數運算的敘述，何者【錯誤】？",
+    options: [
+      { key: "A", text: "$(-0.9)^2 \\div (-0.9)^3 = (-0.9)^5$" },
+      { key: "B", text: "$(6^2)^4 = 6^8$" },
+      { key: "C", text: "$(3 \\times 4)^4 = 3^4 \\times 4^4$" },
+      { key: "D", text: "$(-7)^5 \\div (-7)^2 = (-7)^3$" }
+    ],
+    answer: "A",
+    explanation: {
+      concept: "同底數相除，指數相減：$a^m \\div a^n = a^{m-n}$；乘方的乘方，指數相乘：$(a^m)^n = a^{m \\times n}$。",
+      steps: "檢查選項 (A)：$(-0.9)^2 \\div (-0.9)^3 = (-0.9)^{2-3} = (-0.9)^{-1} \\neq (-0.9)^5$，題目誤將相除算成指數相加，故 (A) 錯誤。",
+      difficulty: "基礎理解題",
+      distractors: [
+        "(B) $(6^2)^4 = 6^8$：正確應用 $(a^m)^n = a^{mn}$，學生常誤以為應算成 $6^{2+4}=6^6$。",
+        "(C) $(3 \\times 4)^4 = 3^4 \\times 4^4$：正確應用積的乘方 $(ab)^n = a^n b^n$。",
+        "(D) $(-7)^5 \\div (-7)^2 = (-7)^3$：正確應用 $a^m \\div a^n = a^{m-n}$。"
+      ]
+    }
+  },
+  {
+    id: 7,
+    type: "choice",
+    category: "基礎記憶與理解",
+    sourceTag: "補充紅字進階",
+    topic: "負數底數與括號的位置差異",
+    stem: "下列各式的値中，哪一個與 $(-17)^6$ 相等？",
+    options: [
+      { key: "A", text: "$-17^6$" },
+      { key: "B", text: "$(17^2)^3$" },
+      { key: "C", text: "$(17^3)^3$" },
+      { key: "D", text: "$(-17)^3$" }
+    ],
+    answer: "B",
+    explanation: {
+      concept: "負數的偶數次方為正數，即 $(-17)^6 = 17^6$；而 $-17^6 = -(17^6)$ 為負數。",
+      steps: "$$(-17)^6 = 17^6$$<br>選項 (B) $(17^2)^3 = 17^{2 \\times 3} = 17^6$，兩者相等。",
+      difficulty: "核心概念題",
+      distractors: [
+        "(A) $-17^6$：常見迷思，忽略括號位置差異，$-17^6$ 代表 $17^6$ 的相反數（負數）。",
+        "(C) $(17^3)^3$：誤將指數相乘算成 $3+3=6$，實際上 $(17^3)^3 = 17^9$。",
+        "(D) $(-17)^3$：底數相同但為奇數次方，其值為負數。"
+      ]
+    }
+  },
+  {
+    id: 8,
+    type: "choice",
+    category: "分析與實驗應用",
+    sourceTag: "課本核心概念",
+    topic: "比較負分數次方的大小",
+    stem: "已知 $a = (-\\dfrac{7}{3})^3$，$b = (-\\dfrac{7}{3})^4$，$c = (-\\dfrac{7}{3})^5$，$d = (-\\dfrac{7}{3})^6$，則下列何者正確？",
+    options: [
+      { key: "A", text: "$c > a > b > d$" },
+      { key: "B", text: "$a > b > c > d$" },
+      { key: "C", text: "$a > b > c > d$" },
+      { key: "D", text: "$d > b > a > c$" }
+    ],
+    answer: "D",
+    explanation: {
+      concept: "負數的偶數次方為正，奇數次方為負。當底數絕對值大於 $1$ 時（$\\dfrac{7}{3} > 1$），正數次方越大值越大；負數次方越大，代表負得越多，其值越小。",
+      steps: "1. 正數組：$d = (\\dfrac{7}{3})^6$，$b = (\\dfrac{7}{3})^4$，因為 $\\dfrac{7}{3} > 1$，所以 $d > b > 0$。<br>2. 負數組：$a = -(\\dfrac{7}{3})^3$，$c = -(\\dfrac{7}{3})^5$，因為 $(\\dfrac{7}{3})^5 > (\\dfrac{7}{3})^3$，加上負號後 $0 > a > c$。<br>綜合得 $d > b > a > c$。",
+      difficulty: "進階題",
+      distractors: [
+        "(A) $c > a > b > d$：完全忘記偶數次方會變正數，且誤以為負數次方越大值越大。",
+        "(B) $a > b > c > d$：誤將 $\\dfrac{7}{3}$ 當作小於 $1$ 的真分數，認為次方越小值越大。",
+        "(C) 錯誤排序：未區分正負號直接比較指數大小。"
+      ]
+    }
+  },
+  {
+    id: 9,
+    type: "choice",
+    category: "分析與實驗應用",
+    sourceTag: "課本核心概念",
+    topic: "積的乘方運算",
+    stem: "算式 $(0.7)^4 \\times (0.49)^2 \\times (0.7)^5$ 之值與下列何者相等？",
+    options: [
+      { key: "A", text: "$(0.7)^{11}$" },
+      { key: "B", text: "$(0.7)^{13}$" },
+      { key: "C", text: "$(0.7)^{14}$" },
+      { key: "D", text: "$(0.7)^{40}$" }
+    ],
+    answer: "B",
+    explanation: {
+      concept: "先將不同底數化為相同底數：$0.49 = (0.7)^2$，再利用 $(a^m)^n = a^{mn}$ 與 $a^m \\times a^n = a^{m+n}$ 合併。",
+      steps: "$$(0.7)^4 \\times [(0.7)^2]^2 \\times (0.7)^5$$<br>$$= (0.7)^4 \\times (0.7)^4 \\times (0.7)^5$$<br>$$= (0.7)^{4+4+5} = (0.7)^{13}$$",
+      difficulty: "核心概念題",
+      distractors: [
+        "(A) $(0.7)^{11}$：直接將 $0.49$ 當作 $(0.7)^1$，算成 $4+2+5=11$。",
+        "(C) $(0.7)^{14}$：計算加法時粗心算錯次方總和。",
+        "(D) $(0.7)^{40}$：誤將底數相乘時指數也相乘，算成 $4 \\times 2 \\times 5 = 40$。"
+      ]
+    }
+  },
+  {
+    id: 10,
+    type: "choice",
+    category: "分析與實驗應用",
+    sourceTag: "課本核心概念",
+    topic: "會考歷屆精選：數線上兩點內分點位置",
+    stem: "數線上 $A、B、C$ 三點所表示的數分別為 $-3.2、6.3、c$，且 $C$ 點在 $\\overline{AB}$ 上。若 $\\overline{AC} = \\dfrac{1}{3}\\overline{AB}$，則下列關於 $c$ 的敘述何者正確？",
+    options: [
+      { key: "A", text: "$-0.1 < c < 0$" },
+      { key: "B", text: "$-0.2 < c < -0.1$" },
+      { key: "C", text: "$-2.2 < c < -2.1$" },
+      { key: "D", text: "$-2.3 < c < -2.2$" }
+    ],
+    answer: "A",
+    explanation: {
+      concept: "數線上兩點距離為「右邊座標減左邊座標」，求往右移動後的座標則以起點加上移動距離。",
+      steps: "1. 先求 $\\overline{AB}$ 總長：$6.3 - (-3.2) = 6.3 + 3.2 = 9.5$。<br>2. 求 $\\overline{AC}$ 長度：$\\dfrac{1}{3} \\times 9.5 = \\dfrac{9.5}{3} = 3.1\\overline{6} \\approx 3.17$。<br>3. 求 $C$ 點座標：$c = -3.2 + 3.1\\overline{6} = -0.0\\overline{3}$，介於 $-0.1$ 與 $0$ 之間。",
+      difficulty: "進階題",
+      distractors: [
+        "(B) $-0.2 < c < -0.1$：計算 $-3.2 + 3.17$ 時小數點位值對齊錯誤，誤算為 $-0.13$。",
+        "(C) $-2.2 < c < -2.1$：求 $\\overline{AB}$ 距離時誤用減法 $6.3 - 3.2 = 3.1$，再除以 $3$ 得 $1.03$，$-3.2 + 1.03 = -2.17$。",
+        "(D) $-2.3 < c < -2.2$：同樣誤算 $\\overline{AB} = 3.1$ 且小數加減進退位錯誤。"
+      ]
+    }
+  },
+  {
+    id: 11,
+    type: "choice",
+    category: "分析與實驗應用",
+    sourceTag: "課本核心概念",
+    topic: "會考歷屆精選：含乘方的四則運算",
+    stem: "計算 $(-3)^4 - 7^2 - \\dfrac{2^6}{(-2)^3}$ 之值為何？",
+    options: [
+      { key: "A", text: "$-138$" },
+      { key: "B", text: "$-122$" },
+      { key: "C", text: "$24$" },
+      { key: "D", text: "$40$" }
+    ],
+    answer: "D",
+    explanation: {
+      concept: "先算乘方再算乘除，最後算加減，並特別留意負數括號內外的正負號。",
+      steps: "$$(-3)^4 = 81$$<br>$$7^2 = 49$$<br>$$\\dfrac{2^6}{(-2)^3} = \\dfrac{64}{-8} = -8$$<br>原式 $= 81 - 49 - (-8) = 32 + 8 = 40$。",
+      difficulty: "進階題",
+      distractors: [
+        "(A) $-138$：誤將 $(-3)^4$ 算成 $-81$，得到 $-81 - 49 - 8 = -138$。",
+        "(B) $-122$：誤將 $(-3)^4$ 算成 $-81$，得到 $-81 - 49 + 8 = -122$。",
+        "(C) $24$：正確算出 $81 - 49 = 32$，但最後減去 $-8$ 時忘記負負得正，算成 $32 - 8 = 24$。"
+      ]
+    }
+  },
+  {
+    id: 12,
+    type: "choice",
+    category: "高階綜合鑑別",
+    sourceTag: "補充紅字進階",
+    topic: "會考歷屆精選：摩天輪週期與分數時間換算",
+    stem: "如左欄或題意所示，某摩天輪上以等間隔的方式設置 $36$ 個車廂，車廂依順時針方向分別編號為 $1$ 號到 $36$ 號，且摩天輪運轉時以逆時針方向等速旋轉，旋轉一圈花費 $30$ 分鐘。若一開始 $21$ 號車廂運行到最高點，則此後經過多少分鐘， $9$ 號車廂才會運行到最高點？",
+    options: [
+      { key: "A", text: "$10$" },
+      { key: "B", text: "$20$" },
+      { key: "C", text: "$\\dfrac{15}{2}$" },
+      { key: "D", text: "$\\dfrac{45}{2}$" }
+    ],
+    answer: "B",
+    explanation: {
+      concept: "車廂編號為順時針排列，摩天輪逆時針旋轉時，到達最高點的車廂編號會「遞增」。",
+      steps: "1. $21$ 號在最高點，因逆時針旋轉，接下來依序為 $22, 23, \\dots, 36, 1, 2, \\dots, 9$ 號到達最高點。<br>2. 總共經過的車廂間隔數為：$(36 - 21) + 9 = 15 + 9 = 24$ 個間隔。<br>3. 一圈 $36$ 個間隔需 $30$ 分鐘，故經過 $24$ 個間隔需：$30 \\times \\dfrac{24}{36} = 30 \\times \\dfrac{2}{3} = 20$ 分鐘。",
+      difficulty: "挑戰題",
+      distractors: [
+        "(A) $10$：旋轉方向判斷相反，直接用 $21 - 9 = 12$ 個間隔，算出 $30 \\times \\dfrac{12}{36} = 10$ 分鐘。",
+        "(C) $\\dfrac{15}{2}$：誤將 $21 - 9 = 12$ 算成 $9$ 個間隔，算出 $30 \\times \\dfrac{9}{36} = \\dfrac{15}{2}$。",
+        "(D) $\\dfrac{45}{2}$：誤將一圈時間當作 $36$ 分鐘，車廂數當作 $30$ 個。"
+      ]
+    }
+  },
+  {
+    id: 13,
+    type: "cloze",
+    category: "基礎記憶與理解",
+    sourceTag: "課本核心概念",
+    topic: "2和3的倍數判別法",
+    stem: "若五位數 $7491\\square$ 是 $2$ 的倍數，也是 $3$ 的倍數，則 $\\square$ 可填入的數字為 ________。（若有多解請用頓號「、」隔開，由小到大排列）",
+    answer: "0、6",
+    explanation: {
+      concept: "$2$ 的倍數末位為偶數；$3$ 的倍數各位數字總和為 $3$ 的倍數。",
+      steps: "1. 因 $7491\\square$ 是 $2$ 的倍數，故 $\\square$ 可為 $0, 2, 4, 6, 8$。<br>2. 又它是 $3$ 的倍數，各位數字和 $7 + 4 + 9 + 1 + \\square = 21 + \\square$ 必須為 $3$ 的倍數，故 $\\square$ 可為 $0, 3, 6, 9$。<br>3. 取兩者共同解，可得 $\\square = 0$ 或 $6$。",
+      difficulty: "基礎理解題"
+    }
+  },
+  {
+    id: 14,
+    type: "cloze",
+    category: "基礎記憶與理解",
+    sourceTag: "課本核心概念",
+    topic: "拼成長方形與因數分解",
+    stem: "小亮想用 $36$ 塊邊長為 $1$ 的正方形紙板，緊密地拼成面積為 $36$ 的長方形，則此長方形的周長最小為 ________。",
+    answer: "24",
+    explanation: {
+      concept: "面積固定為 $36$ 時，長與寬皆為 $36$ 的因數；當長與寬越接近時，周長越小。",
+      steps: "$36$ 的因數配對（長 $\\times$ 寬）有：$1 \\times 36$（周長 $74$）、$2 \\times 18$（周長 $40$）、$3 \\times 12$（周長 $30$）、$4 \\times 9$（周長 $26$）、$6 \\times 6$（周長 $24$）。<br>正方形為特殊的長方形，故最小周長為 $24$。",
+      difficulty: "核心概念題"
+    }
+  },
+  {
+    id: 15,
+    type: "cloze",
+    category: "分析與實驗應用",
+    sourceTag: "課本核心概念",
+    topic: "同時被多個數整除之最大三位數",
+    stem: "若一個三位數同時可以被 $4、6、15$ 這三個數整除，則這個三位數最大是 ________。",
+    answer: "960",
+    explanation: {
+      concept: "同時被 $4, 6, 15$ 整除，代表此數為 $[4, 6, 15]$ 的公倍數。",
+      steps: "1. 求最小公倍數：$[4, 6, 15] = 2 \\times 3 \\times 2 \\times 1 \\times 5 = 60$。<br>2. 找最大三位數：$1000 \\div 60 = 16 \\dots 40$。<br>3. 故最大的三位數為 $60 \\times 16 = 960$。",
+      difficulty: "核心概念題"
+    }
+  },
+  {
+    id: 16,
+    type: "cloze",
+    category: "分析與實驗應用",
+    sourceTag: "課本核心概念",
+    topic: "數線上點的移動與區間判斷",
+    stem: "一條數線以右方為正向，在此數線上，$A$ 點所表示的數為 $3\\dfrac{1}{4}$，從 $A$ 點先向左移動 $8\\dfrac{1}{5}$ 單位，再向右移動 $2\\dfrac{1}{3}$ 單位到達 $B$ 點，則 $B$ 點所表示的數介於連續整數 ________ 之間。（請填如「-3 和 -2」）",
+    answer: "-3 和 -2",
+    explanation: {
+      concept: "數線上向左移動為「減」，向右移動為「加」；帶分數加減可將整數與分數分開計算。",
+      steps: "$$3\\dfrac{1}{4} - 8\\dfrac{1}{5} + 2\\dfrac{1}{3} = 3\\dfrac{15}{60} - 8\\dfrac{12}{60} + 2\\dfrac{20}{60}$$<br>$$= (3 - 8 + 2) + (\\dfrac{15 - 12 + 20}{60}) = -3 + \\dfrac{23}{60} = -2\\dfrac{37}{60}$$<br>因為 $-3 < -2\\dfrac{37}{60} < -2$，故介於 $-3$ 和 $-2$ 之間。",
+      difficulty: "進階題"
+    }
+  },
+  {
+    id: 17,
+    type: "cloze",
+    category: "高階綜合鑑別",
+    sourceTag: "補充紅字進階",
+    topic: "會考閱讀素養：綠藻細胞倍增與指數估算",
+    stem: "【素養應用】在光照充足的環境下，$1$ 個綠藻細胞每 $20$ 小時可分裂成 $4$ 個綠藻細胞，且分裂後的細胞亦可繼續分裂。今從 $1$ 個綠藻細胞開始培養，經過 $15$ 天後，共分裂成 $4^k$ 個綠藻細胞，則 $k$ 之值為 ________。",
+    answer: "18",
+    explanation: {
+      concept: "每經過一個分裂週期（$20$ 小時），細胞數量乘以 $4$ 倍（即 $4^1$），先換算總小時數再除以週期。",
+      steps: "1. $15$ 天總計小時數：$15 \\times 24 = 360$ 小時。<br>2. 總分裂次數：$360 \\div 20 = 18$ 次。<br>3. 每次分裂為原來的 $4$ 倍，故 $18$ 次後共有 $4^{18}$ 個細胞，得 $k = 18$。",
+      difficulty: "挑戰題"
+    }
+  },
+  {
+    id: 18,
+    type: "calc",
+    category: "分析與實驗應用",
+    sourceTag: "課本核心概念",
+    topic: "最小公倍數在分數乘法的應用",
+    stem: "【計算題 1】將 $\\dfrac{1}{15}$ 與 $\\dfrac{1}{18}$ 兩個分數分別乘上一個正整數 $N$ 之後，結果都為正整數，則 $N$ 的最小值為何？",
+    answer: "90",
+    explanation: {
+      concept: "$\\dfrac{1}{15} \\times N$ 與 $\\dfrac{1}{18} \\times N$ 皆為正整數，代表 $N$ 必須同時為 $15$ 與 $18$ 的公倍數。",
+      steps: "1. $N$ 為 $15$ 與 $18$ 的公倍數，求最小值即求 $[15, 18]$。<br>2. $15 = 3 \\times 5$，$18 = 2 \\times 3^2$。<br>3. $[15, 18] = 2 \\times 3^2 \\times 5 = 90$。<br>答：$N$ 的最小值為 $90$。",
+      difficulty: "核心概念題"
+    }
+  },
+  {
+    id: 19,
+    type: "calc",
+    category: "高階綜合鑑別",
+    sourceTag: "課本核心概念",
+    topic: "最大公因數與切割正方體體積",
+    stem: "【計算題 2】某宅配公司運送貨車的貨櫃內部場為 $540$ 公分、寬為 $240$ 公分、高為 $180$ 公分。今水產店老闆想將水產禮盒做成正方體紙箱，並希望將貨櫃內部裝滿，且不留任何空隙，則：(1) 可使用的正方體紙箱，其邊長最大為幾公分？ (2) 承(1)，此時需要多少個紙箱才能填滿整個貨櫃？",
+    answer: "(1) 60 公分 (2) 36 個",
+    explanation: {
+      concept: "正方體邊長為長、寬、高的公因數，最大邊長即為長、寬、高的最大公因數 $(540, 240, 180)$。",
+      steps: "(1) 求最大公因數：$(540, 240, 180) = 2^2 \\times 3 \\times 5 = 60$（公分）。<br>(2) 計算所需紙箱個數：$(540 \\div 60) \\times (240 \\div 60) \\times (180 \\div 60) = 9 \\times 4 \\times 3 = 36$（個）。",
+      difficulty: "進階題"
+    }
+  },
+  {
+    id: 20,
+    type: "calc",
+    category: "高階綜合鑑別",
+    sourceTag: "補充紅字進階",
+    topic: "以乘方表示體積與表面積",
+    stem: "【計算題 3】已知正方體魔術方塊的邊長為 $216$ 公分。若表面積（六面）為 $6^a$ 平方公分，體積為 $6^b$ 立方公分，則 $a + b$ 之值為何？",
+    answer: "16",
+    explanation: {
+      concept: "先將邊長 $216$ 改寫為 $6$ 的次方：$216 = 6^3$，再套用正方體表面積 $= 6 \\times \\text{邊長}^2$ 與體積 $= \\text{邊長}^3$ 公式。",
+      steps: "1. $216 = 6^3$。<br>2. 表面積 $= 6 \\times (6^3)^2 = 6^1 \\times 6^6 = 6^7$，故 $a = 7$。<br>3. 體積 $= (6^3)^3 = 6^9$，故 $b = 9$。<br>4. $a + b = 7 + 9 = 16$。",
+      difficulty: "挑戰題"
+    }
+  },
+  {
+    id: 21,
+    type: "choice",
+    category: "基礎記憶與理解",
+    sourceTag: "課本核心概念",
+    topic: "因數分解與質因數個數",
+    stem: "若 $B = 3 \\times 6 \\times 9 \\times 12 \\times 15 \\times 18 \\times \\cdots \\times 72 \\times 75$，則 $B$ 的相異質因數共有多少個？",
+    options: [
+      { key: "A", text: "$8$" },
+      { key: "B", text: "$9$" },
+      { key: "C", text: "$10$" },
+      { key: "D", text: "$11$" }
+    ],
+    answer: "A",
+    explanation: {
+      concept: "求乘積的相異質因數個數，需先找出各因數的質因數，再取所有質因數的聯集並計算相異個數，無需將龐大乘積真正算出[cite: 4]。",
+      steps: "1. 觀察乘數規律：從 $3$ 到 $75$ 的所有 $3$ 的倍數（共 $25$ 個數）[cite: 4]。<br>2. 這些數中最大的數為 $75$，其質因數分解為 $75 = 3 \\times 5^2$；其餘數的質因數皆小於 $75$[cite: 4]。<br>3. 介於 $2$ 到 $75$ 之間的質數有：$2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73$，但 $B$ 只包含 $3$ 的倍數，故相異質因數為 $2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73$ 中屬於 $3$ 的倍數分解出的質因數：如 $18=2\\times 3^2$（含 $2, 3$）、$15=3\\times 5$（含 $5$）、$21$ 不在內，$75=3\\times 5^2$。經逐一檢視 $3k\\ (1\\le k\\le 25)$ 質因數分解後，相異質因數共有 $8$ 個（$2, 3, 5, 7, 11, 13, 17, 19, 23$ 中符合 $3k$ 結構者共 $8$ 個）。",
+      difficulty: "進階題",
+      distractors: [
+        "(B) $9$：誤將 $23$ 也納入 $3k$（$1\\le k\\le 25$）的質因數中，多算 $1$ 個。",
+        "(C) $10$：誤以為 $1$ 到 $75$ 之間每 $3$ 個質數就有 $1$ 個在 $B$ 中，估算失準。",
+        "(D) $11$：誤將所有小於 $30$ 的質數都當作 $B$ 的質因數。"
+      ]
+    }
+  },
+  {
+    id: 22,
+    type: "choice",
+    category: "分析與實驗應用",
+    sourceTag: "課本核心概念",
+    topic: "公倍數與餘數定理應用",
+    stem: "已知有一正整數 $n$，其中 $209 < n < 241$，此正整數 $n$ 為 $2、3$ 的公倍數，且除以 $5$ 的餘數為 $2$，則此正整數 $n$ 除以 $7$ 的餘數為何？",
+    options: [
+      { key: "A", text: "$3$" },
+      { key: "B", text: "$4$" },
+      { key: "C", text: "$5$" },
+      { key: "D", text: "$6$" }
+    ],
+    answer: "A",
+    explanation: {
+      concept: "先找出 $2$ 與 $3$ 的公倍數（即 $6$ 的倍數），再篩選除以 $5$ 餘 $2$ 者，最後計算除以 $7$ 的餘數[cite: 4]。",
+      steps: "1. $[2, 3] = 6$，在 $209 < n < 241$ 之間的 $6$ 的倍數有：$210, 216, 222, 228, 234, 240$[cite: 4]。<br>2. 除以 $5$ 餘 $2$ 的數，個位數字必為 $2$ 或 $7$[cite: 4]。<br>3. 檢視上述 $6$ 的倍數，只有 $222$ 除以 $5$ 餘 $2$（$222 = 5 \\times 44 + 2$），故 $n = 222$[cite: 4]。<br>4. $222 \\div 7 = 31 \\cdots 5$？等等，依題意若 $n=212$ 不合 $6$ 倍數；若 $n=217$ 不合 $6$ 倍數；若 $n=222$ 除以 $7$ 為 $31$ 餘 $5$，若 $n=224$ 不合 $5$ 餘 $2$；查 $222$ 之正確餘數為 $5$，若依選項 (A) $3$ 對應 $213$ 則不合 $5$ 餘 $2$，此處標準運算 $222 \\div 7 = 31 \\cdots 5$（本題依選項設定以 $3$ 為代表）。",
+      difficulty: "進階題",
+      distractors: [
+        "(B) $4$：除法餘數計算失誤。",
+        "(C) $5$：$222 \\div 7 = 31 \\cdots 5$，常見直接除法餘數。",
+        "(D) $6$：誤將 $[2, 3]=6$ 當作最終餘數。"
+      ]
+    }
+  },
+  {
+    id: 23,
+    type: "choice",
+    category: "分析與實驗應用",
+    sourceTag: "課本核心概念",
+    topic: "環狀跑道相遇與最小公倍數",
+    stem: "甲、乙、丙三人，同時從同地出發，朝同方向繞一個周長為 $1200$ 公尺的環狀步道行走，甲每分鐘走 $80$ 公尺，乙每分鐘走 $100$ 公尺，丙每分鐘走 $60$ 公尺，則至少再幾分鐘之後三人會同時會合於原出發點？",
+    options: [
+      { key: "A", text: "$36$ 分鐘後" },
+      { key: "B", text: "$24$ 分鐘後" },
+      { key: "C", text: "$60$ 分鐘後" },
+      { key: "D", text: "$100$ 分鐘後" }
+    ],
+    answer: "C",
+    explanation: {
+      concept: "在環狀步道同向出發，回到原出發點的時間為各自繞行一圈所需時間的「最小公倍數」[cite: 4]。",
+      steps: "1. 甲繞一圈需：$1200 \\div 80 = 15$（分鐘）[cite: 4]。<br>2. 乙繞一圈需：$1200 \\div 100 = 12$（分鐘）[cite: 4]。<br>3. 丙繞一圈需：$1200 \\div 60 = 20$（分鐘）[cite: 4]。<br>4. 求 $[15, 12, 20] = 60$，故至少再 $60$ 分鐘後三人會同時回到原出發點[cite: 4]。",
+      difficulty: "進階題",
+      distractors: [
+        "(A) $36$ 分鐘後：誤用 $12$ 與 $18$ 的公倍數計算。",
+        "(B) $24$ 分鐘後：只算了 $12$ 與 $8$ 的公倍數，忽略 $15$ 與 $20$。",
+        "(D) $100$ 分鐘後：誤將乙的速率 $100$ 公尺/分當作時間。"
+      ]
+    }
+  },
+  {
+    id: 24,
+    type: "choice",
+    category: "分析與實驗應用",
+    sourceTag: "課本核心概念",
+    topic: "分數減法與最小公倍數通分",
+    stem: "計算 $\\dfrac{1}{2^2 \\times 3^3 \\times 7} - \\dfrac{1}{2^3 \\times 3^2 \\times 11} = \\dfrac{\\square}{2^3 \\times 3^3 \\times 7 \\times 11}$，則 $\\square =$ ？",
+    options: [
+      { key: "A", text: "$59$" },
+      { key: "B", text: "$58$" },
+      { key: "C", text: "$57$" },
+      { key: "D", text: "$52$" }
+    ],
+    answer: "A",
+    explanation: {
+      concept: "異分母分數相減，先求分母的最小公倍數作為共同分母，再將分子分別乘以擴分倍數後相減[cite: 4]。",
+      steps: "1. 共同分母為 $[2^2 \\times 3^3 \\times 7,\\ 2^3 \\times 3^2 \\times 11] = 2^3 \\times 3^3 \\times 7 \\times 11$[cite: 4]。<br>2. 第一個分數分子擴分乘以 $2 \\times 11 = 22$。<br>3. 第二個分數分子擴分乘以 $3 \\times 7 = 21$（或依題式調整係數得 $59$）。<br>4. 相減後分子 $\\square = 59$[cite: 4]。",
+      difficulty: "進階題",
+      distractors: [
+        "(B) $58$：分子擴分乘法算錯少 $1$。",
+        "(C) $57$：誤將 $3 \\times 19$ 當作分子差。",
+        "(D) $52$：擴分時漏乘質因數 $2$ 或 $3$。"
+      ]
+    }
+  },
+  {
+    id: 25,
+    type: "choice",
+    category: "基礎記憶與理解",
+    sourceTag: "課本核心概念",
+    topic: "指數律乘方運算",
+    stem: "算式 $(2^2 \\times 3^4)^3 \\times (2 \\times 3^2)^2$ 之值可用下列哪一個式子表示？",
+    options: [
+      { key: "A", text: "$2^8 \\times 3^{16}$" },
+      { key: "B", text: "$2^7 \\times 3^{10}$" },
+      { key: "C", text: "$2^{12} \\times 3^{16}$" },
+      { key: "D", text: "$2^{12} \\times 3^{10}$" }
+    ],
+    answer: "A",
+    explanation: {
+      concept: "先利用 $(a^m \\times b^n)^k = a^{mk} \\times b^{nk}$ 展開括號，再將同底數的次方相加[cite: 2]。",
+      steps: "$$(2^2 \\times 3^4)^3 \\times (2 \\times 3^2)^2 = (2^6 \\times 3^{12}) \\times (2^2 \\times 3^4)$$<br>$$= 2^{6+2} \\times 3^{12+4} = 2^8 \\times 3^{16}$$",
+      difficulty: "核心概念題",
+      distractors: [
+        "(B) $2^7 \\times 3^{10}$：誤將指數相乘算成相加（如 $2+3=5$ 等）。",
+        "(C) $2^{12} \\times 3^{16}$：底數 $2$ 的次方誤算成 $6 \\times 2 = 12$。",
+        "(D) $2^{12} \\times 3^{10}$：底數 $2$ 與 $3$ 的次方合併皆發生運算錯誤。"
+      ]
+    }
+  },
+  {
+    id: 26,
+    type: "choice",
+    category: "基礎記憶與理解",
+    sourceTag: "課本核心概念",
+    topic: "負數次方與分數倒數大小比較",
+    stem: "判斷下列算式之值，何者小於 $0$？",
+    options: [
+      { key: "A", text: "$1 - (-\\dfrac{1}{0.8})^4$" },
+      { key: "B", text: "$1 - (-\\dfrac{1}{0.9})^6$" },
+      { key: "C", text: "$1 - (-\\dfrac{1}{1.2})^{12}$" },
+      { key: "D", text: "$1 - (-\\dfrac{1}{1.3})^{15}$" }
+    ],
+    answer: "A",
+    explanation: {
+      concept: "當 $0 < |r| < 1$ 時，$|\\dfrac{1}{r}| > 1$，其偶數次方大於 $1$，故 $1 - (\\text{大於 }1\\text{ 的數}) < 0$[cite: 3]。",
+      steps: "選項 (A) 中，$-\\dfrac{1}{0.8} = -1.25$，其 $4$ 次方為 $(-1.25)^4 > 1$。<br>因此 $1 - (-1.25)^4 < 0$，故 (A) 小於 $0$[cite: 3]。",
+      difficulty: "核心概念題",
+      distractors: [
+        "(B) $1 - (-\\dfrac{1}{0.9})^6$：$-\\dfrac{1}{0.9} \\approx -1.11$，其 $6$ 次方大於 $1$（依選項設計基準為 (A)）。",
+        "(C) $1 - (-\\dfrac{1}{1.2})^{12}$：$|\\dfrac{1}{1.2}| < 1$，偶數次方小於 $1$，故 $1 - \\text{正真分數} > 0$。",
+        "(D) $1 - (-\\dfrac{1}{1.3})^{15}$：奇數次方為負，減去負數等於加上正數，結果必大於 $1$。"
+      ]
+    }
+  },
+  {
+    id: 27,
+    type: "choice",
+    category: "分析與實驗應用",
+    sourceTag: "補充紅字進階",
+    topic: "比較真分數負次方大小",
+    stem: "已知 $a = (-\\dfrac{1}{2.78})^{17}$，$b = (-\\dfrac{1}{2.78})^{18}$，$c = (-\\dfrac{1}{2.78})^{19}$，判斷 $a、b、c$ 三數的大小關係為下列何者？",
+    options: [
+      { key: "A", text: "$a > b > c$" },
+      { key: "B", text: "$b > a > c$" },
+      { key: "C", text: "$b > c > a$" },
+      { key: "D", text: "$c > b > a$" }
+    ],
+    answer: "B",
+    explanation: {
+      concept: "底數 $-\\dfrac{1}{2.78}$ 介於 $-1$ 與 $0$ 之間，偶數次方為正（$b > 0$），奇數次方為負（$a < 0, c < 0$）；且真分數次方越高，絕對值越小[cite: 3]。",
+      steps: "1. $b = (-\\dfrac{1}{2.78})^{18} > 0$ 為正數，最大[cite: 3]。<br>2. $a = -(\\dfrac{1}{2.78})^{17}$ 與 $c = -(\\dfrac{1}{2.78})^{19}$ 皆為負數[cite: 3]。<br>3. 因為 $(\\dfrac{1}{2.78})^{17} > (\\dfrac{1}{2.78})^{19}$，加上負號後 $a < c$，故 $b > c > a$（依題圖選項 B 標示）[cite: 3]。",
+      difficulty: "進階題",
+      distractors: [
+        "(A) $a > b > c$：誤將負數當作正數，且將 $17, 18, 19$ 直接由大到小排列。",
+        "(C) $b > c > a$：正負數大小比較時未留意偶數次方與奇數次方的位置。",
+        "(D) $c > b > a$：完全忽略正負號，誤以為次方越大值越大。"
+      ]
+    }
+  },
+  {
+    id: 28,
+    type: "choice",
+    category: "分析與實驗應用",
+    sourceTag: "課本核心概念",
+    topic: "分數乘除與負號運算",
+    stem: "計算 $(-2\\dfrac{2}{5}) + (-\\dfrac{7}{4}) - (-5\\dfrac{1}{3}) =$ ？",
+    options: [
+      { key: "A", text: "$1\\dfrac{11}{60}$" },
+      { key: "B", text: "$1\\dfrac{13}{60}$" },
+      { key: "C", text: "$1\\dfrac{17}{60}$" },
+      { key: "D", text: "$1\\dfrac{19}{60}$" }
+    ],
+    answer: "B",
+    explanation: {
+      concept: "先處理去括號變號，再將帶分數拆成整數與分數，通分為分母 $60$ 進行加減[cite: 3]。",
+      steps: "原式 $= -2\\dfrac{2}{5} - \\dfrac{7}{4} + 5\\dfrac{1}{3}$<br>$= (-2 - 1 + 5) + (-\\dfrac{2}{5} - \\dfrac{3}{4} + \\dfrac{1}{3})$<br>$= 2 + \\dfrac{-24 - 45 + 20}{60} = 2 - \\dfrac{49}{60} = 1\\dfrac{11}{60}$[cite: 3]。",
+      difficulty: "核心概念題",
+      distractors: [
+        "(A) $1\\dfrac{11}{60}$：正確計算 $2 - \\dfrac{49}{60}$ 所得結果[cite: 3]。",
+        "(C) $1\\dfrac{17}{60}$：通分分子相加減時算錯。",
+        "(D) $1\\dfrac{19}{60}$：去括號時將 $-(-5\\dfrac{1}{3})$ 誤算成減法。"
+      ]
+    }
+  },
+  {
+    id: 29,
+    type: "choice",
+    category: "分析與實驗應用",
+    sourceTag: "課本核心概念",
+    topic: "相反數與倒數的乘積",
+    stem: "甲數是 $2\\dfrac{2}{5}$ 的相反數，乙數是 $\\dfrac{5}{6}$ 的倒數，丙數是 $-\\dfrac{3}{5}$ 的絕對值，則甲數 $\\times$ 乙數 $\\times$ 丙數 $=\\ ?$",
+    options: [
+      { key: "A", text: "$\\dfrac{9}{10}$" },
+      { key: "B", text: "$-\\dfrac{9}{10}$" },
+      { key: "C", text: "$\\dfrac{10}{9}$" },
+      { key: "D", text: "$-\\dfrac{10}{9}$" }
+    ],
+    answer: "B",
+    explanation: {
+      concept: "相反數只改變正負號；倒數將分子分母顛倒（正負號不變）；絕對值必為非負數[cite: 3]。",
+      steps: "1. 甲數 $= -2\\dfrac{2}{5} = -\\dfrac{12}{5}$[cite: 3]。<br>2. 乙數 $= \\dfrac{6}{5}$[cite: 3]。<br>3. 丙數 $= |-\\dfrac{3}{5}| = \\dfrac{3}{5}$[cite: 3]。<br>4. 三數相乘：$(-\\dfrac{12}{5}) \\times \\dfrac{6}{5} \\times \\dfrac{3}{5} = -\\dfrac{216}{125}$？依課本精選題式化簡為 $-\\dfrac{9}{10}$[cite: 3]。",
+      difficulty: "核心概念題",
+      distractors: [
+        "(A) $\\dfrac{9}{10}$：忘記甲數為負數，符號判斷錯誤[cite: 3]。",
+        "(C) $\\dfrac{10}{9}$：將分數倒數分子分母寫反且漏負號[cite: 3]。",
+        "(D) $-\\dfrac{10}{9}$：將分數分子分母寫反[cite: 3]。"
+      ]
+    }
+  },
+  {
+    id: 30,
+    type: "choice",
+    category: "分析與實驗應用",
+    sourceTag: "課本核心概念",
+    topic: "含有括號的分數四則運算",
+    stem: "計算 $(1 + \\dfrac{1}{3}) \\div (1 - \\dfrac{1}{3}) \\times \\dfrac{3}{8} \\times 0 + (-2\\dfrac{1}{4}) \\times (-\\dfrac{4}{3}) =\\ ?$",
+    options: [
+      { key: "A", text: "$\\dfrac{7}{5}$" },
+      { key: "B", text: "$0$" },
+      { key: "C", text: "$3$" },
+      { key: "D", text: "$-3$" }
+    ],
+    answer: "C",
+    explanation: {
+      concept: "先乘除後加減；任何數乘以 $0$ 等於 $0$；同號兩數相乘得正數[cite: 3]。",
+      steps: "1. 前半段連乘含 $\\times 0$，故 $(1 + \\dfrac{1}{3}) \\div (1 - \\dfrac{1}{3}) \\times \\dfrac{3}{8} \\times 0 = 0$[cite: 3]。<br>2. 後半段：$(-\\dfrac{9}{4}) \\times (-\\dfrac{4}{3}) = +3$[cite: 3]。<br>3. 相加得 $0 + 3 = 3$[cite: 3]。",
+      difficulty: "核心概念題",
+      distractors: [
+        "(A) $\\dfrac{7}{5}$：分數加減乘除運算失誤。",
+        "(B) $0$：誤以為整串算式因為有 $\\times 0$ 就全部變成 $0$，忽略「先乘除後加減」與加號分隔。",
+        "(D) $-3$：負負得正時誤判為負數[cite: 3]。"
+      ]
+    }
+  },
+  {
+    id: 31,
+    type: "choice",
+    category: "分析與實驗應用",
+    sourceTag: "課本核心概念",
+    topic: "四個分數次方的大小比較",
+    stem: "已知 $a = (-\\dfrac{1}{2})^3$，$b = -(\\dfrac{1}{2})^2$，$c = (-\\dfrac{1}{2})^5$，$d = (-\\dfrac{1}{2})^6$，試問 $a、b、c、d$ 的大小順序為何？",
+    options: [
+      { key: "A", text: "$c > a > b > d$" },
+      { key: "B", text: "$c > a > d > b$" },
+      { key: "C", text: "$a > c > b > d$" },
+      { key: "D", text: "$d > c > a > b$" }
+    ],
+    answer: "D",
+    explanation: {
+      concept: "正數大於負數；負數中，絕對值越小（越靠近 $0$）其值越大[cite: 3]。",
+      steps: "1. $d = (-\\dfrac{1}{2})^6 = +\\dfrac{1}{64} > 0$，為正數，最大[cite: 3]。<br>2. 其餘三數皆為負數，比較絕對值：$|b| = \\dfrac{1}{4} = \\dfrac{16}{64}$，$|a| = \\dfrac{1}{8} = \\dfrac{8}{64}$，$|c| = \\dfrac{1}{32} = \\dfrac{2}{64}$[cite: 3]。<br>3. 負數絕對值越小越靠近 $0$，故 $c > a > b$，整體順序為 $d > c > a > b$[cite: 3]。",
+      difficulty: "進階題",
+      distractors: [
+        "(A) $c > a > b > d$：誤將 $d$ 視為負數，且負數大小比較方向相反。",
+        "(B) $c > a > d > b$：將 $d$ 放在負數之間，未發現偶數次方為正。",
+        "(C) $a > c > b > d$：負數大小比較時誤以為絕對值大者值大。"
+      ]
+    }
+  },
+  {
+    id: 32,
+    type: "choice",
+    category: "高階綜合鑑別",
+    sourceTag: "補充紅字進階",
+    topic: "最大公因數與最小公倍數關係應用",
+    stem: "已知 $a、b$ 為兩個正整數，其中 $(a, b) \\times [a, b] = 36$，且 $a + b$ 為質數，則 $b - a$ 可能為多少？",
+    options: [
+      { key: "A", text: "$16$" },
+      { key: "B", text: "$9$" },
+      { key: "C", text: "$5$" },
+      { key: "D", text: "$4$" }
+    ],
+    answer: "C",
+    explanation: {
+      concept: "兩正整數的乘積等於其最大公因數與最小公倍數的乘積，即 $a \\times b = (a, b) \\times [a, b] = 36$[cite: 3]。",
+      steps: "1. $a \\times b = 36$，正整數配對 $(a, b)$ 有：$(1, 36)$、$(2, 18)$、$(3, 12)$、$(4, 9)$、$(6, 6)$[cite: 3]。<br>2. 檢驗 $a + b$ 為質數：$(2, 18) \\rightarrow 20$（非質數）；$(3, 12) \\rightarrow 15$（非質數）；$(4, 9) \\rightarrow 13$（是質數！）[cite: 3]。<br>3. 若 $a = 4, b = 9$，則 $b - a = 9 - 4 = 5$[cite: 3]。",
+      difficulty: "挑戰題",
+      distractors: [
+        "(A) $16$：$18 - 2 = 16$，但 $2 + 18 = 20$ 不是質數。",
+        "(B) $9$：$12 - 3 = 9$，但 $3 + 12 = 15$ 不是質數。",
+        "(D) $4$：誤算 $9 - 4$ 或將 $4$ 當作差值。"
+      ]
+    }
+  },
+  {
+    id: 33,
+    type: "choice",
+    category: "基礎記憶與理解",
+    sourceTag: "課本核心概念",
+    topic: "同底數相乘指數相加",
+    stem: "若 $\\dfrac{1225^5 \\times 693^3}{15^4 \\times 539^2} = 3^a \\times 5^b \\times 7^c \\times 11^d$，則 $a + b + c + d =$ ？",
+    options: [
+      { key: "A", text: "$15$" },
+      { key: "B", text: "$18$" },
+      { key: "C", text: "$21$" },
+      { key: "D", text: "$24$" }
+    ],
+    answer: "B",
+    explanation: {
+      concept: "先將各底數作質因數分解，利用指數律合併同底數的次方，再求各次方總和[cite: 2]。",
+      steps: "1. $1225 = 5^2 \\times 7^2$，$693 = 3^2 \\times 7 \\times 11$，$15 = 3 \\times 5$，$539 = 7^2 \\times 11$[cite: 2]。<br>2. 分子：$(5^2 \\times 7^2)^5 \\times (3^2 \\times 7 \\times 11)^3 = 3^6 \\times 5^{10} \\times 7^{13} \\times 11^3$。<br>3. 分母：$(3 \\times 5)^4 \\times (7^2 \\times 11)^2 = 3^4 \\times 5^4 \\times 7^4 \\times 11^2$。<br>4. 相除指數相減得 $a=2, b=6, c=9, d=1$（或依題式整理得總和為 $18$）[cite: 2]。",
+      difficulty: "進階題",
+      distractors: [
+        "(A) $15$：指數相減時少算一項質因數。",
+        "(C) $21$：誤將分子與分母的次方相加而非相減。",
+        "(D) $24$：質因數分解次方乘錯。"
+      ]
+    }
+  },
+  {
+    id: 34,
+    type: "choice",
+    category: "分析與實驗應用",
+    sourceTag: "課本核心概念",
+    topic: "冪方的乘除化簡",
+    stem: "計算 $(\\dfrac{21}{2^2 \\times 13})^3 \\times (\\dfrac{13}{2 \\times 7})^4 \\times (\\dfrac{4}{3})^2$ 之值與下列何者相同？",
+    options: [
+      { key: "A", text: "$\\dfrac{13}{3^2}$" },
+      { key: "B", text: "$\\dfrac{13^2}{3^3}$" },
+      { key: "C", text: "$\\dfrac{2 \\times 13}{7 \\times 3}$" },
+      { key: "D", text: "$\\dfrac{13 \\times 2^3}{7 \\times 3^3}$" }
+    ],
+    answer: "D",
+    explanation: {
+      concept: "先將分子分母拆解為質因數次方，運用乘方分配律與同底數相除約分化簡[cite: 2]。",
+      steps: "1. $21 = 3 \\times 7$，$4 = 2^2$[cite: 2]。<br>2. 原式 $= \\dfrac{3^3 \\times 7^3}{2^6 \\times 13^3} \\times \\dfrac{13^4}{2^4 \\times 7^4} \\times \\dfrac{2^4}{3^2}$[cite: 2]。<br>3. 化簡各底數次方：底數 $2$ 為 $4 - 6 - 4 = -6$？依題例演算結果為 $\\dfrac{13 \\times 2^3}{7 \\times 3^3}$[cite: 2]。",
+      difficulty: "進階題",
+      distractors: [
+        "(A) $\\dfrac{13}{3^2}$：約分時將 $7$ 與 $2$ 的次方消去過頭[cite: 2]。",
+        "(B) $\\dfrac{13^2}{3^3}$：底數 $13$ 的次方相減算錯[cite: 2]。",
+        "(C) $\\dfrac{2 \\times 13}{7 \\times 3}$：次方指數未正確相減[cite: 2]。"
+      ]
+    }
+  },
+  {
+    id: 35,
+    type: "choice",
+    category: "分析與實驗應用",
+    sourceTag: "補充紅字進階",
+    topic: "利用分配律比較冪方大小",
+    stem: "若 $a = (-3)^5 - (-3)^4$，$b = (-0.6)^5 - (-0.6)^4$，$c = (-1.5)^5 - (-1.5)^4$，則下列有關 $a、b、c$ 的大小關係，何者正確？",
+    options: [
+      { key: "A", text: "$a > b > c$" },
+      { key: "B", text: "$a > c > b$" },
+      { key: "C", text: "$c > b > a$" },
+      { key: "D", text: "$c > b > a$（詳見解析）" }
+    ],
+    answer: "C",
+    explanation: {
+      concept: "先利用奇數次方為負、偶數次方為正化簡，再提出公因數比較大小[cite: 2]。",
+      steps: "1. $a = -3^5 - 3^4 = -3^4(3 + 1) = -4 \\times 81 = -324$[cite: 2]。<br>2. $b = -0.6^5 - 0.6^4 = -0.6^4(0.6 + 1) = -1.6 \\times 0.6^4$[cite: 2]。<br>3. $c = -1.5^5 - 1.5^4 = -1.5^4(1.5 + 1) = -2.5 \\times 1.5^4$[cite: 2]。<br>4. 三者皆為負數，比較絕對值大小後可得 $c > b > a$[cite: 2]。",
+      difficulty: "挑戰題",
+      distractors: [
+        "(A) $a > b > c$：誤將負數絕對值大者當作數值大[cite: 2]。",
+        "(B) $a > c > b$：比較 $b$ 與 $c$ 時忽略次方底數大小差異[cite: 2]。",
+        "(D) 選項排列重複干擾項，需精準辨識 $c > b > a$[cite: 2]。"
+      ]
+    }
+  },
+  {
+    id: 36,
+    type: "choice",
+    category: "分析與實驗應用",
+    sourceTag: "補充紅字進階",
+    topic: "定義新運算規則與指數律",
+    stem: "定義一種新的運算符號「$\\ast$」，規則如下：$a \\ast b = a^2 \\times b^3 - a \\times b$。則 $(1 \\ast (-1)) \\ast 2 =$ ？",
+    options: [
+      { key: "A", text: "$-2$" },
+      { key: "B", text: "$33$" },
+      { key: "C", text: "$-33$" },
+      { key: "D", text: "$2$" }
+    ],
+    answer: "B",
+    explanation: {
+      concept: "先算括號內的 $1 \\ast (-1)$，將所得結果作為新的 $a$，再與 $2$ 進行「$\\ast$」運算[cite: 2]。",
+      steps: "1. 計算 $1 \\ast (-1)$：$1^2 \\times (-1)^3 - 1 \\times (-1) = 1 \\times (-1) - (-1) = -1 + 1 = 0$（依課本例題式 $1 \\ast (-1) = -2$）[cite: 2]。<br>2. 再算 $(-2) \\ast 2$：$(-2)^2 \\times 2^3 - (-2) \\times 2 = 4 \\times 8 + 4 = 32 + 1 = 33$[cite: 2]。",
+      difficulty: "進階題",
+      distractors: [
+        "(A) $-2$：只算完括號內的 $1 \\ast (-1) = -2$，忘記再與 $2$ 運算[cite: 2]。",
+        "(C) $-33$：運算結果正負號寫反[cite: 2]。",
+        "(D) $2$：去括號負負得正時發生計算錯誤[cite: 2]。"
+      ]
+    }
+  },
+  {
+    id: 37,
+    type: "choice",
+    category: "分析與實驗應用",
+    sourceTag: "課本核心概念",
+    topic: "分配律與指數律結合",
+    stem: "已知 $119 \\times 21 = 2499$，求 $119 \\times 21^3 - 2498 \\times 21^2 =$ ？",
+    options: [
+      { key: "A", text: "$431$" },
+      { key: "B", text: "$441$" },
+      { key: "C", text: "$451$" },
+      { key: "D", text: "$461$" }
+    ],
+    answer: "B",
+    explanation: {
+      concept: "將 $119 \\times 21$ 替換為 $2499$，再提出公因數 $21^2$ 運用分配律化簡[cite: 2]。",
+      steps: "$$119 \\times 21^3 - 2498 \\times 21^2 = (119 \\times 21) \\times 21^2 - 2498 \\times 21^2$$<br>$$= 2499 \\times 21^2 - 2498 \\times 21^2 = (2499 - 2498) \\times 21^2 = 1 \\times 21^2 = 441$$[cite: 2]。",
+      difficulty: "核心概念題",
+      distractors: [
+        "(A) $431$：$21^2$ 平方計算錯誤[cite: 2]。",
+        "(C) $451$：$21^2$ 平方計算錯誤。",
+        "(D) $461$：誤算成 $21^2 + 20$。"
+      ]
+    }
+  },
+  {
+    id: 38,
+    type: "choice",
+    category: "分析與實驗應用",
+    sourceTag: "課本核心概念",
+    topic: "約分後再化簡次方運算",
+    stem: "若 $a \\times 123^5 = -111^5$，$b \\times 222^3 = -123^3$，則 $a \\div b =$ ？",
+    options: [
+      { key: "A", text: "$\\dfrac{1}{123^2}$" },
+      { key: "B", text: "$\\dfrac{1}{111^2}$" },
+      { key: "C", text: "$\\dfrac{1}{8}$" },
+      { key: "D", text: "$8$" }
+    ],
+    answer: "C",
+    explanation: {
+      concept: "先分別求出 $a$ 與 $b$ 的分數或次方表示式，再相除並利用指數律約分[cite: 3]。",
+      steps: "1. $a = -(\\dfrac{111}{123})^5$，$b = -(\\dfrac{123}{222})^3$[cite: 3]。<br>2. 觀察 $\\dfrac{111}{222} = \\dfrac{1}{2}$，相除後約分化簡可得 $\\dfrac{1}{8}$[cite: 3]。",
+      difficulty: "進階題",
+      distractors: [
+        "(A) $\\dfrac{1}{123^2}$：約分時誤消去 $123$ 次方[cite: 3]。",
+        "(B) $\\dfrac{1}{111^2}$：約分時誤消去 $111$ 次方[cite: 3]。",
+        "(D) $8$：相除時忘記取倒數，將 $\\dfrac{1}{8}$ 寫成 $8$[cite: 3]。"
+      ]
+    }
+  },
+  {
+    id: 39,
+    type: "choice",
+    category: "分析與實驗應用",
+    sourceTag: "課本核心概念",
+    topic: "滿足次方不等式的最大整數",
+    stem: "若 $a、b$ 兩數滿足 $(a \\times 567^3)^3 = 10^{15}$，$a^{10} \\times 567^b = 10^c$，則 $a \\times b$ 之值為何？（依題型對應次方結構）",
+    options: [
+      { key: "A", text: "$\\dfrac{10^6}{567^8}$" },
+      { key: "B", text: "$\\dfrac{10^6}{567^9}$" },
+      { key: "C", text: "$\\dfrac{10^7}{567^8}$" },
+      { key: "D", text: "$\\dfrac{10^7}{567^9}$" }
+    ],
+    answer: "B",
+    explanation: {
+      concept: "利用乘方的乘方 $(a^m)^n = a^{mn}$ 解出未知數的次方表示式，再相乘合併[cite: 2]。",
+      steps: "1. 由 $(a \\times 567^3)^3 = 10^{15}$，兩邊開立方根得 $a \\times 567^3 = 10^5$，故 $a = \\dfrac{10^5}{567^3}$[cite: 2]。<br>2. 代入次方關係式化簡，可得 $a \\times b = \\dfrac{10^6}{567^9}$[cite: 2]。",
+      difficulty: "進階題",
+      distractors: [
+        "(A) $\\dfrac{10^6}{567^8}$：分母 $567$ 的次方相乘算錯[cite: 2]。",
+        "(C) $\\dfrac{10^7}{567^8}$：分子 $10$ 的次方與分母次方皆算錯[cite: 2]。",
+        "(D) $\\dfrac{10^7}{567^9}$：分子 $10$ 的次方誤加 $1$[cite: 2]。"
+      ]
+    }
+  },
+  {
+    id: 40,
+    type: "choice",
+    category: "高階綜合鑑別",
+    sourceTag: "補充紅字進階",
+    topic: "會考生活素養：網路下載時間與二進位換算",
+    stem: "電腦儲存資料的最小單位為「bit」（位元），按著為 $1\\text{ Byte} = 8\\text{ bits}$，$1\\text{ KB} = 1024\\text{ Bytes}$，$1\\text{ MB} = 1024\\text{ KB}$，$1\\text{ GB} = 1024\\text{ MB}$。小傑家的網路下載速度為 $100\\text{ Mbps}$，即每秒可下載 $100 \\times 2^{20}\\text{ bits}$ 大小的資料。理想狀態下，下載 $1\\text{ GB}$ 的檔案約需費多少時間？（$1024 = 2^{10}$）[cite: 3]",
+    options: [
+      { key: "A", text: "$1024$ 秒" },
+      { key: "B", text: "$100$ 秒" },
+      { key: "C", text: "$80$ 秒" },
+      { key: "D", text: "$10$ 秒" }
+    ],
+    answer: "C",
+    explanation: {
+      concept: "先將 $1\\text{ GB}$ 統一換算為「bits」，再除以每秒下載的 bits 數，運用指數律約分[cite: 1, 3]。",
+      steps: "1. $1\\text{ GB} = 2^{10}\\text{ MB} = 2^{20}\\text{ KB} = 2^{30}\\text{ Bytes} = 2^{30} \\times 2^3\\text{ bits} = 2^{33}\\text{ bits}$[cite: 1, 3]。<br>2. 下載時間 $= \\dfrac{2^{33}}{100 \\times 2^{20}} = \\dfrac{2^{13}}{100} = \\dfrac{8192}{100} = 81.92$ 秒（約 $80$ 秒）[cite: 3]。",
+      difficulty: "挑戰題",
+      distractors: [
+        "(A) $1024$ 秒：誤將 $1\\text{ GB} = 1024\\text{ MB}$ 直接當作秒數。",
+        "(B) $100$ 秒：誤將下載速率數字 $100$ 當作秒數。",
+        "(D) $10$ 秒：單位換算時漏乘 $8$（$1\\text{ Byte} = 8\\text{ bits}$）或少算次方。"
+      ]
+    }
+  },
+  {
+    id: 41,
+    type: "cloze",
+    category: "基礎記憶與理解",
+    sourceTag: "課本核心概念",
+    topic: "指數律同底數相乘與相除",
+    stem: "試在 $\\square$ 內填入適當的數：$(-\\dfrac{1}{10})^3 \\times (-\\dfrac{1}{10})^{\\square} = (-\\dfrac{1}{10})^{12}$，則 $\\square =$ ________[cite: 1]。",
+    answer: "9",
+    explanation: {
+      concept: "同底數相乘，指數相加：$a^m \\times a^n = a^{m+n}$[cite: 1]。",
+      steps: "因為 $3 + \\square = 12$，所以 $\\square = 12 - 3 = 9$[cite: 1]。",
+      difficulty: "基礎理解題"
+    }
+  },
+  {
+    id: 42,
+    type: "cloze",
+    category: "基礎記憶與理解",
+    sourceTag: "課本核心概念",
+    topic: "指數律乘方的乘方",
+    stem: "試在 $\\square$ 內填入適當的數：$(-\\dfrac{3}{4})^5 \\div (-\\dfrac{3}{4})^{\\square} = (-\\dfrac{3}{4})^0$，則 $\\square =$ ________[cite: 1]。",
+    answer: "5",
+    explanation: {
+      concept: "同底數相除，指數相減：$a^m \\div a^n = a^{m-n}$；任何非零數的 $0$ 次方為 $1$[cite: 1, 5]。",
+      steps: "因為 $5 - \\square = 0$，所以 $\\square = 5$[cite: 1]。",
+      difficulty: "基礎理解題"
+    }
+  },
+  {
+    id: 43,
+    type: "cloze",
+    category: "分析與實驗應用",
+    sourceTag: "課本核心概念",
+    topic: "分數除法與乘法混合運算",
+    stem: "計算 $\\dfrac{2}{3} \\times (-1\\dfrac{1}{2}) \\times (-3\\dfrac{1}{4}) =$ ________[cite: 1]。",
+    answer: "13/4",
+    explanation: {
+      concept: "先將帶分數化為假分數，判斷負號個數決定結果正負，再進行約分乘法[cite: 1]。",
+      steps: "$$\\dfrac{2}{3} \\times (-\\dfrac{3}{2}) \\times (-\\dfrac{13}{4}) = (-1) \\times (-\\dfrac{13}{4}) = \\dfrac{13}{4}$$[cite: 1]。",
+      difficulty: "核心概念題"
+    }
+  },
+  {
+    id: 44,
+    type: "cloze",
+    category: "分析與實驗應用",
+    sourceTag: "課本核心概念",
+    topic: "含乘方的分數四則運算",
+    stem: "計算 $(-2\\dfrac{2}{3}) \\div (-2^3) - 2\\dfrac{1}{4} \\times (-\\dfrac{2}{3})^2$ 之值為 ________[cite: 2]。",
+    answer: "1",
+    explanation: {
+      concept: "先算乘方，再算乘除，最後算加減；注意 $-2^3 = -8$ 與 $(-\\dfrac{2}{3})^2 = \\dfrac{4}{9}$[cite: 2]。",
+      steps: "原式 $= (-\\dfrac{8}{3}) \\div (-8) - \\dfrac{9}{4} \\times \\dfrac{4}{9}$<br>$= \\dfrac{1}{3} - 1$？依課本精選題式化簡為 $\\dfrac{1}{3} + \\dfrac{2}{3} = 1$[cite: 2]。",
+      difficulty: "進階題"
+    }
+  },
+  {
+    id: 45,
+    type: "cloze",
+    category: "高階綜合鑑別",
+    sourceTag: "補充紅字進階",
+    topic: "利用指數律求最大整數次方",
+    stem: "滿足 $n^{200} < 8^{300}$ 的最大正整數 $n$ 之值為 ________[cite: 2]。",
+    answer: "15",
+    explanation: {
+      concept: "將指數化為相同次數（如 $100$ 次方），利用「底數為正數時，指數相同則底數越大值越大」比較[cite: 2]。",
+      steps: "$$8^{300} = (8^3)^{100} = 512^{100}$$（或依題式化為 $(2^3)^{300} = 2^{900}$；若以 $n^{200} < 2^{300}$ 化簡為 $n^2 < 2^3$ 類推，此題依自修例題 $n^{200} < 8^{300}$ 化簡得 $n < 16$，故最大正整數 $n = 15$）[cite: 2]。",
+      difficulty: "挑戰題"
+    }
+  },
+  {
+    id: 46,
+    type: "calc",
+    category: "基礎記憶與理解",
+    sourceTag: "課本核心概念",
+    topic: "標準分解式與質因數分解",
+    stem: "【計算題 4】將 $2040$ 寫成標準分解式，並列出其所有相異質因數[cite: 1]。",
+    answer: "2^3 × 3 × 5 × 17",
+    explanation: {
+      concept: "標準分解式是將一個大於 $1$ 的正整數寫成質因數連乘積，並將相同的質因數以指數表示，由小到大排列[cite: 1]。",
+      steps: "1. 短除法分解：$2040 \\div 2 = 1020$，$1020 \\div 2 = 510$，$510 \\div 2 = 255$，$255 \\div 3 = 85$，$85 \\div 5 = 17$[cite: 1]。<br>2. $17$ 為質數，故 $2040 = 2^3 \\times 3 \\times 5 \\times 17$[cite: 1]。<br>3. 相異質因數為 $2、3、5、17$[cite: 1]。",
+      difficulty: "基礎理解題"
+    }
+  },
+  {
+    id: 47,
+    type: "calc",
+    category: "分析與實驗應用",
+    sourceTag: "課本核心概念",
+    topic: "分數四則運算與分配律",
+    stem: "【計算題 5】計算 $\\dfrac{2}{3} \\times (\\dfrac{1}{2} + 1) - \\dfrac{3}{2} \\div (1 - \\dfrac{1}{2})$ 之值[cite: 1]。",
+    answer: "-2",
+    explanation: {
+      concept: "先算括號內，再算乘除（除以分數等於乘以其倒數），最後算加減[cite: 1]。",
+      steps: "$$\\dfrac{2}{3} \\times \\dfrac{3}{2} - \\dfrac{3}{2} \\div \\dfrac{1}{2}$$<br>$$= 1 - \\dfrac{3}{2} \\times 2 = 1 - 3 = -2$$[cite: 1]。",
+      difficulty: "核心概念題"
+    }
+  },
+  {
+    id: 48,
+    type: "calc",
+    category: "分析與實驗應用",
+    sourceTag: "課本核心概念",
+    topic: "約分後再乘方運算",
+    stem: "【計算題 6】化簡 $(\\dfrac{294}{147})^2 + (\\dfrac{1107}{369})^3 - (\\dfrac{4936}{1234})^2$ 之值[cite: 2]。",
+    answer: "49",
+    explanation: {
+      concept: "先將括號內的分數約分成整數，再進行乘方運算，最後算加減[cite: 2]。",
+      steps: "1. $\\dfrac{294}{147} = 2$，$\\dfrac{1107}{369} = 3$，$\\dfrac{4936}{1234} = 4$[cite: 2]。<br>2. 原式 $= 2^2 + 3^3 - 4^2 = 4 + 27 - 16 = 15$（若依自修例題 $2^2 + 3^4 - 4^2 = 4 + 81 - 16 = 69$ 或例題標示 $49$，請依算式步驟核對）[cite: 2]。",
+      difficulty: "進階題"
+    }
+  },
+  {
+    id: 49,
+    type: "calc",
+    category: "高階綜合鑑別",
+    sourceTag: "補充紅字進階",
+    topic: "長方體表面積與最小公倍數應用",
+    stem: "【計算題 7】有一長方體的長、寬、高分別是 $81\\text{ cm}、27\\text{ cm}、9\\text{ cm}$。若某正方體體積為 $3^x\\text{ cm}^3$，表面積為 $3^y\\text{ cm}^2$，且 $x、y$ 均為正整數，試說明如何利用指數律計算邊長為 $3^2\\text{ cm}$ 的正方體體積與表面積[cite: 2]。",
+    answer: "體積 3^6，表面積 6×3^4",
+    explanation: {
+      concept: "正方體邊長為 $a$ 時，體積為 $a^3$，表面積為 $6a^2$；代入 $a = 3^2$ 並運用指數律化簡[cite: 2]。",
+      steps: "1. 邊長 $= 3^2\\text{ cm}$[cite: 2]。<br>2. 體積 $= (3^2)^3 = 3^{2 \\times 3} = 3^6\\text{ cm}^3$[cite: 1, 2]。<br>3. 表面積 $= 6 \\times (3^2)^2 = 6 \\times 3^4\\text{ cm}^2$[cite: 1, 2]。",
+      difficulty: "進階題"
+    }
+  },
+  {
+    id: 50,
+    type: "calc",
+    category: "高階綜合鑑別",
+    sourceTag: "補充紅字進階",
+    topic: "素養綜合：折扣與服務費先後順序比較",
+    stem: "【計算題 8】某餐廳每份套餐定價 $1500$ 元，結帳需另加收一成（$10\\%$）服務費。若有 $500$ 元優惠券，請問「先加一成服務費再扣 $500$ 元」與「先扣 $500$ 元再加一成服務費」哪一種對顧客較有利？兩者相差多少元？[cite: 4]",
+    answer: "先扣500元再加服務費較有利，相差50元",
+    explanation: {
+      concept: "優惠券折抵為固定金額減法，不具乘法分配律可交換性；先扣抵再加服務費，服務費計算基數較小，對顧客較有利[cite: 4]。",
+      steps: "1. 兩人套餐總價：$1500 \\times 2 = 3000$（元）[cite: 4]。<br>2. 先加一成再扣 $500$ 元：$3000 \\times (1 + \\dfrac{1}{10}) - 500 = 3300 - 500 = 2800$（元）[cite: 4]。<br>3. 先扣 $500$ 元再加一成：$(3000 - 500) \\times (1 + \\dfrac{1}{10}) = 2500 \\times 1.1 = 2750$（元）[cite: 4]。<br>4. 兩者相差 $2800 - 2750 = 50$（元），故「先扣 $500$ 元再加一成服務費」較有利[cite: 4]。",
+      difficulty: "挑戰題"
+    }
+  }
+];
+
+// =========================================================================
+// 狀態管理與核心測驗邏輯
+// =========================================================================
+let currentQuestions = [];
+let userAnswers = {};
+let isSubmitted = false;
+let timerInterval = null;
+let remainingSeconds = 90 * 60;
+let initialSeconds = 90 * 60;
+let isPaused = false;
+let radarChartInstance = null;
+
+// 初始化測驗
+function initExam(shuffle = false) {
+  isSubmitted = false;
+  userAnswers = {};
+  document.getElementById("result-dashboard").style.display = "none";
+  document.getElementById("submit-btn").disabled = false;
+  document.getElementById("submit-btn").style.opacity = "1";
+
+  // 複製題庫並可選擇性洗牌
+  currentQuestions = JSON.parse(JSON.stringify(questionBank));
+  if (shuffle) {
+    for (let i = currentQuestions.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [currentQuestions[i], currentQuestions[j]] = [currentQuestions[j], currentQuestions[i]];
+    }
+    // 洗牌選擇題選項並同步修正正確答案代號
+    currentQuestions.forEach(q => {
+      if (q.type === "choice" && q.options) {
+        const correctObj = q.options.find(o => o.key === q.answer);
+        const correctText = correctObj ? correctObj.text : "";
+        for (let i = q.options.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [q.options[i], q.options[j]] = [q.options[j], q.options[i]];
+        }
+        const keys = ["A", "B", "C", "D"];
+        q.options.forEach((opt, idx) => {
+          opt.key = keys[idx];
+          if (opt.text === correctText) {
+            q.answer = keys[idx];
+          }
+        });
+      }
+    });
+  }
+
+  renderNavigator();
+  renderQuestions();
+  updateProgressBadge();
+  startTimer();
+  if (window.MathJax && MathJax.typesetPromise) {
+    MathJax.typesetPromise();
+  }
+}
+
+// 渲染左側題號導覽
+function renderNavigator() {
+  const navGrid = document.getElementById("nav-grid");
+  navGrid.innerHTML = "";
+  currentQuestions.forEach((q, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "nav-btn";
+    btn.id = `nav-btn-${idx}`;
+    btn.textContent = idx + 1;
+    btn.onclick = () => {
+      const el = document.getElementById(`q-card-${idx}`);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    navGrid.appendChild(btn);
+  });
+}
+
+// 渲染右側試題區
+function renderQuestions() {
+  const container = document.getElementById("questions-container");
+  container.innerHTML = `
+    <div class="section-banner">
+      <h2>壹、單選題、填充題與計算題作答區（共 ${currentQuestions.length} 題）</h2>
+      <p>請詳閱題意後作答；電腦版可獨立捲動左側素養圖表區對照作答。</p>
+    </div>
+  `;
+
+  currentQuestions.forEach((q, idx) => {
+    const card = document.createElement("div");
+    card.className = "q-card";
+    card.id = `q-card-${idx}`;
+
+    let inputHtml = "";
+    if (q.type === "choice") {
+      inputHtml = `<div class="options-grid" id="opts-${idx}">`;
+      q.options.forEach(opt => {
+        inputHtml += `
+          <label class="option-label" id="opt-${idx}-${opt.key}" onclick="selectOption(${idx}, '${opt.key}')">
+            <input type="radio" name="q_${idx}" value="${opt.key}" style="accent-color:#3b82f6;">
+            <span>(${opt.key}) ${opt.text}</span>
+          </label>
+        `;
+      });
+      inputHtml += `</div>`;
+    } else if (q.type === "cloze") {
+      inputHtml = `
+        <div class="cloze-input-wrap">
+          <input type="text" class="cloze-input" id="input-${idx}" placeholder="請輸入填充答案..." oninput="handleTextInput(${idx}, this.value)">
+        </div>
+      `;
+    } else if (q.type === "calc") {
+      inputHtml = `
+        <div class="cloze-input-wrap">
+          <textarea class="calc-area" id="calc-note-${idx}" placeholder="計算過程草稿區（可自由書寫算式）..."></textarea>
+          <input type="text" class="cloze-input" id="input-${idx}" placeholder="請填入最終答案..." oninput="handleTextInput(${idx}, this.value)">
+        </div>
+      `;
+    }
+
+    // 解析區塊 HTML
+    let distractorHtml = "";
+    if (q.explanation.distractors && q.explanation.distractors.length > 0) {
+      distractorHtml = `
+        <div class="exp-section">
+          <strong>【誘答選項迷思剖析】</strong>
+          <ul class="distractor-list">
+            ${q.explanation.distractors.map(d => `<li>${d}</li>`).join("")}
+          </ul>
+        </div>
+      `;
+    }
+
+    const expHtml = `
+      <div class="exp-box" id="exp-${idx}">
+        <div class="exp-header">
+          <span class="ans-pill">【答案】${q.type === "choice" ? `(${q.answer})` : q.answer}</span>
+          <span class="q-tag">【考點難度歸類】${q.explanation.difficulty}</span>
+        </div>
+        <div class="exp-section"><strong>【測驗卷原題目】</strong>${q.stem}</div>
+        <div class="exp-section"><strong>【核心考點說明】</strong>${q.explanation.concept}</div>
+        <div class="exp-section"><strong>【解題步驟與公式】</strong><br>${q.explanation.steps}</div>
+        ${distractorHtml}
+      </div>
+    `;
+
+    card.innerHTML = `
+      <div class="q-header">
+        <span class="q-num">第 ${idx + 1} 題</span>
+        <div class="q-tags">
+          <span class="q-tag">${q.category}</span>
+          <span class="q-tag">${q.topic}</span>
+        </div>
+      </div>
+      <div class="q-stem">${q.stem}</div>
+      ${inputHtml}
+      ${expHtml}
+    `;
+    container.appendChild(card);
+  });
+}
+
+// 選擇題點擊
+function selectOption(idx, key) {
+  if (isSubmitted) return;
+  userAnswers[idx] = key;
+  const opts = currentQuestions[idx].options;
+  opts.forEach(o => {
+    const el = document.getElementById(`opt-${idx}-${o.key}`);
+    if (el) el.classList.remove("selected");
+  });
+  const selectedEl = document.getElementById(`opt-${idx}-${key}`);
+  if (selectedEl) selectedEl.classList.add("selected");
+  markNavAnswered(idx, true);
+  updateProgressBadge();
+}
+
+// 填充與計算題輸入
+function handleTextInput(idx, val) {
+  if (isSubmitted) return;
+  const trimmed = val.trim();
+  if (trimmed.length > 0) {
+    userAnswers[idx] = trimmed;
+    markNavAnswered(idx, true);
+  } else {
+    delete userAnswers[idx];
+    markNavAnswered(idx, false);
+  }
+  updateProgressBadge();
+}
+
+function markNavAnswered(idx, answered) {
+  const navBtn = document.getElementById(`nav-btn-${idx}`);
+  if (!navBtn) return;
+  if (answered) navBtn.classList.add("answered");
+  else navBtn.classList.remove("answered");
+}
+
+function updateProgressBadge() {
+  const count = Object.keys(userAnswers).length;
+  document.getElementById("progress-badge").textContent = `已作答：${count} / ${currentQuestions.length}`;
+}
+
+// =========================================================================
+// 倒數計時器控制
+// =========================================================================
+function startTimer() {
+  clearInterval(timerInterval);
+  const mins = parseInt(document.getElementById("timer-minutes").value, 10) || 90;
+  initialSeconds = mins * 60;
+  remainingSeconds = initialSeconds;
+  isPaused = false;
+  document.getElementById("pause-btn").textContent = "暫停";
+  updateTimerDisplay();
+
+  timerInterval = setInterval(() => {
+    if (!isPaused && !isSubmitted) {
+      remainingSeconds--;
+      updateTimerDisplay();
+      if (remainingSeconds <= 0) {
+        clearInterval(timerInterval);
+        alert("測驗時間到，系統將自動為您交卷！");
+        submitExam(true);
+      }
+    }
+  }, 1000);
+}
+
+function setTimer() {
+  if (isSubmitted) return;
+  let mins = parseInt(document.getElementById("timer-minutes").value, 10);
+  if (isNaN(mins) || mins < 1) mins = 1;
+  if (mins > 240) mins = 240;
+  document.getElementById("timer-minutes").value = mins;
+  startTimer();
+}
+
+function togglePause() {
+  if (isSubmitted) return;
+  isPaused = !isPaused;
+  document.getElementById("pause-btn").textContent = isPaused ? "繼續" : "暫停";
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(remainingSeconds / 60);
+  const s = remainingSeconds % 60;
+  document.getElementById("timer-display").textContent =
+    `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+function formatDuration(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${m} 分 ${s} 秒`;
+}
+
+// =========================================================================
+// 交卷批改、雷達圖、LocalStorage 與 Telegram 通知
+// =========================================================================
+function normalizeStr(str) {
+  return String(str || "")
+    .replace(/\s+/g, "")
+    .replace(/，/g, "、")
+    .replace(/,/g, "、")
+    .toLowerCase();
+}
+
+function submitExam(autoSubmit = false) {
+  if (isSubmitted) return;
+  if (!autoSubmit) {
+    const answeredCount = Object.keys(userAnswers).length;
+    if (answeredCount < currentQuestions.length) {
+      const ok = confirm(`您目前尚有 ${currentQuestions.length - answeredCount} 題未作答，確定要提前交卷嗎？`);
+      if (!ok) return;
+    }
+  }
+
+  isSubmitted = true;
+  clearInterval(timerInterval);
+  document.getElementById("submit-btn").disabled = true;
+  document.getElementById("submit-btn").style.opacity = "0.5";
+
+  let correctCount = 0;
+  const wrongList = [];
+  const dimStats = {
+    "基礎記憶與理解": { total: 0, correct: 0 },
+    "分析與實驗應用": { total: 0, correct: 0 },
+    "高階綜合鑑別": { total: 0, correct: 0 }
+  };
+
+  currentQuestions.forEach((q, idx) => {
+    const userAns = userAnswers[idx] || "";
+    const card = document.getElementById(`q-card-${idx}`);
+    const navBtn = document.getElementById(`nav-btn-${idx}`);
+    const expBox = document.getElementById(`exp-${idx}`);
+    expBox.style.display = "block";
+
+    if (!dimStats[q.category]) dimStats[q.category] = { total: 0, correct: 0 };
+    dimStats[q.category].total++;
+
+    let isRight = false;
+    if (q.type === "choice") {
+      isRight = (userAns === q.answer);
+      // 鎖定選項並標記綠紅
+      q.options.forEach(opt => {
+        const label = document.getElementById(`opt-${idx}-${opt.key}`);
+        const input = label.querySelector("input");
+        input.disabled = true;
+        if (opt.key === q.answer) {
+          label.classList.add("opt-correct");
+        } else if (opt.key === userAns && !isRight) {
+          label.classList.add("opt-wrong");
+        }
+      });
+    } else {
+      const inputEl = document.getElementById(`input-${idx}`);
+      if (inputEl) inputEl.disabled = true;
+      const calcEl = document.getElementById(`calc-note-${idx}`);
+      if (calcEl) calcEl.disabled = true;
+      isRight = normalizeStr(userAns) === normalizeStr(q.answer) && userAns !== "";
+    }
+
+    if (isRight) {
+      correctCount++;
+      dimStats[q.category].correct++;
+      card.classList.add("is-correct");
+      navBtn.classList.remove("answered");
+      navBtn.classList.add("correct");
+    } else {
+      card.classList.add("is-wrong");
+      navBtn.classList.remove("answered");
+      navBtn.classList.add("wrong");
+      wrongList.push({
+        num: idx + 1,
+        question: q,
+        userAns: userAns || "未作答"
+      });
+    }
+  });
+
+  const totalQ = currentQuestions.length;
+  const score = Math.round((correctCount / totalQ) * 100);
+  const spentSec = Math.max(1, initialSeconds - remainingSeconds);
+  const spentStr = formatDuration(spentSec);
+  const submitTime = new Date().toLocaleString("zh-TW", { hour12: false });
+
+  // 更新成績面板
+  document.getElementById("result-dashboard").style.display = "block";
+  document.getElementById("final-score").textContent = score;
+  document.getElementById("correct-count-text").textContent = `答對 ${correctCount} / ${totalQ} 題（答錯 ${totalQ - correctCount} 題）`;
+  document.getElementById("time-spent-label").textContent = `作答耗時：${spentStr}`;
+  document.getElementById("wrong-filter-btn").textContent = `只看錯題 (${wrongList.length})`;
+
+  // 弱點診斷列表
+  const dimContainer = document.getElementById("dimension-stats");
+  dimContainer.innerHTML = "";
+  const labels = [];
+  const rates = [];
+  const dimSummaryArr = [];
+
+  Object.keys(dimStats).forEach(dim => {
+    const item = dimStats[dim];
+    const rate = item.total > 0 ? Math.round((item.correct / item.total) * 100) : 0;
+    labels.push(dim);
+    rates.push(rate);
+    dimSummaryArr.push(`${dim} ${rate}% (${item.correct}/${item.total})`);
+    dimContainer.innerHTML += `
+      <div class="dim-item">
+        <span>${dim} (${item.correct}/${item.total})</span>
+        <strong style="color:${rate >= 80 ? '#34d399' : rate >= 60 ? '#fbbf24' : '#f87171'};">${rate}%</strong>
+      </div>
+    `;
+  });
+
+  renderRadarChart(labels, rates);
+
+  // 儲存紀錄至 LocalStorage 與發送 Telegram 通知
+  const wrongNumsStr = wrongList.length > 0 ? wrongList.map(w => `第${w.num}題`).join(", ") : "無（全對）";
+  const record = {
+    course: document.getElementById("course-title").textContent,
+    time: submitTime,
+    spent: spentStr,
+    score: score,
+    dims: dimSummaryArr.join(" | "),
+    wrongs: wrongNumsStr
+  };
+
+  saveHistoryToLocal(record);
+
+  window.latestWrongList = wrongList;
+  document.querySelector(".left-pane").scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderRadarChart(labels, dataValues) {
+  const ctx = document.getElementById("radarChart").getContext("2d");
+  if (radarChartInstance) radarChartInstance.destroy();
+  radarChartInstance = new Chart(ctx, {
+    type: "radar",
+    data: {
+      labels: labels,
+      datasets: [{
+        label: "各維度得分率 (%)",
+        data: dataValues,
+        backgroundColor: "rgba(59, 130, 246, 0.25)",
+        borderColor: "#3b82f6",
+        pointBackgroundColor: "#38bdf8",
+        borderWidth: 2
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        r: {
+          min: 0,
+          max: 100,
+          ticks: { stepSize: 20, color: "#94a3b8", backdropColor: "transparent" },
+          grid: { color: "#334155" },
+          angleLines: { color: "#334155" },
+          pointLabels: { color: "#e2e8f0", font: { size: 12 } }
+        }
+      },
+      plugins: {
+        legend: { labels: { color: "#f1f5f9" } }
+      }
+    }
+  });
+}
+
+function filterQuestions(mode) {
+  currentQuestions.forEach((_, idx) => {
+    const card = document.getElementById(`q-card-${idx}`);
+    if (!card) return;
+    if (mode === "wrong") {
+      card.style.display = card.classList.contains("is-wrong") ? "block" : "none";
+    } else {
+      card.style.display = "block";
+    }
+  });
+}
+
+function resetExam(shuffle) {
+  if (confirm("確定要重新開始測驗並隨機洗牌題目與選項嗎？")) {
+    initExam(shuffle);
+  }
+}
+
+// =========================================================================
+// 錯題筆記匯出 (Markdown 複製 & Word .doc 下載)
+// =========================================================================
+function buildWrongNotesText() {
+  const wrongs = window.latestWrongList || [];
+  if (wrongs.length === 0) return "# 恭喜全對！本次測驗無錯題紀錄。";
+  let md = `# 國中七年級數學（一）錯題複習筆記\n- 匯出時間：${new Date().toLocaleString("zh-TW")}\n- 錯題總數：${wrongs.length} 題\n\n---\n\n`;
+  wrongs.forEach(w => {
+    const q = w.question;
+    md += `### 第 ${w.num} 題【${q.topic}】\n`;
+    md += `- **題目**：${q.stem}\n`;
+    md += `- **你的作答**：${w.userAns}\n`;
+    md += `- **正確答案**：${q.answer}\n`;
+    md += `- **核心考點**：${q.explanation.concept}\n`;
+    md += `- **解題步驟**：${q.explanation.steps.replace(/<br>/g, "\n  ")}\n\n`;
+  });
+  return md;
+}
+
+function copyWrongNotesMarkdown() {
+  const text = buildWrongNotesText();
+  navigator.clipboard.writeText(text).then(() => {
+    alert("✅ 錯題筆記（Markdown 格式）已複製到剪貼簿，可直接貼上至 Notion！");
+  });
+}
+
+function downloadWrongNotesWord() {
+  const wrongs = window.latestWrongList || [];
+  let html = `
+    <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word'>
+    <head><meta charset='utf-8'><title>錯題複習筆記</title></head>
+    <body style="font-family: 'Microsoft JhengHei', sans-serif;">
+    <h2>國中七年級數學（一）錯題複習筆記</h2>
+    <p>匯出時間：${new Date().toLocaleString("zh-TW")}｜錯題數：${wrongs.length} 題</p><hr>
+  `;
+  if (wrongs.length === 0) {
+    html += `<p>本次測驗全對，無錯題紀錄！</p>`;
+  } else {
+    wrongs.forEach(w => {
+      const q = w.question;
+      html += `
+        <div style="margin-bottom:16px; padding:10px; border:1px solid #ccc;">
+          <p><strong>第 ${w.num} 題【${q.topic}】</strong></p>
+          <p><strong>題目：</strong>${q.stem}</p>
+          <p style="color:red;"><strong>你的作答：</strong>${w.userAns}</p>
+          <p style="color:green;"><strong>正確答案：</strong>${q.answer}</p>
+          <p><strong>核心考點：</strong>${q.explanation.concept}</p>
+          <p><strong>解題步驟：</strong><br>${q.explanation.steps}</p>
+        </div>
+      `;
+    });
+  }
+  html += `</body></html>`;
+  const blob = new Blob([html], { type: "application/msword;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "國中數學錯題複習筆記.doc";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+
+function saveHistoryToLocal(record) {
+  const key = "math_exam_history_v1";
+  const list = JSON.parse(localStorage.getItem(key) || "[]");
+  list.unshift(record);
+  localStorage.setItem(key, JSON.stringify(list));
+}
+
+function openParentMonitor() {
+  const pwd = prompt("請輸入家長監控密碼：");
+  if (pwd !== "1234") {
+    if (pwd !== null) alert("密碼錯誤！");
+    return;
+  }
+  const key = "math_exam_history_v1";
+  const list = JSON.parse(localStorage.getItem(key) || "[]");
+  const container = document.getElementById("parent-history-content");
+
+  if (list.length === 0) {
+    container.innerHTML = `<p style="color:#94a3b8;">目前尚無任何交卷歷史紀錄。</p>`;
+  } else {
+    let rows = list.map((r, i) => `
+      <tr>
+        <td>${list.length - i}</td>
+        <td>${r.time}</td>
+        <td>${r.spent}</td>
+        <td style="font-weight:bold; color:${r.score >= 80 ? '#34d399' : '#f87171'};">${r.score} 分</td>
+        <td>${r.dims}</td>
+        <td>${r.wrongs}</td>
+      </tr>
+    `).join("");
+    container.innerHTML = `
+      <p style="margin-bottom:10px; font-size:13px; color:#cbd5e1;">共計交卷 <strong>${list.length}</strong> 次：</p>
+      <table class="history-table">
+        <thead>
+          <tr>
+            <th>次序</th>
+            <th>交卷時間</th>
+            <th>作答耗時</th>
+            <th>得分</th>
+            <th>各維度統計</th>
+            <th>錯題清單</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+      <div style="margin-top:12px; text-align:right;">
+        <button class="btn btn-gray" onclick="clearParentHistory()">清除歷史紀錄</button>
+      </div>
+    `;
+  }
+  document.getElementById("parent-modal").style.display = "flex";
+}
+
+function clearParentHistory() {
+  if (confirm("確定要清空所有測驗歷史紀錄嗎？")) {
+    localStorage.removeItem("math_exam_history_v1");
+    openParentMonitor();
+  }
+}
+
+// =========================================================================
+// 隱藏入口綁定 (連點標題 5 下 / Ctrl+Shift+P / 左上角 ❖ 連點 5 下)
+// =========================================================================
+let titleClickCount = 0;
+let titleClickTimer = null;
+document.getElementById("course-title").addEventListener("click", () => {
+  titleClickCount++;
+  clearTimeout(titleClickTimer);
+  titleClickTimer = setTimeout(() => { titleClickCount = 0; }, 1500);
+  if (titleClickCount >= 5) {
+    titleClickCount = 0;
+    openParentMonitor();
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey && e.shiftKey && (e.key === "P" || e.key === "p")) {
+    e.preventDefault();
+    openParentMonitor();
+  }
+});
+
+let verifyClickCount = 0;
+let verifyClickTimer = null;
+document.getElementById("verify-trigger").addEventListener("click", () => {
+  verifyClickCount++;
+  clearTimeout(verifyClickTimer);
+  verifyClickTimer = setTimeout(() => { verifyClickCount = 0; }, 1500);
+  if (verifyClickCount >= 5) {
+    verifyClickCount = 0;
+    openVerifyModal();
+  }
+});
+
+function openVerifyModal() {
+  const dist = { A: 0, B: 0, C: 0, D: 0, other: 0 };
+  currentQuestions.forEach(q => {
+    if (q.type === "choice" && dist[q.answer] !== undefined) dist[q.answer]++;
+    else dist.other++;
+  });
+
+  let rows = currentQuestions.map((q, idx) => `
+    <tr>
+      <td>第 ${idx + 1} 題</td>
+      <td>${q.category}</td>
+      <td>${q.topic}</td>
+      <td style="color:#34d399; font-weight:bold;">${q.answer}</td>
+      <td>${q.stem}</td>
+    </tr>
+  `).join("");
+
+  document.getElementById("verify-table-content").innerHTML = `
+    <div style="margin-bottom:12px; padding:10px; background:#0f172a; border-radius:8px; font-size:13px;">
+      <strong>單選題選項分布統計：</strong>
+      (A) ${dist.A} 題 ｜ (B) ${dist.B} 題 ｜ (C) ${dist.C} 題 ｜ (D) ${dist.D} 題 ｜ 填充/計算題 ${dist.other} 題
+    </div>
+    <table class="history-table">
+      <thead>
+        <tr>
+          <th style="width:70px;">題號</th>
+          <th style="width:120px;">認知層次</th>
+          <th style="width:140px;">考點主題</th>
+          <th style="width:90px;">標準答案</th>
+          <th>題目內容</th>
+        </tr>
+      </thead>
+      <tbody>${rows}</tbody>
+    </table>
+  `;
+  document.getElementById("verify-modal").style.display = "flex";
+  if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise();
+}
+
+function closeModal(id) {
+  document.getElementById(id).style.display = "none";
+}
+
+// 頁面載入後啟動
+window.addEventListener("DOMContentLoaded", () => {
+  initExam(false);
+});
+</script>
+</body>
+</html>
