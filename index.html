@@ -85,11 +85,100 @@
       text-align: center;       /* 文字左右（水平）置中 */
       vertical-align: middle;   /* 文字上下（垂直）置中 */
     }
+    /* ==================== 密碼鎖遮罩 ==================== */
+    .lock-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 20px;
+    }
+
+    .lock-overlay.unlocked {
+      display: none;
+    }
+
+    .lock-card {
+      background-color: #ffffff;
+      color: var(--text-color);
+      width: 100%;
+      max-width: 360px;
+      padding: 28px 24px;
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      text-align: center;
+    }
+
+    .lock-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--primary-color);
+      margin-bottom: 8px;
+    }
+
+    .lock-desc {
+      font-size: 0.9rem;
+      color: var(--muted-text);
+      margin-bottom: 18px;
+    }
+
+    .lock-input {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 1rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .lock-input:focus {
+      border-color: var(--primary-color);
+    }
+
+    .lock-btn {
+      width: 100%;
+      padding: 10px 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      background-color: var(--primary-color);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .lock-btn:hover {
+      background-color: #1e4363;
+    }
+
+    .lock-error {
+      color: #c0392b;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-top: 10px;
+      min-height: 1.2em;
+    }
   </style>
 </head>
 
 
 <body>
+  <!-- 0. 密碼鎖遮罩（放在 <header class="topbar"> 之前） -->
+  <div id="passwordLockOverlay" class="lock-overlay" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+    <div class="lock-card">
+      <div id="lockTitle" class="lock-title">請輸入閱讀密碼</div>
+      <p class="lock-desc">本筆記已設定密碼保護，請輸入密碼後解鎖。</p>
+      <form id="passwordLockForm">
+        <input id="passwordInput" class="lock-input" type="password" placeholder="請輸入密碼" autocomplete="current-password" required>
+        <button type="submit" class="lock-btn">解鎖</button>
+      </form>
+      <div id="passwordErrorMsg" class="lock-error" aria-live="polite"></div>
+    </div>
+  </div>
   <h1 class="main-title">金融資訊網 !!!</h1>
   <p class="content-text">Finance Website</p>
   <!-- ******************************************************************************************** -->
@@ -591,7 +680,44 @@
     <a href=""></a>
   </div>
 
+  <script>
+    // 4. 密碼鎖驗證邏輯（請將下方 '1234' 改成您想要的密碼）
+    const ACCESS_CODE = '1234';
+    const STORAGE_KEY = 'notes_unlocked_lesson6';
+    const lockOverlay = document.getElementById('passwordLockOverlay');
+    const lockForm = document.getElementById('passwordLockForm');
+    const passwordInput = document.getElementById('passwordInput');
+    const passwordErrorMsg = document.getElementById('passwordErrorMsg');
 
+    function unlockPage() {
+      lockOverlay.classList.add('unlocked');
+      if (typeof updateScrollSpy === 'function') {
+        updateScrollSpy();
+      }
+    }
+
+    // 若本次瀏覽器分頁已解鎖過，則直接解除遮罩（若希望每次重開都重新輸密碼，可移除這兩行）
+    if (sessionStorage.getItem(STORAGE_KEY) === 'true') {
+      unlockPage();
+    } else {
+      setTimeout(function () {
+        passwordInput.focus();
+      }, 50);
+    }
+
+    lockForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (passwordInput.value === ACCESS_CODE) {
+        sessionStorage.setItem(STORAGE_KEY, 'true');
+        passwordErrorMsg.textContent = '';
+        unlockPage();
+      } else {
+        passwordErrorMsg.textContent = '密碼錯誤，請再試一次。';
+        passwordInput.value = '';
+        passwordInput.focus();
+      }
+    });
+  </script>
 
 
 
