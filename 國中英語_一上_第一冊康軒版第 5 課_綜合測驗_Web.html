@@ -1,0 +1,2370 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>國中英語自修第一冊 Lesson 5 填充與克漏字評量測驗卷</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --bg-primary: #0f172a;
+      --bg-secondary: #1e293b;
+      --bg-card: #1e293b;
+      --bg-input: #0b1120;
+      --border-color: #334155;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent-blue: #38bdf8;
+      --accent-blue-dark: #0284c7;
+      --accent-indigo: #818cf8;
+      --success: #22c55e;
+      --success-bg: rgba(34, 197, 94, 0.14);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --warning: #f59e0b;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    /* 頂部導覽列 */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .secret-verify-btn {
+      background: transparent;
+      border: none;
+      color: #475569;
+      font-size: 15px;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 4px;
+      transition: color 0.2s;
+      user-select: none;
+    }
+
+    .secret-verify-btn:hover {
+      color: var(--accent-blue);
+    }
+
+    .app-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      user-select: none;
+      letter-spacing: 0.4px;
+    }
+
+    .app-badge {
+      font-size: 0.78rem;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent-blue);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent-blue-dark);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #0369a1;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: #334155;
+      color: var(--text-main);
+      border-color: #475569;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #475569;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--accent-blue);
+      border-color: var(--accent-blue);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    /* 主雙欄版面 */
+    .workspace {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 370px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* 左側固定控制面板 */
+    .left-panel {
+      position: sticky;
+      top: 74px;
+      max-height: calc(100vh - 94px);
+      overflow-y: auto;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .left-panel::-webkit-scrollbar {
+      width: 6px;
+    }
+    .left-panel::-webkit-scrollbar-thumb {
+      background: #475569;
+      border-radius: 3px;
+    }
+
+    .panel-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+      background: var(--bg-input);
+      padding: 5px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+    }
+
+    .panel-tab-btn {
+      padding: 8px 10px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .panel-tab-btn.active {
+      background: var(--accent-blue-dark);
+      color: #ffffff;
+    }
+
+    /* 倒數計時器 */
+    .timer-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .timer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .timer-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .timer-display {
+      font-size: 1.65rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent-blue);
+      letter-spacing: 1px;
+    }
+
+    .timer-display.warning {
+      color: var(--warning);
+    }
+
+    .timer-display.danger {
+      color: var(--danger);
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+
+    .timer-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .timer-input {
+      width: 76px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
+    /* 作答進度條 */
+    .progress-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .progress-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    .progress-count {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* 測驗說明卡 */
+    .exam-info-box {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .exam-info-box strong {
+      color: var(--text-main);
+    }
+
+    /* 題號快速導覽面板 */
+    .nav-grid-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .nav-item {
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.18s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-item:hover {
+      border-color: var(--accent-blue);
+    }
+
+    .nav-item.answered {
+      background: var(--accent-blue-dark);
+      border-color: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .nav-item.correct {
+      background: var(--success);
+      border-color: #4ade80;
+      color: #052e16;
+    }
+
+    .nav-item.wrong {
+      background: var(--danger);
+      border-color: #f87171;
+      color: #ffffff;
+    }
+
+    /* 左側克漏字短文與課文閱讀卡片（雙向聯動） */
+    .passage-card {
+      background: var(--bg-input);
+      border: 2px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .passage-card:hover {
+      border-color: var(--accent-blue);
+    }
+
+    .passage-card.highlight-flash {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.35);
+      animation: borderFlash 1.2s ease;
+    }
+
+    @keyframes borderFlash {
+      0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.8); }
+      50% { box-shadow: 0 0 0 8px rgba(56, 189, 248, 0.25); }
+      100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+    }
+
+    .passage-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border-color);
+    }
+
+    .passage-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(129, 140, 248, 0.18);
+      color: var(--accent-indigo);
+    }
+
+    .passage-body {
+      font-size: 0.93rem;
+      color: #e2e8f0;
+      line-height: 1.8;
+    }
+
+    .cloze-blank-marker {
+      display: inline-block;
+      color: var(--accent-blue);
+      font-weight: 700;
+      border-bottom: 1.5px solid var(--accent-blue);
+      padding: 0 6px;
+      margin: 0 2px;
+    }
+
+    /* 右側試題主區域 */
+    .right-panel {
+      min-width: 0;
+    }
+
+    /* 成績與弱點診斷面板 */
+    .result-dashboard {
+      display: none;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .result-dashboard.visible {
+      display: block;
+    }
+
+    .result-top-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .score-hero {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .score-big {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--accent-blue);
+      line-height: 1.1;
+      margin: 6px 0 12px;
+    }
+
+    .stat-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .stat-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(30, 41, 59, 0.75);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .radar-wrapper {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px;
+      height: 290px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .result-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    /* 克漏字短文區塊橫幅（右側導讀提示） */
+    .cloze-banner-card {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid #38bdf8;
+      border-left: 5px solid #38bdf8;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    .cloze-banner-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .cloze-banner-title {
+      color: var(--accent-blue);
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .cloze-passage-text {
+      font-size: 0.98rem;
+      color: #f1f5f9;
+      line-height: 1.85;
+      background: #1e293b;
+      padding: 14px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+
+    /* 題目卡片 */
+    .question-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      scroll-margin-top: 84px;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .question-card.status-correct {
+      border-color: var(--success);
+      background: linear-gradient(180deg, rgba(34, 197, 94, 0.08) 0%, var(--bg-card) 100%);
+    }
+
+    .question-card.status-wrong {
+      border-color: var(--danger);
+      background: linear-gradient(180deg, rgba(239, 68, 68, 0.08) 0%, var(--bg-card) 100%);
+    }
+
+    .question-card.hidden-by-filter {
+      display: none;
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .q-header-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .q-num-badge {
+      background: var(--accent-blue-dark);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 4px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: none;
+      transition: background 0.2s;
+    }
+
+    .q-num-badge:hover {
+      background: #0369a1;
+    }
+
+    .q-type-tag {
+      font-size: 0.8rem;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(148, 163, 184, 0.14);
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .q-dim-tag {
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(129, 140, 248, 0.16);
+      color: var(--accent-indigo);
+      font-weight: 600;
+    }
+
+    .q-status-pill {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .q-status-pill.correct {
+      background: var(--success-bg);
+      color: #4ade80;
+      border: 1px solid rgba(74, 222, 128, 0.4);
+    }
+
+    .q-status-pill.wrong {
+      background: var(--danger-bg);
+      color: #f87171;
+      border: 1px solid rgba(248, 113, 113, 0.4);
+    }
+
+    .q-stem {
+      font-size: 1.04rem;
+      font-weight: 600;
+      color: #f8fafc;
+      margin-bottom: 12px;
+      white-space: pre-line;
+    }
+
+    .q-hint {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.86rem;
+      color: var(--accent-blue);
+      background: rgba(56, 189, 248, 0.1);
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    /* 填充輸入框（克漏字填空專用，無選擇題） */
+    .fill-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .text-input {
+      width: 100%;
+      max-width: 360px;
+      background: var(--bg-input);
+      border: 1.5px solid var(--border-color);
+      color: var(--text-main);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: inherit;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+
+    .text-input:disabled {
+      opacity: 0.9;
+      cursor: not-allowed;
+    }
+
+    .instant-answer-tag {
+      display: none;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--success-bg);
+      color: #4ade80;
+      border: 1px solid rgba(74, 222, 128, 0.35);
+    }
+
+    /* 交卷後詳解區 */
+    .explanation-box {
+      display: none;
+      margin-top: 16px;
+      background: #0b1120;
+      border: 1px solid #334155;
+      border-left: 4px solid var(--accent-indigo);
+      border-radius: 10px;
+      padding: 16px 18px;
+      font-size: 0.92rem;
+    }
+
+    .explanation-box.visible {
+      display: block;
+    }
+
+    .exp-row {
+      margin-bottom: 8px;
+      line-height: 1.65;
+    }
+
+    .exp-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .exp-label {
+      color: var(--accent-blue);
+      font-weight: 700;
+    }
+
+    /* 彈窗 Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.82);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 900px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-header {
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-body {
+      padding: 20px 22px;
+      overflow-y: auto;
+    }
+
+    .modal-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    .modal-table th,
+    .modal-table td {
+      border: 1px solid var(--border-color);
+      padding: 9px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .modal-table th {
+      background: #0f172a;
+      color: var(--accent-blue);
+      position: sticky;
+      top: 0;
+    }
+
+    @media (max-width: 980px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .left-panel {
+        position: static;
+        max-height: none;
+      }
+      .result-top-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部導覽列 -->
+  <header class="app-header">
+    <div class="header-left">
+      <button id="secretVerifyBtn" class="secret-verify-btn" title="題庫分布驗證">❖</button>
+      <h1 id="examMainTitle" class="app-title">國中英語 Lesson 5 填充測驗（純克漏字填空 20 題）</h1>
+      <span class="app-badge">範圍：P.187~196 / 198~201 / 205~209</span>
+    </div>
+    <div class="header-actions">
+      <button id="shuffleBtn" class="btn btn-secondary" type="button">🔀 重新測驗（洗牌）</button>
+      <button id="submitBtn" class="btn btn-primary" type="button">📝 提交試卷</button>
+    </div>
+  </header>
+
+  <!-- 主雙欄工作區 -->
+  <div class="workspace">
+    <!-- 左側固定面板 -->
+    <aside class="left-panel" id="leftPanel">
+      <div class="panel-tabs">
+        <button type="button" class="panel-tab-btn active" id="tabNavBtn">🧭 題號導覽面板</button>
+        <button type="button" class="panel-tab-btn" id="tabTextBtn">📖 克漏字短文卡片</button>
+      </div>
+
+      <!-- 視圖 A：導覽與計時器 -->
+      <div id="leftNavView">
+        <!-- 倒數計時器 -->
+        <div class="timer-box">
+          <div class="timer-top">
+            <span class="timer-label">⏱ 測驗倒數計時</span>
+            <span id="timerDisplay" class="timer-display">40:00</span>
+          </div>
+          <div class="timer-controls">
+            <label for="minutesInput" style="font-size:0.82rem; color:var(--text-muted);">設定分鐘 (0~240)：</label>
+            <input type="number" id="minutesInput" class="timer-input" min="0" max="240" value="40" />
+            <button type="button" id="applyTimerBtn" class="btn btn-secondary" style="padding:4px 10px; font-size:0.82rem;">套用</button>
+          </div>
+        </div>
+
+        <!-- 作答進度條 -->
+        <div class="progress-box">
+          <div class="progress-header">
+            <div class="progress-title">
+              <span>📊</span>
+              <span>作答進度</span>
+            </div>
+            <span id="progressText" class="progress-count">0 / 20 題</span>
+          </div>
+          <div class="progress-track">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <!-- 測驗說明 -->
+        <div class="exam-info-box">
+          <p><strong>測驗說明（純克漏字填充 20 題）：</strong></p>
+          <p>1. 全卷共 4 篇情境克漏字短文（第 1～20 題），<strong>不使用選擇題</strong>，請直接於空格輸入正確單字或片語。</p>
+          <p>2. <strong>第 1～8 題</strong>為「文意字彙」（附首尾字母與詞性提示）；<strong>第 9～20 題</strong>為「文法與動詞時態變化」（附原形動詞或提示字）。</p>
+          <p>3. 點擊右側任一題的「題號徽章」，左側將自動切換並閃爍高亮對應的克漏字短文卡片。</p>
+        </div>
+
+        <!-- 題號快速導覽 -->
+        <div class="nav-grid-title">
+          <span>題號快速導覽（點擊跳轉）</span>
+          <span style="color:var(--accent-blue);">■ 已作答</span>
+        </div>
+        <div id="navGrid" class="nav-grid"></div>
+      </div>
+
+      <!-- 視圖 B：左側克漏字短文卡片（雙向聯動） -->
+      <div id="leftTextView" style="display:none;">
+        <div style="margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:0.84rem; color:var(--text-muted);">點擊短文卡片可跳轉至該篇首題</span>
+          <button type="button" id="backToNavBtn" class="btn btn-outline" style="padding:4px 10px; font-size:0.8rem;">切回題號面板</button>
+        </div>
+
+        <!-- 克漏字短文 A（第 1~4 題） -->
+        <div class="passage-card" id="cloze-card-1">
+          <div class="passage-card-header">
+            <strong>克漏字短文 A（第 1～4 題）</strong>
+            <span class="passage-tag">文意字彙｜P.188~193</span>
+          </div>
+          <div class="passage-body">
+            Today is <span class="cloze-blank-marker">(1) W________y (n.)</span>, the day after Tuesday. At 12:00 at <span class="cloze-blank-marker">(2) n________n (n.)</span>, our English teacher is having a <span class="cloze-blank-marker">(3) m________g (n.)</span> with a <span class="cloze-blank-marker">(4) g________p (n.)</span> of students in the classroom. They are talking about their school life.
+          </div>
+        </div>
+
+        <!-- 克漏字短文 B（第 5~8 題） -->
+        <div class="passage-card" id="cloze-card-2">
+          <div class="passage-card-header">
+            <strong>克漏字短文 B（第 5～8 題）</strong>
+            <span class="passage-tag">文意字彙｜P.193~196</span>
+          </div>
+          <div class="passage-body">
+            It's 6:30 p.m. now. Look at the moon in the sky! It is <span class="cloze-blank-marker">(5) s________g (v.)</span> brightly. In the kitchen, Mom is <span class="cloze-blank-marker">(6) p________g (v.)</span> dinner for our family. Are you free <span class="cloze-blank-marker">(7) t________t (adv.)</span>? Let's have dinner together! <span class="cloze-blank-marker">(8) E________e (pron.)</span> in my family is very happy.
+          </div>
+        </div>
+
+        <!-- 克漏字短文 C（第 9~14 題） -->
+        <div class="passage-card" id="cloze-card-3">
+          <div class="passage-card-header">
+            <strong>克漏字短文 C（第 9～14 題）</strong>
+            <span class="passage-tag">文法與時態｜P.198~207</span>
+          </div>
+          <div class="passage-body">
+            It is 7:20 a.m. in Taipei. Mom says, "Wake up, Nick! It's time <span class="cloze-blank-marker">(9) ________</span> school." Nick <span class="cloze-blank-marker">(10) ________ (look)</span> for his watch in his bedroom now. His sister, Amy, is in the living room. She <span class="cloze-blank-marker">(11) ________ (sit)</span> on the sofa with her cute dog. In the kitchen, Dad <span class="cloze-blank-marker">(12) ________ (make)</span> breakfast for them. "Hurry up! Are you <span class="cloze-blank-marker">(13) ________ (come)</span>?" asks Dad. "Yes, I <span class="cloze-blank-marker">(14) ________</span>!" answers Nick.
+          </div>
+        </div>
+
+        <!-- 克漏字短文 D（第 15~20 題） -->
+        <div class="passage-card" id="cloze-card-4">
+          <div class="passage-card-header">
+            <strong>克漏字短文 D（第 15～20 題）</strong>
+            <span class="passage-tag">介系詞與疑問句｜P.198~209</span>
+          </div>
+          <div class="passage-body">
+            At school, Nick is <span class="cloze-blank-marker">(15) ________ (chat)</span> with his classmate, Rita. "What <span class="cloze-blank-marker">(16) ________</span> is the group chat with the students from New York City?" asks Rita. "It's <span class="cloze-blank-marker">(17) ________</span> Thursday," says Nick. "And what <span class="cloze-blank-marker">(18) ________</span> is the meeting?" asks Rita. "It's <span class="cloze-blank-marker">(19) ________</span> 9 p.m. in Taiwan. Let's say good morning <span class="cloze-blank-marker">(20) ________</span> our friends in New York!" says Nick.
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 右側試題主區域 -->
+    <main class="right-panel">
+      <!-- 交卷後成績與弱點診斷儀表板 -->
+      <section id="resultDashboard" class="result-dashboard">
+        <div class="result-top-grid">
+          <div class="score-hero">
+            <div style="font-size:0.9rem; color:var(--text-muted); font-weight:700;">🏆 測驗成績與弱點診斷報告</div>
+            <div class="score-big"><span id="totalScoreDisplay">0</span> <span style="font-size:1.1rem; color:var(--text-muted);">/ 100 分</span></div>
+            <div id="scoreSubText" style="font-size:0.92rem; color:#cbd5e1;">答對 0 / 20 題 ｜ 測驗耗時：00 分 00 秒</div>
+            <ul id="dimensionStatsList" class="stat-list"></ul>
+          </div>
+          <div class="radar-wrapper">
+            <canvas id="radarChart"></canvas>
+          </div>
+        </div>
+
+        <div class="result-toolbar">
+          <button type="button" id="filterAllBtn" class="btn btn-primary">顯示全部題目</button>
+          <button type="button" id="filterWrongBtn" class="btn btn-secondary">🔍 只看錯題</button>
+          <button type="button" id="copyMarkdownBtn" class="btn btn-outline">📋 一鍵複製錯題筆記（Markdown）</button>
+          <button type="button" id="downloadDocBtn" class="btn btn-outline">💾 下載錯題複習檔（.doc）</button>
+        </div>
+      </section>
+
+      <!-- 動態克漏字試題渲染容器 -->
+      <div id="questionsContainer"></div>
+    </main>
+  </div>
+
+  <!-- 家長歷史紀錄 Modal -->
+  <div id="historyModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 style="color:var(--accent-blue);">👨‍👩‍👧‍👦 家長端：歷次測驗歷史紀錄表（localStorage）</h3>
+        <div style="display:flex; gap:8px;">
+          <button type="button" id="clearHistoryBtn" class="btn btn-secondary" style="padding:5px 10px; font-size:0.82rem;">清除紀錄</button>
+          <button type="button" id="closeHistoryModalBtn" class="btn btn-primary" style="padding:5px 12px; font-size:0.82rem;">關閉</button>
+        </div>
+      </div>
+      <div class="modal-body" id="historyModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 題庫驗證總表 Modal -->
+  <div id="verifyModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 style="color:var(--accent-blue);">❖ 題庫結構與標準答案驗證總表（純克漏字填空 20 題）</h3>
+        <button type="button" id="closeVerifyModalBtn" class="btn btn-primary" style="padding:5px 12px; font-size:0.82rem;">關閉</button>
+      </div>
+      <div class="modal-body" id="verifyModalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 克漏字短文資料（4 篇短文對應第 1 ~ 20 題，100% 依據自修 P.187~196, 198~201, 205~209）
+    // =========================================================================
+    const clozePassages = [
+      {
+        id: "cloze-card-1",
+        title: "克漏字短文 A（第 1～4 題）｜文意字彙篇（校園會議）",
+        sourceRange: "自修第 190、192、193 頁",
+        content: "Today is (1) W________y (n.), the day after Tuesday. At 12:00 at (2) n________n (n.), our English teacher is having a (3) m________g (n.) with a (4) g________p (n.) of students in the classroom. They are talking about their school life."
+      },
+      {
+        id: "cloze-card-2",
+        title: "克漏字短文 B（第 5～8 題）｜文意字彙篇（家庭晚餐時光）",
+        sourceRange: "自修第 193、194、196 頁",
+        content: "It's 6:30 p.m. now. Look at the moon in the sky! It is (5) s________g (v.) brightly. In the kitchen, Mom is (6) p________g (v.) dinner for our family. Are you free (7) t________t (adv.)? Let's have dinner together! (8) E________e (pron.) in my family is very happy."
+      },
+      {
+        id: "cloze-card-3",
+        title: "克漏字短文 C（第 9～14 題）｜文法與動詞時態變化（早晨上學前）",
+        sourceRange: "自修第 198、199、205、206 頁",
+        content: "It is 7:20 a.m. in Taipei. Mom says, \"Wake up, Nick! It's time (9) ________ school.\" Nick (10) ________ (look) for his watch in his bedroom now. His sister, Amy, is in the living room. She (11) ________ (sit) on the sofa with her cute dog. In the kitchen, Dad (12) ________ (make) breakfast for them. \"Hurry up! Are you (13) ________ (come)?\" asks Dad. \"Yes, I (14) ________!\" answers Nick."
+      },
+      {
+        id: "cloze-card-4",
+        title: "克漏字短文 D（第 15～20 題）｜介系詞片語與疑問句（國際視訊交流）",
+        sourceRange: "自修第 198、200、201、207、208 頁",
+        content: "At school, Nick is (15) ________ (chat) with his classmate, Rita. \"What (16) ________ is the group chat with the students from New York City?\" asks Rita. \"It's (17) ________ Thursday,\" says Nick. \"And what (18) ________ is the meeting?\" asks Rita. \"It's (19) ________ 9 p.m. in Taiwan. Let's say good morning (20) ________ our friends in New York!\" says Nick."
+      }
+    ];
+
+    // =========================================================================
+    // 結構化題庫陣列（全 20 題皆為克漏字填充題，不含任何選擇題）
+    // =========================================================================
+    const rawQuestionBank = [
+      // ---------------- 短文 A：文意字彙（第 1 ~ 4 題） ----------------
+      {
+        id: 1,
+        section: "克漏字 A｜文意字彙",
+        category: "字彙",
+        passageId: "cloze-card-1",
+        sourcePage: "第 190 頁 / 第 212 頁",
+        contextSentence: "Today is (1) W________y (n.), the day after Tuesday.",
+        hint: "提示：首字母 W，尾字母 y，名詞（星期三，注意字首大寫）",
+        acceptedAnswers: ["Wednesday"],
+        displayAnswer: "Wednesday",
+        translation: "今天是星期三，也就是星期二之後的那一天。",
+        coreExplanation: "題幹明確提示「the day after Tuesday（星期二之後的那一天）」，且字首為 W、字尾為 y，故填入專有名詞 Wednesday（星期三）。",
+        grammarAnalysis: "句型結構：Today + is + Wednesday（星期幾名稱字首字母一律大寫）。",
+        distractorAnalysis: "常見錯誤：(1) 拼字漏掉不發音的 d（誤拼為 Wenesday）；(2) 字首未大寫（誤寫為 wednesday）。",
+        phonetics: "Wednesday [ˈwɛnzde] / [ˈwɛnzdi]；the day after Tuesday [ðə de ˈæftɚ ˈtjuzde]。"
+      },
+      {
+        id: 2,
+        section: "克漏字 A｜文意字彙",
+        category: "字彙",
+        passageId: "cloze-card-1",
+        sourcePage: "第 190 頁 / 第 212 頁",
+        contextSentence: "At 12:00 at (2) n________n (n.), our English teacher is having a meeting...",
+        hint: "提示：首字母 n，尾字母 n，名詞（中午）",
+        acceptedAnswers: ["noon"],
+        displayAnswer: "noon",
+        translation: "在中午十二點整，我們的英文老師正在與一群學生開會……",
+        coreExplanation: "時間點為「12:00」且搭配固定介系詞片語「at noon（在中午）」，首字母與尾字母皆為 n，故填入 noon。",
+        grammarAnalysis: "介系詞片語結構：at + noon（固定搭配，不可加冠詞 the，也不可用 in）。",
+        distractorAnalysis: "常見錯誤：誤填 night（夜晚，字尾為 t 且 12:00 與下文上課情境不符）或 now（副詞，不可接於介系詞 at 之後）。",
+        phonetics: "at noon [æt nun]（[t] 與 [n] 產生鼻音爆破連讀）。"
+      },
+      {
+        id: 3,
+        section: "克漏字 A｜文意字彙",
+        category: "字彙",
+        passageId: "cloze-card-1",
+        sourcePage: "第 193 頁 / 第 212 頁",
+        contextSentence: "...our English teacher is having a (3) m________g (n.) with a group of students in the classroom.",
+        hint: "提示：首字母 m，尾字母 g，名詞（會議）",
+        acceptedAnswers: ["meeting"],
+        displayAnswer: "meeting",
+        translation: "……我們的英文老師正在教室裡與一群學生舉行會議。",
+        coreExplanation: "自修第 193 頁重點搭配「have / hold a meeting（舉行會議）」，首字母為 m、尾字母為 g，故填入 meeting。",
+        grammarAnalysis: "句型結構：S + is having + a meeting (O) + with + 人。",
+        distractorAnalysis: "常見錯誤：誤拼為 meetting（多寫一個 t）或與 morning（早上，語意不符）混淆。",
+        phonetics: "having a meeting [ˈhævɪŋ ə ˈmitɪŋ]（having 與 a 連讀為 [ˈhævɪŋə]）。"
+      },
+      {
+        id: 4,
+        section: "克漏字 A｜文意字彙",
+        category: "語意邏輯",
+        passageId: "cloze-card-1",
+        sourcePage: "第 192 頁 / 第 212 頁",
+        contextSentence: "...with a (4) g________p (n.) of students in the classroom.",
+        hint: "提示：首字母 g，尾字母 p，名詞（團體；群）",
+        acceptedAnswers: ["group"],
+        displayAnswer: "group",
+        translation: "……在教室裡與一群學生（開會）。",
+        coreExplanation: "自修第 192 頁重點片語「a group of + 複數名詞」意為「一群……」，首字母為 g、尾字母為 p，故填入 group。",
+        grammarAnalysis: "數量詞組結構：a group of + students（一群學生）。",
+        distractorAnalysis: "常見錯誤：拼字母順序顛倒（誤拼為 groud 或 grop）。",
+        phonetics: "a group of students [ə ɡrup əv ˈstjudənts]（group of 連讀為 [ˈɡrupəv]）。"
+      },
+
+      // ---------------- 短文 B：文意字彙（第 5 ~ 8 題） ----------------
+      {
+        id: 5,
+        section: "克漏字 B｜文意字彙",
+        category: "字彙",
+        passageId: "cloze-card-2",
+        sourcePage: "第 196 頁 / 第 212 頁",
+        contextSentence: "Look at the moon in the sky! It is (5) s________g (v.) brightly.",
+        hint: "提示：首字母 s，尾字母 g，動詞現在分詞（照耀；發光）",
+        acceptedAnswers: ["shining"],
+        displayAnswer: "shining",
+        translation: "看天空中的月亮！它正在閃閃發光。",
+        coreExplanation: "自修第 196 頁例句「Look at the moon! It's shining brightly.」，動詞 shine（照耀）字尾有不發音的 e，改為現在進行式須去 e 加 -ing 成為 shining。",
+        grammarAnalysis: "現在進行式結構：It + is + shining (V-ing) + brightly (Adv)。",
+        distractorAnalysis: "常見錯誤：未去字尾 e（誤寫為 shineing）或重複字尾 n（誤寫為 shinning）。",
+        phonetics: "shining brightly [ˈʃaɪnɪŋ ˈbraɪtli]；Look at [lʊk æt]（連讀為 [lʊkæt]）。"
+      },
+      {
+        id: 6,
+        section: "克漏字 B｜文意字彙",
+        category: "字彙",
+        passageId: "cloze-card-2",
+        sourcePage: "第 194 頁 / 第 212 頁",
+        contextSentence: "In the kitchen, Mom is (6) p________g (v.) dinner for our family.",
+        hint: "提示：首字母 p，尾字母 g，動詞現在分詞（準備）",
+        acceptedAnswers: ["preparing"],
+        displayAnswer: "preparing",
+        translation: "在廚房裡，媽媽正在為我們全家人準備晚餐。",
+        coreExplanation: "自修第 194 頁片語「prepare B for A（為 A 準備 B）」，動詞 prepare 去字尾 e 加 -ing 成為 preparing。",
+        grammarAnalysis: "現在進行式結構：Mom + is + preparing (V-ing) + dinner + for our family。",
+        distractorAnalysis: "常見錯誤：未去字尾 e（誤寫為 prepareing）或拼錯母音（誤寫為 prepering）。",
+        phonetics: "preparing dinner [prɪˈpɛrɪŋ ˈdɪnɚ]；for our family [fɚ aʊr ˈfæməli]。"
+      },
+      {
+        id: 7,
+        section: "克漏字 B｜文意字彙",
+        category: "字彙",
+        passageId: "cloze-card-2",
+        sourcePage: "第 193 頁 / 第 200 頁",
+        contextSentence: "Are you free (7) t________t (adv.)? Let's have dinner together!",
+        hint: "提示：首字母 t，尾字母 t，時間副詞（今晚）",
+        acceptedAnswers: ["tonight"],
+        displayAnswer: "tonight",
+        translation: "你今晚有空嗎？我們一起吃晚餐吧！",
+        coreExplanation: "前後文提到晚上 6:30 且邀約吃晚餐，時間副詞「今晚」為 tonight，首字母與尾字母皆為 t。",
+        grammarAnalysis: "時間副詞用法：tonight 置於句尾修飾整句，前面不加任何介系詞。",
+        distractorAnalysis: "常見錯誤：誤拼為 tonite（非正式縮寫）或誤填 today（字尾為 y）。",
+        phonetics: "free tonight [fri təˈnaɪt]；have dinner together [hæv ˈdɪnɚ təˈɡɛðɚ]。"
+      },
+      {
+        id: 8,
+        section: "克漏字 B｜文意字彙",
+        category: "細節理解",
+        passageId: "cloze-card-2",
+        sourcePage: "第 194 頁 / 第 212 頁",
+        contextSentence: "(8) E________e (pron.) in my family is very happy.",
+        hint: "提示：首字母 E，尾字母 e，代名詞（每個人，注意句首大寫）",
+        acceptedAnswers: ["Everyone"],
+        displayAnswer: "Everyone",
+        translation: "我們家的每個人都非常開心。",
+        coreExplanation: "自修第 194 頁指出 everyone（每個人）視為單數代名詞，後方搭配單數 be 動詞 is，且首字母 E、尾字母 e 符合題幹提示。",
+        grammarAnalysis: "主詞與動詞一致性：Everyone（單數不定代名詞）+ in my family + is（單數動詞）。",
+        distractorAnalysis: "常見錯誤：(1) 句首未大寫（誤寫為 everyone）；(2) 誤填 Everybody（字尾為 y 而非 e）。",
+        phonetics: "Everyone in my family [ˈɛvrɪˌwʌn ɪn maɪ ˈfæməli]（Everyone 與 in 連讀）。"
+      },
+
+      // ---------------- 短文 C：文法與動詞時態變化（第 9 ~ 14 題） ----------------
+      {
+        id: 9,
+        section: "克漏字 C｜文法與時態",
+        category: "文法",
+        passageId: "cloze-card-3",
+        sourcePage: "第 199 頁 / 第 213 頁",
+        contextSentence: "Mom says, \"Wake up, Nick! It's time (9) ________ school.\"",
+        hint: "提示：填入正確介系詞（……的時間到了，後接名詞 school）",
+        acceptedAnswers: ["for"],
+        displayAnswer: "for",
+        translation: "媽媽說：「醒醒啊，Nick！上學的時間到了。」",
+        coreExplanation: "自修第 199 頁對話解析 ❶：「It's time for + 名詞」表「……的時間到了」；若接原形動詞才用 to（It's time to go to school.）。",
+        grammarAnalysis: "固定句型：It's time for + N. (school)。",
+        distractorAnalysis: "常見錯誤：受中文「去上學」影響誤填 to（to 後面必須接原形動詞 go，不可直接接名詞 school）。",
+        phonetics: "It's time for school. [ɪts taɪm fɚ skul]（for 弱讀為 [fɚ]）。"
+      },
+      {
+        id: 10,
+        section: "克漏字 C｜文法與時態",
+        category: "文法",
+        passageId: "cloze-card-3",
+        sourcePage: "第 191 頁 / 第 205 頁",
+        contextSentence: "Nick (10) ________ (look) for his watch in his bedroom now.",
+        hint: "提示：依據句尾時間副詞 now，填入正確的「be 動詞 + V-ing」形式",
+        acceptedAnswers: ["is looking"],
+        displayAnswer: "is looking",
+        translation: "Nick 現在正在他的臥室裡尋找他的手錶。",
+        coreExplanation: "句尾出現時間副詞「now（現在）」，表示動作正在進行，須用現在進行式「be 動詞 + V-ing」；主詞 Nick 為第三人稱單數，故填 is looking。",
+        grammarAnalysis: "現在進行式直述句：S (Nick) + is + V-ing (looking) + for his watch + now。",
+        distractorAnalysis: "常見錯誤：漏寫 be 動詞（只填 looking）或誤用現在簡單式（looks）。",
+        phonetics: "is looking for [ɪz ˈlʊkɪŋ fɚ]。"
+      },
+      {
+        id: 11,
+        section: "克漏字 C｜文法與時態",
+        category: "文法",
+        passageId: "cloze-card-3",
+        sourcePage: "第 205 頁 / 第 213 頁",
+        contextSentence: "She (11) ________ (sit) on the sofa with her cute dog.",
+        hint: "提示：填入現在進行式（注意單音節短母音動詞的字尾變化規則）",
+        acceptedAnswers: ["is sitting"],
+        displayAnswer: "is sitting",
+        translation: "她正和她可愛的狗坐在沙發上。",
+        coreExplanation: "承接上下文正在發生的早晨場景，主詞 She 為第三人稱單數，be 動詞用 is；sit 為「子音+短母音+子音」單音節動詞，須重複字尾 t 再加 -ing（sitting）。",
+        grammarAnalysis: "現在分詞變化規則（自修 P.205）：sit → sitting（重複字尾 t 加 -ing）。",
+        distractorAnalysis: "常見錯誤：未重複字尾 t（誤寫為 is siting）或漏寫 be 動詞 is。",
+        phonetics: "She is sitting on [ʃi ɪz ˈsɪtɪŋ ɑn]（sitting on 連讀為 [ˈsɪtɪŋɑn]）。"
+      },
+      {
+        id: 12,
+        section: "克漏字 C｜文法與時態",
+        category: "文法",
+        passageId: "cloze-card-3",
+        sourcePage: "第 205 頁 / 第 207 頁",
+        contextSentence: "In the kitchen, Dad (12) ________ (make) breakfast for them.",
+        hint: "提示：填入現在進行式（注意字尾不發音 e 的變化規則）",
+        acceptedAnswers: ["is making"],
+        displayAnswer: "is making",
+        translation: "在廚房裡，爸爸正在為他們做早餐。",
+        coreExplanation: "描述爸爸此刻正在廚房進行的動作，主詞 Dad 為單數用 is；make 字尾為不發音的 e，須去 e 加 -ing 成為 making。",
+        grammarAnalysis: "現在分詞變化規則（自修 P.205）：make → making（去字尾不發音的 e 加 -ing）。",
+        distractorAnalysis: "常見錯誤：未去掉字尾 e（誤寫為 is makeing）或誤寫為 makes。",
+        phonetics: "Dad is making breakfast [dæd ɪz ˈmekɪŋ ˈbrɛkfəst]（Dad is 連讀為 [ˈdædɪz]）。"
+      },
+      {
+        id: 13,
+        section: "克漏字 C｜文法與時態",
+        category: "文法",
+        passageId: "cloze-card-3",
+        sourcePage: "第 205 頁 / 第 206 頁",
+        contextSentence: "\"Hurry up! Are you (13) ________ (come)?\" asks Dad.",
+        hint: "提示：句首已有 be 動詞 Are，請填入正確的現在分詞形式",
+        acceptedAnswers: ["coming"],
+        displayAnswer: "coming",
+        translation: "爸爸問：「快一點！你要過來了嗎？」",
+        coreExplanation: "本句為現在進行式 Yes/No 疑問句「Are + you + V-ing?」，句首已有 Are，故空格只需填入 come 去 e 加 -ing 的現在分詞 coming。",
+        grammarAnalysis: "現在進行式疑問句結構：Are + S (you) + coming (V-ing)?",
+        distractorAnalysis: "常見錯誤：未去字尾 e（誤寫為 comeing）或重複填入 be 動詞（誤寫為 are coming）。",
+        phonetics: "Are you coming? [ɑr ju ˈkʌmɪŋ]（Are you 連讀為 [ɑrju]）。"
+      },
+      {
+        id: 14,
+        section: "克漏字 C｜文法與時態",
+        category: "語意邏輯",
+        passageId: "cloze-card-3",
+        sourcePage: "第 206 頁 Grammar Focus ❷",
+        contextSentence: "\"Yes, I (14) ________!\" answers Nick.",
+        hint: "提示：填入現在進行式肯定簡答的正確 be 動詞（注意不可縮寫）",
+        acceptedAnswers: ["am"],
+        displayAnswer: "am",
+        translation: "Nick 回答：「是的，我來了！」",
+        coreExplanation: "自修第 206 頁文法重點：以「Are you...?」提問時，肯定簡答須用「Yes, I am.」，且肯定簡答的「主詞 + be 動詞」不可縮寫。",
+        grammarAnalysis: "現在進行式肯定簡答：Yes, I am.（不可寫成 Yes, I'm.）。",
+        distractorAnalysis: "常見錯誤：誤用助動詞 do（Yes, I do）或誤縮寫為 'm。",
+        phonetics: "Yes, I am. [jɛs aɪ æm]。"
+      },
+
+      // ---------------- 短文 D：介系詞片語與疑問句（第 15 ~ 20 題） ----------------
+      {
+        id: 15,
+        section: "克漏字 D｜文法與介系詞",
+        category: "文法",
+        passageId: "cloze-card-4",
+        sourcePage: "第 192 頁 / 第 205 頁",
+        contextSentence: "At school, Nick is (15) ________ (chat) with his classmate, Rita.",
+        hint: "提示：空格前已有 is，請填入 chat 的現在分詞（注意短母音重複字尾規則）",
+        acceptedAnswers: ["chatting"],
+        displayAnswer: "chatting",
+        translation: "在學校裡，Nick 正在和他的同學 Rita 聊天。",
+        coreExplanation: "自修第 192 頁例句「The boy is chatting with Linda.」，chat 為「子音+短母音+子音」單音節動詞，改為現在分詞須重複字尾 t 再加 -ing（chatting）。",
+        grammarAnalysis: "現在進行式結構：Nick + is + chatting (V-ing) + with + 人。",
+        distractorAnalysis: "常見錯誤：忘記重複字尾 t（誤寫為 chating）。",
+        phonetics: "is chatting with [ɪz ˈtʃætɪŋ wɪð]。"
+      },
+      {
+        id: 16,
+        section: "克漏字 D｜文法與介系詞",
+        category: "語意邏輯",
+        passageId: "cloze-card-4",
+        sourcePage: "第 200 頁 / 第 208 頁",
+        contextSentence: "\"What (16) ________ is the group chat with the students from New York City?\" asks Rita. \"It's on Thursday,\" says Nick.",
+        hint: "提示：根據答句「It's on Thursday.（是在星期四）」，填入疑問詞組缺漏的單字",
+        acceptedAnswers: ["day"],
+        displayAnswer: "day",
+        translation: "Rita 問：「和來自紐約市學生的團體談話是星期幾？」Nick 說：「它是在星期四。」",
+        coreExplanation: "由答句「It's on Thursday.（在星期四）」可知 Rita 詢問的是「星期幾」，故使用「What day is...?」句型，空格填入 day。",
+        grammarAnalysis: "詢問星期幾句型：What day + is + 主詞（the group chat）?",
+        distractorAnalysis: "常見錯誤：誤填 time（What time 用於詢問幾點鐘，而非星期幾）。",
+        phonetics: "What day is [hwɑt de ɪz]（day is 連讀為 [ˈdeɪz]）。"
+      },
+      {
+        id: 17,
+        section: "克漏字 D｜文法與介系詞",
+        category: "文法",
+        passageId: "cloze-card-4",
+        sourcePage: "第 189 頁 / 第 208 頁",
+        contextSentence: "\"It's (17) ________ Thursday,\" says Nick.",
+        hint: "提示：填入搭配「星期幾（Thursday）」的正確時間介系詞",
+        acceptedAnswers: ["on"],
+        displayAnswer: "on",
+        translation: "Nick 說：「它是在星期四。」",
+        coreExplanation: "自修第 189 頁與第 208 頁文法規則：表示某活動在「星期幾」時，星期名稱前必須搭配介系詞 on（on Thursday）。",
+        grammarAnalysis: "時間介系詞規則：on + 星期幾（on Thursday）。",
+        distractorAnalysis: "常見錯誤：與鐘點介系詞 at 或月份介系詞 in 混淆。",
+        phonetics: "It's on Thursday. [ɪts ɑn ˈθɝzde]（It's on 連讀為 [ɪtsɑn]）。"
+      },
+      {
+        id: 18,
+        section: "克漏字 D｜文法與介系詞",
+        category: "細節理解",
+        passageId: "cloze-card-4",
+        sourcePage: "第 198 頁 / 第 207 頁",
+        contextSentence: "\"And what (18) ________ is the meeting?\" asks Rita. \"It's at 9 p.m. in Taiwan.\"",
+        hint: "提示：根據答句「It's at 9 p.m.（是在晚上九點）」，填入疑問詞組缺漏的單字",
+        acceptedAnswers: ["time"],
+        displayAnswer: "time",
+        translation: "Rita 問：「那會議是幾點？」Nick 說：「是在臺灣時間晚上九點。」",
+        coreExplanation: "由答句「It's at 9 p.m.（在晚上九點）」可知 Rita 詢問的是「幾點鐘」，故使用「What time is...?」句型，空格填入 time。",
+        grammarAnalysis: "詢問具體時刻句型：What time + is + 主詞（the meeting）?",
+        distractorAnalysis: "常見錯誤：誤填 day 或 clock（詢問幾點固定用 What time，不可說 What clock）。",
+        phonetics: "what time is [hwɑt taɪm ɪz]（time is 連讀為 [ˈtaɪmɪz]）。"
+      },
+      {
+        id: 19,
+        section: "克漏字 D｜文法與介系詞",
+        category: "文法",
+        passageId: "cloze-card-4",
+        sourcePage: "第 198 頁 / 第 207 頁",
+        contextSentence: "\"It's (19) ________ 9 p.m. in Taiwan.\"",
+        hint: "提示：填入搭配「具體鐘點時刻（9 p.m.）」的正確時間介系詞",
+        acceptedAnswers: ["at"],
+        displayAnswer: "at",
+        translation: "「它是在臺灣時間晚上九點。」",
+        coreExplanation: "自修第 198 頁對話與第 207 頁 Grammar Focus：回答「某事件幾點開始」時，具體時間（9 p.m.）前須加上介系詞 at。",
+        grammarAnalysis: "時間介系詞規則：It is + at + 具體時刻（at 9 p.m.）。",
+        distractorAnalysis: "常見錯誤：誤填 on 或 in，或漏填介系詞。",
+        phonetics: "It's at nine p.m. [ɪts æt naɪn ˌpiˈɛm]（It's at 連讀為 [ɪtsæt]）。"
+      },
+      {
+        id: 20,
+        section: "克漏字 D｜文法與介系詞",
+        category: "文法",
+        passageId: "cloze-card-4",
+        sourcePage: "第 195 頁 / 第 201 頁",
+        contextSentence: "\"Let's say good morning (20) ________ our friends in New York!\" says Nick.",
+        hint: "提示：填入固定片語「say + 問候語 + ___ + 人（向某人說……）」的介系詞",
+        acceptedAnswers: ["to"],
+        displayAnswer: "to",
+        translation: "Nick 說：「我們一起向我們在紐約的朋友們說聲早安吧！」",
+        coreExplanation: "自修第 195 頁與第 201 頁重點句型：「say + A + to + B」表「向 B 說 A」，故問候語 good morning 與受詞 our friends 之間須填入介系詞 to。",
+        grammarAnalysis: "動詞搭配結構：Let's say + good morning (O) + to + our friends（向某人道早安）。",
+        distractorAnalysis: "常見錯誤：受中文「跟朋友說」影響誤填 with 或 for（say 不可直接加人，須用 say... to + 人）。",
+        phonetics: "say good morning to our friends [se ɡʊd ˈmɔrnɪŋ tə aʊr frɛndz]。"
+      },
+      {
+        id: 21,
+        section: "引導式翻譯（詢問時間與星期）",
+        category: "文法",
+        passageId: "cloze-card-4",
+        sourcePage: "第 208 頁 Grammar Focus ❹",
+        contextSentence: "A：體育課是幾點？ B：它是在兩點。\nA: (21) ______________________ the PE class? B: It's ______________________ two o'clock.",
+        hint: "提示：第一空填入疑問句結構「What time is」，第二空填入時間介系詞「at」（兩格請用分號 ; 隔開，練習字彙：PE class, two o'clock）",
+        acceptedAnswers: [
+          "What time is; at",
+          "What time is ; at"
+        ],
+        displayAnswer: "What time is; at",
+        translation: "A：體育課是幾點？ B：它是在兩點。",
+        coreExplanation: "自修第 207～208 頁 Grammar Focus ❹：詢問「某課程或活動幾點開始」用「What time is + 事件?」；回答具體鐘點時，時間前須加介系詞 at。",
+        grammarAnalysis: "問句：What time + is + the PE class? ｜ 答句：It's + at + two o'clock（整點搭配 o'clock）。",
+        distractorAnalysis: "常見錯誤：(1) 問句誤用 What day（問星期幾）；(2) 答句漏寫介系詞 at，直接寫成 It's two o'clock。",
+        phonetics: "What time is the PE class? [hwɑt taɪm ɪz ðə ˌpiˈi klæs] / It's at two o'clock. [ɪts æt tu əˈklɑk]（It's at 連讀為 [ɪtsæt]）。"
+      },
+      {
+        id: 22,
+        section: "引導式翻譯（詢問時間與星期）",
+        category: "文法",
+        passageId: "cloze-card-4",
+        sourcePage: "第 208 頁 Grammar Focus ❹",
+        contextSentence: "A：博物館日是星期幾？ B：它是在星期三。\nA: (22) ______________________ Museum Day? B: It's ______________________ Wednesday.",
+        hint: "提示：第一空填入疑問句結構「What day is」，第二空填入星期介系詞「on」（兩格請用分號 ; 隔開，練習字彙：Museum Day, Wednesday）",
+        acceptedAnswers: [
+          "What day is; on",
+          "What day is ; on"
+        ],
+        displayAnswer: "What day is; on",
+        translation: "A：博物館日是星期幾？ B：它是在星期三。",
+        coreExplanation: "自修第 207～208 頁 Grammar Focus ❹：詢問「某活動在星期幾」用「What day is + 活動?」；回答星期名稱時，星期前須加介系詞 on。",
+        grammarAnalysis: "問句：What day + is + Museum Day? ｜ 答句：It's + on + Wednesday。",
+        distractorAnalysis: "常見錯誤：(1) 問句誤用 What time（問幾點）；(2) 答句星期介系詞誤用 at 或 in（星期幾一律用 on）。",
+        phonetics: "What day is Museum Day? [hwɑt de ɪz mjuˈziəm de] / It's on Wednesday. [ɪts ɑn ˈwɛnzde]（It's on 連讀為 [ɪtsɑn]）。"
+      },
+      {
+        id: 23,
+        section: "引導式翻譯（詢問時間與星期）",
+        category: "語意邏輯",
+        passageId: "cloze-card-4",
+        sourcePage: "第 208 頁 Grammar Focus ❹",
+        contextSentence: "A：你的生日派對是星期幾？ B：它是在星期六。\nA: (23) ______________________ your birthday party? B: It's ______________________ Saturday.",
+        hint: "提示：第一空填入「What day is」，第二空填入「on」（兩格請用分號 ; 隔開，練習字彙：birthday party, Saturday）",
+        acceptedAnswers: [
+          "What day is; on",
+          "What day is ; on"
+        ],
+        displayAnswer: "What day is; on",
+        translation: "A：你的生日派對是星期幾？ B：它是在星期六。",
+        coreExplanation: "詢問派對在星期幾須用「What day is...」；回答在星期六須用「It's on Saturday.」。",
+        grammarAnalysis: "問答結構：What day + is + your birthday party? → It's + on + Saturday。",
+        distractorAnalysis: "常見錯誤：忘記 Saturday（星期六）為專有名詞須大寫字首，或誤填 at Saturday。",
+        phonetics: "What day is your birthday party? [hwɑt de ɪz jɔr ˈbɜθˌde ˈpɑrti] / It's on Saturday. [ɪts ɑn ˈsætɚde]。"
+      },
+      {
+        id: 24,
+        section: "引導式翻譯（詢問時間與星期）",
+        category: "文法",
+        passageId: "cloze-card-4",
+        sourcePage: "第 198 頁 / 第 207 頁",
+        contextSentence: "A：那場會議是幾點？ B：它是在晚上九點。\nA: (24) ______________________ the meeting? B: It's ______________________ 9 p.m.",
+        hint: "提示：第一空填入「What time is」，第二空填入「at」（兩格請用分號 ; 隔開，練習字彙：meeting, 9 p.m.）",
+        acceptedAnswers: [
+          "What time is; at",
+          "What time is ; at"
+        ],
+        displayAnswer: "What time is; at",
+        translation: "A：那場會議是幾點？ B：它是在晚上九點。",
+        coreExplanation: "自修第 198 頁對話「What time is the meeting? It's at 9 p.m.」，詢問事件幾點用 What time is，回答時刻用 at。",
+        grammarAnalysis: "問答結構：What time + is + the meeting? → It's + at + 9 p.m.。",
+        distractorAnalysis: "常見錯誤：在 9 p.m. 後面多加 o'clock 或 in the evening（自修第 193 頁提醒有 p.m. 就不加 in the afternoon/evening）。",
+        phonetics: "What time is the meeting? [hwɑt taɪm ɪz ðə ˈmitɪŋ] / It's at nine p.m. [ɪts æt naɪn ˌpiˈɛm]。"
+      },
+      {
+        id: 25,
+        section: "引導式翻譯（詢問時間與星期）",
+        category: "細節理解",
+        passageId: "cloze-card-4",
+        sourcePage: "第 207～208 頁 Grammar Focus ❹",
+        contextSentence: "A：籃球比賽是星期幾？ B：它是在星期五。\nA: (25) ______________________ the basketball game? B: It's ______________________ Friday.",
+        hint: "提示：第一空填入「What day is」，第二空填入「on」（兩格請用分號 ; 隔開，練習字彙：basketball game, Friday）",
+        acceptedAnswers: [
+          "What day is; on",
+          "What day is ; on"
+        ],
+        displayAnswer: "What day is; on",
+        translation: "A：籃球比賽是星期幾？ B：它是在星期五。",
+        coreExplanation: "自修第 188 頁字彙 basketball 與第 208 頁句型，詢問比賽在星期幾用 What day is，回答星期五用 on Friday。",
+        grammarAnalysis: "問答結構：What day + is + the basketball game? → It's + on + Friday。",
+        distractorAnalysis: "常見錯誤：將 What day 誤寫成 How many days，或漏掉 on。",
+        phonetics: "What day is the basketball game? [hwɑt de ɪz ðə ˈbæskɪtˌbɔl ɡem] / It's on Friday. [ɪts ɑn ˈfraɪde]。"
+      },
+      {
+        id: 26,
+        section: "引導式翻譯（詢問時間與星期）",
+        category: "文法",
+        passageId: "cloze-card-4",
+        sourcePage: "第 194 頁 / 第 207 頁",
+        contextSentence: "A：英語課是幾點？ B：它是在五點鐘。\nA: (26) ______________________ the English class? B: It's ______________________ five o'clock.",
+        hint: "提示：第一空填入「What time is」，第二空填入「at」（兩格請用分號 ; 隔開，練習字彙：English class, five o'clock）",
+        acceptedAnswers: [
+          "What time is; at",
+          "What time is ; at"
+        ],
+        displayAnswer: "What time is; at",
+        translation: "A：英語課是幾點？ B：它是在五點鐘。",
+        coreExplanation: "自修第 194 頁與第 207 頁句型，詢問課程幾點用 What time is，回答整點時刻用 at five o'clock。",
+        grammarAnalysis: "問答結構：What time + is + the English class? → It's + at + five o'clock。",
+        distractorAnalysis: "常見錯誤：誤寫成 It's on five o'clock（星期幾才用 on，鐘點用 at）。",
+        phonetics: "What time is the English class? [hwɑt taɪm ɪz ðə ˈɪŋɡlɪʃ klæs] / It's at five o'clock. [ɪts æt faɪv əˈklɑk]。"
+      },
+      {
+        id: 27,
+        section: "引導式翻譯（詢問時間與星期）",
+        category: "語意邏輯",
+        passageId: "cloze-card-4",
+        sourcePage: "第 189 頁 / 第 208 頁",
+        contextSentence: "A：音樂課是星期幾？ B：它是在星期一。\nA: (27) ______________________ the music class? B: It's ______________________ Monday.",
+        hint: "提示：第一空填入「What day is」，第二空填入「on」（兩格請用分號 ; 隔開，練習字彙：music class, Monday）",
+        acceptedAnswers: [
+          "What day is; on",
+          "What day is ; on"
+        ],
+        displayAnswer: "What day is; on",
+        translation: "A：音樂課是星期幾？ B：它是在星期一。",
+        coreExplanation: "詢問課程在星期幾用 What day is，回答在星期一用 It's on Monday。",
+        grammarAnalysis: "問答結構：What day + is + the music class? → It's + on + Monday。",
+        distractorAnalysis: "常見錯誤：誤填 at Monday 或 in Monday。",
+        phonetics: "What day is the music class? [hwɑt de ɪz ðə ˈmjuzɪk klæs] / It's on Monday. [ɪts ɑn ˈmʌnde]。"
+      },
+      {
+        id: 28,
+        section: "引導式翻譯（詢問時間與星期）",
+        category: "文法",
+        passageId: "cloze-card-4",
+        sourcePage: "第 207～208 頁 Grammar Focus ❹",
+        contextSentence: "A：晚餐是幾點？ B：它是在晚上六點。\nA: (28) ______________________ dinner? B: It's ______________________ 6 p.m.",
+        hint: "提示：第一空填入「What time is」，第二空填入「at」（兩格請用分號 ; 隔開，練習字彙：dinner, 6 p.m.）",
+        acceptedAnswers: [
+          "What time is; at",
+          "What time is ; at"
+        ],
+        displayAnswer: "What time is; at",
+        translation: "A：晚餐是幾點？ B：它是在晚上六點。",
+        coreExplanation: "自修第 196 頁 dinner 與第 207 頁句型，詢問晚餐幾點用 What time is dinner?，回答時間用 It's at 6 p.m.。",
+        grammarAnalysis: "問答結構：What time + is + dinner? → It's + at + 6 p.m.。",
+        distractorAnalysis: "常見錯誤：誤用 What day is dinner?（題幹問的是「幾點」，非「星期幾」）。",
+        phonetics: "What time is dinner? [hwɑt taɪm ɪz ˈdɪnɚ] / It's at six p.m. [ɪts æt sɪks ˌpiˈɛm]。"
+      },
+      {
+        id: 29,
+        section: "引導式翻譯（詢問時間與星期）",
+        category: "細節理解",
+        passageId: "cloze-card-4",
+        sourcePage: "第 190 頁 / 第 208 頁",
+        contextSentence: "A：派對是星期幾？ B：它是在星期日。\nA: (29) ______________________ the party? B: It's ______________________ Sunday.",
+        hint: "提示：第一空填入「What day is」，第二空填入「on」（兩格請用分號 ; 隔開，練習字彙：party, Sunday）",
+        acceptedAnswers: [
+          "What day is; on",
+          "What day is ; on"
+        ],
+        displayAnswer: "What day is; on",
+        translation: "A：派對是星期幾？ B：它是在星期日。",
+        coreExplanation: "自修第 188 頁 party / Sunday 與第 208 頁句型，詢問派對在星期幾用 What day is，回答在星期日用 on Sunday。",
+        grammarAnalysis: "問答結構：What day + is + the party? → It's + on + Sunday。",
+        distractorAnalysis: "常見錯誤：誤寫成 It's at Sunday。",
+        phonetics: "What day is the party? [hwɑt de ɪz ðə ˈpɑrti] / It's on Sunday. [ɪts ɑn ˈsʌnde]。"
+      },
+      {
+        id: 30,
+        section: "引導式翻譯（詢問時間與星期）",
+        category: "文法",
+        passageId: "cloze-card-4",
+        sourcePage: "第 207～208 頁 Grammar Focus ❹",
+        contextSentence: "A：電影是幾點？ B：它是在八點鐘。\nA: (30) ______________________ the movie? B: It's ______________________ eight o'clock.",
+        hint: "提示：第一空填入「What time is」，第二空填入「at」（兩格請用分號 ; 隔開，練習字彙：movie, eight o'clock）",
+        acceptedAnswers: [
+          "What time is; at",
+          "What time is ; at"
+        ],
+        displayAnswer: "What time is; at",
+        translation: "A：電影是幾點？ B：它是在八點鐘。",
+        coreExplanation: "自修第 191 頁 movie 與第 207 頁句型，詢問電影幾點用 What time is，回答整點時刻用 It's at eight o'clock.。",
+        grammarAnalysis: "問答結構：What time + is + the movie? → It's + at + eight o'clock。",
+        distractorAnalysis: "常見錯誤：誤寫成 at eight o'clocks（o'clock 為副詞，無複數形 -s）。",
+        phonetics: "What time is the movie? [hwɑt taɪm ɪz ðə ˈmuvi] / It's at eight o'clock. [ɪts æt et əˈklɑk]（at eight 連讀為 [ætɪt]）。"
+      },
+      {
+        id: 31,
+        section: "整句中翻英（單句結構）",
+        category: "文法",
+        passageId: "cloze-card-4",
+        sourcePage: "第 208 頁 Grammar Focus ❹",
+        contextSentence: "體育課是幾點？它是在兩點。",
+        hint: "提示：核心句型 What time is...? / It is at [時間].（練習字彙：PE class, two o'clock）",
+        acceptedAnswers: [
+          "What time is the PE class? It is at two o'clock.",
+          "What time is the PE class? It's at two o'clock.",
+          "What time is the PE class? It is at 2 o'clock.",
+          "What time is the PE class? It's at 2 o'clock."
+        ],
+        displayAnswer: "What time is the PE class? It is at two o'clock.",
+        translation: "體育課是幾點？它是在兩點。",
+        coreExplanation: "第 1 題整句翻譯採用單句問答結構：問句以 What time is 開頭接 the PE class，答句以 It is at 接 two o'clock。",
+        grammarAnalysis: "句型結構：What time + is + the PE class? → It is (It's) + at + two o'clock。",
+        distractorAnalysis: "常見錯誤：答句漏寫 at，或誤用 What day 詢問時間。",
+        phonetics: "What time is the PE class? It is at two o'clock. [hwɑt taɪm ɪz ðə ˌpiˈi klæs ɪt ɪz æt tu əˈklɑk]。"
+      },
+      {
+        id: 32,
+        section: "整句中翻英（單句與片語結構）",
+        category: "語意邏輯",
+        passageId: "cloze-card-4",
+        sourcePage: "第 192 頁 / 第 208 頁",
+        contextSentence: "博物館日是星期三，順帶一提，我今晚可以加入你們的團體談話嗎？",
+        hint: "提示：核心句型 It is on [星期]. 與 by the way / join the group chat（練習字彙：Museum Day, Wednesday, tonight）",
+        acceptedAnswers: [
+          "Museum Day is on Wednesday. By the way, can I join your group chat tonight?",
+          "Museum Day is on Wednesday. By the way, can I join the group chat tonight?"
+        ],
+        displayAnswer: "Museum Day is on Wednesday. By the way, can I join your group chat tonight?",
+        translation: "博物館日是星期三，順帶一提，我今晚可以加入你們的團體談話嗎？",
+        coreExplanation: "結合自修第 189～193 頁與第 208 頁重點：星期三前用 on（on Wednesday），「順帶一提」用 By the way,，加入團體談話用 join the/your group chat，今晚放句尾用 tonight。",
+        grammarAnalysis: "句型結構：N + is + on + 星期. ｜ By the way, + can + S + V (原形) + tonight?",
+        distractorAnalysis: "常見錯誤：By the way 後面漏逗號、can 後面動詞未用原形，或 on Wednesday 誤用 at Wednesday。",
+        phonetics: "Museum Day is on Wednesday. By the way, can I join your group chat tonight? [mjuˈziəm de ɪz ɑn ˈwɛnzde baɪ ðə we kæn aɪ dʒɔɪn jɔr ɡrup tʃæt təˈnaɪt]。"
+      },
+      {
+        id: 33,
+        section: "整句中翻英（包含子句與現在進行式複合句）",
+        category: "文法",
+        passageId: "cloze-card-3",
+        sourcePage: "第 194、198、205、208 頁",
+        contextSentence: "當每個人都在準備會議時，你知道博物館日是星期三且體育課是在兩點嗎？",
+        hint: "提示：融入現在進行式（preparing for the meeting）、What day / What time 疑問子句與核心字彙（Museum Day, Wednesday, PE class, two o'clock）",
+        acceptedAnswers: [
+          "When everyone is preparing for the meeting, do you know that Museum Day is on Wednesday and the PE class is at two o'clock?",
+          "When everyone is preparing for the meeting, do you know Museum Day is on Wednesday and the PE class is at two o'clock?"
+        ],
+        displayAnswer: "When everyone is preparing for the meeting, do you know that Museum Day is on Wednesday and the PE class is at two o'clock?",
+        translation: "當每個人都在準備會議時，你知道博物館日是星期三且體育課是在兩點嗎？",
+        coreExplanation: "第 5 題（全卷第 33 題）為最高難度複合句：前半以時間副詞子句 When everyone is preparing for the meeting（注意 everyone 搭配單數動詞 is preparing）引導，後半以 do you know 連接並列受詞子句，完整呈現 on Wednesday 與 at two o'clock。",
+        grammarAnalysis: "複合句結構：When + S (everyone, 單數) + is + V-ing (preparing) + for + N, do you know (that) + S1 + is + on + 星期 + and + S2 + is + at + 時間?",
+        distractorAnalysis: "常見錯誤：(1) everyone 誤用複數 be 動詞 are；(2) 忘記 prepare for 的介系詞 for；(3) on Wednesday 與 at two o'clock 介系詞誤用。",
+        phonetics: "When everyone is preparing for the meeting, do you know Museum Day is on Wednesday and the PE class is at two o'clock? [hwɛn ˈɛvrɪˌwʌn ɪz prɪˈpɛrɪŋ fɚ ðə ˈmitɪŋ du ju no mjuˈziəm de ɪz ɑn ˈwɛnzde ænd ðə ˌpiˈi klæs ɪz æt tu əˈklɑk]。"
+      }
+    ];
+
+    // =========================================================================
+    // 應用程式狀態與 DOM 參照
+    // =========================================================================
+    let currentQuestions = [];
+    let userAnswers = {};
+    let isSubmitted = false;
+    let timerInterval = null;
+    let totalSecondsSet = 40 * 60;
+    let remainingSeconds = 40 * 60;
+    let startTimeStamp = Date.now();
+    let radarChartInstance = null;
+
+    const STORAGE_KEY = "junior_english_l5_cloze20_records_v1";
+
+    const questionsContainer = document.getElementById("questionsContainer");
+    const navGrid = document.getElementById("navGrid");
+    const progressText = document.getElementById("progressText");
+    const progressFill = document.getElementById("progressFill");
+    const timerDisplay = document.getElementById("timerDisplay");
+    const minutesInput = document.getElementById("minutesInput");
+    const applyTimerBtn = document.getElementById("applyTimerBtn");
+    const submitBtn = document.getElementById("submitBtn");
+    const shuffleBtn = document.getElementById("shuffleBtn");
+    const resultDashboard = document.getElementById("resultDashboard");
+
+    // =========================================================================
+    // 初始化與洗牌邏輯（支援題組內或全卷順序重排，保持純填空無選擇題）
+    // =========================================================================
+    function cloneAndPrepareQuestions(shouldShuffle) {
+      const cloned = JSON.parse(JSON.stringify(rawQuestionBank));
+      if (shouldShuffle) {
+        // 以克漏字短文為單位洗牌段落順序，維持同一篇短文內的連貫閱讀語境
+        const passageOrder = ["cloze-card-1", "cloze-card-2", "cloze-card-3", "cloze-card-4"];
+        for (let i = passageOrder.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [passageOrder[i], passageOrder[j]] = [passageOrder[j], passageOrder[i]];
+        }
+        const reordered = [];
+        passageOrder.forEach(pid => {
+          reordered.push(...cloned.filter(q => q.passageId === pid));
+        });
+        reordered.forEach((q, idx) => {
+          q.displayNum = idx + 1;
+        });
+        return reordered;
+      }
+
+      cloned.forEach((q, idx) => {
+        q.displayNum = idx + 1;
+      });
+      return cloned;
+    }
+
+    function initExam(shouldShuffle = false) {
+      isSubmitted = false;
+      userAnswers = {};
+      currentQuestions = cloneAndPrepareQuestions(shouldShuffle);
+
+      resultDashboard.classList.remove("visible");
+      submitBtn.disabled = false;
+      submitBtn.textContent = "📝 提交試卷";
+
+      renderNavGrid();
+      renderQuestions();
+      updateProgress();
+      resetAndStartTimer();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // 倒數計時器邏輯
+    // =========================================================================
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function resetAndStartTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      let mins = parseInt(minutesInput.value, 10);
+      if (isNaN(mins) || mins < 0) mins = 0;
+      if (mins > 240) mins = 240;
+      minutesInput.value = mins;
+
+      totalSecondsSet = mins * 60;
+      remainingSeconds = totalSecondsSet;
+      startTimeStamp = Date.now();
+      updateTimerUI();
+
+      if (remainingSeconds > 0) {
+        timerInterval = setInterval(() => {
+          if (isSubmitted) {
+            clearInterval(timerInterval);
+            return;
+          }
+          remainingSeconds--;
+          updateTimerUI();
+          if (remainingSeconds <= 0) {
+            clearInterval(timerInterval);
+            alert("⏰ 作答時間到！系統將自動為您提交試卷。");
+            submitExam();
+          }
+        }, 1000);
+      }
+    }
+
+    function updateTimerUI() {
+      timerDisplay.textContent = formatTime(remainingSeconds);
+      timerDisplay.classList.remove("warning", "danger");
+      if (remainingSeconds <= 60 && remainingSeconds > 0) {
+        timerDisplay.classList.add("danger");
+      } else if (remainingSeconds <= 300 && remainingSeconds > 60) {
+        timerDisplay.classList.add("warning");
+      }
+    }
+
+    applyTimerBtn.addEventListener("click", () => {
+      if (isSubmitted) return;
+      resetAndStartTimer();
+    });
+
+    // =========================================================================
+    // 渲染題號導覽與純克漏字填空試題
+    // =========================================================================
+    function renderNavGrid() {
+      navGrid.innerHTML = "";
+      currentQuestions.forEach((q) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nav-item";
+        btn.id = `nav-btn-${q.displayNum}`;
+        btn.textContent = q.displayNum;
+        btn.addEventListener("click", () => {
+          const card = document.getElementById(`q-card-${q.displayNum}`);
+          if (card) {
+            card.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+        navGrid.appendChild(btn);
+      });
+    }
+
+    function updateProgress() {
+      const total = currentQuestions.length;
+      let answeredCount = 0;
+
+      currentQuestions.forEach((q) => {
+        const val = userAnswers[q.displayNum];
+        const isAns = val !== undefined && String(val).trim() !== "";
+        if (isAns) answeredCount++;
+
+        const navBtn = document.getElementById(`nav-btn-${q.displayNum}`);
+        if (navBtn && !isSubmitted) {
+          navBtn.classList.toggle("answered", isAns);
+        }
+      });
+
+      progressText.textContent = `${answeredCount} / ${total} 題`;
+      const pct = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+      progressFill.style.width = `${pct}%`;
+    }
+
+    function renderQuestions() {
+      questionsContainer.innerHTML = "";
+      let renderedPassages = new Set();
+
+      currentQuestions.forEach((q) => {
+        // 若進入新的克漏字短文段落，先插入該短文閱讀導讀卡
+        if (!renderedPassages.has(q.passageId)) {
+          renderedPassages.add(q.passageId);
+          const pData = clozePassages.find(p => p.id === q.passageId);
+          if (pData) {
+            const banner = document.createElement("section");
+            banner.className = "cloze-banner-card";
+            banner.innerHTML = `
+              <div class="cloze-banner-header">
+                <span class="cloze-banner-title">📖 ${pData.title}</span>
+                <span class="passage-tag">${pData.sourceRange}</span>
+              </div>
+              <div class="cloze-passage-text">${pData.content}</div>
+            `;
+            questionsContainer.appendChild(banner);
+          }
+        }
+
+        const card = document.createElement("article");
+        card.className = "question-card";
+        card.id = `q-card-${q.displayNum}`;
+        card.dataset.passageId = q.passageId;
+
+        // 題目標頭
+        const header = document.createElement("div");
+        header.className = "q-header";
+        header.innerHTML = `
+          <div class="q-header-left">
+            <button type="button" class="q-num-badge" title="點擊聯動左側對應克漏字短文">第 ${q.displayNum} 題</button>
+            <span class="q-type-tag">${q.section}</span>
+            <span class="q-dim-tag">考點：${q.category}</span>
+            <span class="q-type-tag" style="color:#94a3b8;">出處：${q.sourcePage}</span>
+          </div>
+          <span class="q-status-pill" id="status-pill-${q.displayNum}" style="display:none;"></span>
+        `;
+
+        // 點擊右側題號徽章 -> 雙向聯動左側對應克漏字短文卡片並閃爍藍框
+        const badgeBtn = header.querySelector(".q-num-badge");
+        badgeBtn.addEventListener("click", () => {
+          switchLeftTab("text");
+          const targetPassage = document.getElementById(q.passageId);
+          if (targetPassage) {
+            targetPassage.scrollIntoView({ behavior: "smooth", block: "center" });
+            targetPassage.classList.remove("highlight-flash");
+            void targetPassage.offsetWidth;
+            targetPassage.classList.add("highlight-flash");
+          }
+        });
+
+        card.appendChild(header);
+
+        // 克漏字上下文題幹
+        const stem = document.createElement("div");
+        stem.className = "q-stem";
+        stem.textContent = `語境填空：${q.contextSentence}`;
+        if (q.hint) {
+          const hintEl = document.createElement("div");
+          hintEl.className = "q-hint";
+          hintEl.textContent = q.hint;
+          stem.appendChild(hintEl);
+        }
+        card.appendChild(stem);
+
+        // 純填空輸入框（無選擇題）
+        const inputRow = document.createElement("div");
+        inputRow.className = "fill-input-row";
+
+        const input = document.createElement("input");
+        input.type = "text";
+        input.className = "text-input";
+        input.id = `text-input-${q.displayNum}`;
+        input.autocomplete = "off";
+        input.spellcheck = false;
+        input.placeholder = `請輸入第 (${q.id}) 格完整英文答案...`;
+        input.addEventListener("input", (e) => {
+          if (isSubmitted) return;
+          userAnswers[q.displayNum] = e.target.value;
+          updateProgress();
+        });
+
+        const ansTag = document.createElement("span");
+        ansTag.className = "instant-answer-tag";
+        ansTag.id = `ans-tag-${q.displayNum}`;
+        ansTag.textContent = `✔ 正確答案：${q.displayAnswer}`;
+
+        inputRow.appendChild(input);
+        inputRow.appendChild(ansTag);
+        card.appendChild(inputRow);
+
+        // 詳解區塊（交卷後顯示）
+        const expBox = document.createElement("div");
+        expBox.className = "explanation-box";
+        expBox.id = `exp-box-${q.displayNum}`;
+        expBox.innerHTML = `
+          <div class="exp-row"><span class="exp-label">【測驗卷原題目】</span>${q.contextSentence}</div>
+          <div class="exp-row"><span class="exp-label">【繁體中文翻譯】</span>${q.translation}</div>
+          <div class="exp-row"><span class="exp-label">【標準答案】</span><strong style="color:#4ade80;">${q.displayAnswer}</strong></div>
+          <div class="exp-row"><span class="exp-label">【核心考點說明】</span>${q.coreExplanation}</div>
+          <div class="exp-row"><span class="exp-label">【考點歸類】</span>${q.category}</div>
+          <div class="exp-row"><span class="exp-label">【文法句型結構】</span>${q.grammarAnalysis}</div>
+          <div class="exp-row"><span class="exp-label">【常見迷思與易錯剖析】</span>${q.distractorAnalysis}</div>
+          <div class="exp-row"><span class="exp-label">【K.K.音標 & 連讀說明】</span>${q.phonetics}</div>
+        `;
+        card.appendChild(expBox);
+
+        questionsContainer.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // 左側雙向聯動切換邏輯
+    // =========================================================================
+    const tabNavBtn = document.getElementById("tabNavBtn");
+    const tabTextBtn = document.getElementById("tabTextBtn");
+    const leftNavView = document.getElementById("leftNavView");
+    const leftTextView = document.getElementById("leftTextView");
+    const backToNavBtn = document.getElementById("backToNavBtn");
+
+    function switchLeftTab(mode) {
+      if (mode === "text") {
+        tabTextBtn.classList.add("active");
+        tabNavBtn.classList.remove("active");
+        leftTextView.style.display = "block";
+        leftNavView.style.display = "none";
+      } else {
+        tabNavBtn.classList.add("active");
+        tabTextBtn.classList.remove("active");
+        leftNavView.style.display = "block";
+        leftTextView.style.display = "none";
+      }
+    }
+
+    tabNavBtn.addEventListener("click", () => switchLeftTab("nav"));
+    tabTextBtn.addEventListener("click", () => switchLeftTab("text"));
+    backToNavBtn.addEventListener("click", () => switchLeftTab("nav"));
+
+    // 點擊左側克漏字短文卡片 -> 右側自動平滑捲動至該短文的第一道題
+    document.querySelectorAll(".passage-card").forEach((pCard) => {
+      pCard.addEventListener("click", () => {
+        const passageId = pCard.id;
+        const firstMatch = currentQuestions.find(q => q.passageId === passageId);
+        if (firstMatch) {
+          const targetQCard = document.getElementById(`q-card-${firstMatch.displayNum}`);
+          if (targetQCard) {
+            targetQCard.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }
+      });
+    });
+
+    // =========================================================================
+    // 交卷批改、雷達圖與 localStorage 紀錄
+    // =========================================================================
+    function normalizeAnswer(str) {
+      return String(str || "").trim().replace(/\s+/g, " ");
+    }
+
+    function submitExam() {
+      if (isSubmitted) return;
+      isSubmitted = true;
+      if (timerInterval) clearInterval(timerInterval);
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "✅ 已交卷批改";
+
+      const dimensions = ["字彙", "文法", "語意邏輯", "細節理解"];
+      const dimStats = {
+        "字彙": { total: 0, correct: 0 },
+        "文法": { total: 0, correct: 0 },
+        "語意邏輯": { total: 0, correct: 0 },
+        "細節理解": { total: 0, correct: 0 }
+      };
+
+      let correctCount = 0;
+      const wrongList = [];
+
+      currentQuestions.forEach((q) => {
+        const userAns = normalizeAnswer(userAnswers[q.displayNum]);
+        // 第 1 題 Wednesday 與第 8 題 Everyone 須嚴格檢查字首大寫，其餘比對拼字
+        const isCorrect = q.acceptedAnswers.some(acc => {
+          if (q.id === 1 || q.id === 8) {
+            return acc === userAns;
+          }
+          return acc.toLowerCase() === userAns.toLowerCase();
+        });
+
+        if (dimStats[q.category]) {
+          dimStats[q.category].total++;
+          if (isCorrect) dimStats[q.category].correct++;
+        }
+
+        const card = document.getElementById(`q-card-${q.displayNum}`);
+        const pill = document.getElementById(`status-pill-${q.displayNum}`);
+        const navBtn = document.getElementById(`nav-btn-${q.displayNum}`);
+        const expBox = document.getElementById(`exp-box-${q.displayNum}`);
+        const input = document.getElementById(`text-input-${q.displayNum}`);
+        const ansTag = document.getElementById(`ans-tag-${q.displayNum}`);
+
+        card.dataset.isCorrect = isCorrect ? "true" : "false";
+        pill.style.display = "inline-block";
+        expBox.classList.add("visible");
+        ansTag.style.display = "inline-block";
+
+        if (input) {
+          input.disabled = true;
+          input.style.borderColor = isCorrect ? "var(--success)" : "var(--danger)";
+          input.style.backgroundColor = isCorrect ? "rgba(34, 197, 94, 0.1)" : "rgba(239, 68, 68, 0.1)";
+        }
+
+        if (isCorrect) {
+          correctCount++;
+          card.classList.add("status-correct");
+          pill.className = "q-status-pill correct";
+          pill.textContent = "✔ 答對";
+          navBtn.classList.remove("answered");
+          navBtn.classList.add("correct");
+        } else {
+          card.classList.add("status-wrong");
+          pill.className = "q-status-pill wrong";
+          pill.textContent = "✘ 答錯";
+          navBtn.classList.remove("answered");
+          navBtn.classList.add("wrong");
+          wrongList.push({
+            num: q.displayNum,
+            userAnswer: userAns || "（未作答）",
+            correctAnswer: q.displayAnswer,
+            category: q.category
+          });
+        }
+      });
+
+      const totalQ = currentQuestions.length;
+      const finalScore = Math.round((correctCount / totalQ) * 100);
+      const elapsedSec = Math.max(1, Math.round((Date.now() - startTimeStamp) / 1000));
+      const elapsedStr = `${String(Math.floor(elapsedSec / 60)).padStart(2, "0")} 分 ${String(elapsedSec % 60).padStart(2, "0")} 秒`;
+
+      document.getElementById("totalScoreDisplay").textContent = finalScore;
+      document.getElementById("scoreSubText").textContent = `答對 ${correctCount} / ${totalQ} 題（每題 5 分） ｜ 測驗耗時：${elapsedStr}`;
+
+      const dimListEl = document.getElementById("dimensionStatsList");
+      dimListEl.innerHTML = "";
+      const radarRates = dimensions.map((dim) => {
+        const d = dimStats[dim];
+        const rate = d.total > 0 ? Math.round((d.correct / d.total) * 100) : 100;
+        const li = document.createElement("li");
+        li.className = "stat-item";
+        li.innerHTML = `
+          <span><strong>${dim}</strong>（${d.correct} / ${d.total} 題）</span>
+          <span style="color:${rate >= 80 ? '#4ade80' : rate >= 60 ? '#fbbf24' : '#f87171'}; font-weight:700;">
+            ${rate}%
+          </span>
+        `;
+        dimListEl.appendChild(li);
+        return rate;
+      });
+
+      renderRadarChart(dimensions, radarRates);
+
+      resultDashboard.classList.add("visible");
+      switchLeftTab("nav");
+      resultDashboard.scrollIntoView({ behavior: "smooth", block: "start" });
+
+      saveExamRecordToLocalStorage({
+        submitTime: new Date().toLocaleString("zh-TW", { hour12: false }),
+        duration: elapsedStr,
+        score: finalScore,
+        correctSummary: `${correctCount}/${totalQ}`,
+        dimStats,
+        wrongList
+      });
+    }
+
+    function renderRadarChart(labels, dataValues) {
+      const ctx = document.getElementById("radarChart").getContext("2d");
+      if (radarChartInstance) {
+        radarChartInstance.destroy();
+      }
+      radarChartInstance = new Chart(ctx, {
+        type: "radar",
+        data: {
+          labels: labels,
+          datasets: [{
+            label: "各維度得分率 (%)",
+            data: dataValues,
+            backgroundColor: "rgba(56, 189, 248, 0.25)",
+            borderColor: "#38bdf8",
+            pointBackgroundColor: "#38bdf8",
+            pointBorderColor: "#ffffff",
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            r: {
+              min: 0,
+              max: 100,
+              ticks: {
+                stepSize: 20,
+                color: "#94a3b8",
+                backdropColor: "transparent"
+              },
+              grid: {
+                color: "rgba(148, 163, 184, 0.22)"
+              },
+              angleLines: {
+                color: "rgba(148, 163, 184, 0.22)"
+              },
+              pointLabels: {
+                color: "#f1f5f9",
+                font: { size: 13, weight: "bold" }
+              }
+            }
+          },
+          plugins: {
+            legend: {
+              labels: { color: "#f1f5f9" }
+            }
+          }
+        }
+      });
+    }
+
+    submitBtn.addEventListener("click", () => {
+      const answered = Object.values(userAnswers).filter(v => String(v).trim() !== "").length;
+      if (answered < currentQuestions.length) {
+        const ok = confirm(`您目前完成 ${answered} / ${currentQuestions.length} 題，尚有未作答題目，確定要現在交卷嗎？`);
+        if (!ok) return;
+      }
+      submitExam();
+    });
+
+    shuffleBtn.addEventListener("click", () => {
+      if (confirm("確定要重新測驗並隨機洗牌克漏字題組順序嗎？")) {
+        initExam(true);
+      }
+    });
+
+    // =========================================================================
+    // 錯題篩選器與一鍵複製 / 匯出筆記
+    // =========================================================================
+    const filterAllBtn = document.getElementById("filterAllBtn");
+    const filterWrongBtn = document.getElementById("filterWrongBtn");
+
+    filterAllBtn.addEventListener("click", () => {
+      filterAllBtn.className = "btn btn-primary";
+      filterWrongBtn.className = "btn btn-secondary";
+      document.querySelectorAll(".question-card").forEach(c => c.classList.remove("hidden-by-filter"));
+    });
+
+    filterWrongBtn.addEventListener("click", () => {
+      filterWrongBtn.className = "btn btn-primary";
+      filterAllBtn.className = "btn btn-secondary";
+      document.querySelectorAll(".question-card").forEach(c => {
+        if (c.dataset.isCorrect === "true") {
+          c.classList.add("hidden-by-filter");
+        } else {
+          c.classList.remove("hidden-by-filter");
+        }
+      });
+    });
+
+    function buildWrongNotesMarkdown() {
+      const wrongCards = currentQuestions.filter((q) => {
+        const card = document.getElementById(`q-card-${q.displayNum}`);
+        return card && card.dataset.isCorrect === "false";
+      });
+
+      if (wrongCards.length === 0) {
+        return "# 🎉 國中英語 Lesson 5 克漏字填充測驗全對！無錯題紀錄。";
+      }
+
+      let md = `# 📘 國中英語 Lesson 5 克漏字填充錯題複習筆記\n`;
+      md += `- **測驗時間**：${new Date().toLocaleString("zh-TW")}\n`;
+      md += `- **錯題總數**：${wrongCards.length} 題\n\n---\n\n`;
+
+      wrongCards.forEach((q) => {
+        const uAns = normalizeAnswer(userAnswers[q.displayNum]) || "（未作答）";
+        md += `### 第 ${q.displayNum} 題【${q.category}】（出處：${q.sourcePage}）\n`;
+        md += `- **語境原句**：${q.contextSentence}\n`;
+        md += `- **中文翻譯**：${q.translation}\n`;
+        md += `- **你的作答**：\`${uAns}\` ｜ **正確答案**：\`${q.displayAnswer}\`\n`;
+        md += `- **核心考點**：${q.coreExplanation}\n`;
+        md += `- **文法結構**：${q.grammarAnalysis}\n`;
+        md += `- **易錯剖析**：${q.distractorAnalysis}\n`;
+        md += `- **音標連讀**：${q.phonetics}\n\n`;
+      });
+
+      return md;
+    }
+
+    document.getElementById("copyMarkdownBtn").addEventListener("click", async () => {
+      const md = buildWrongNotesMarkdown();
+      try {
+        await navigator.clipboard.writeText(md);
+        alert("✅ 錯題筆記（Markdown 格式）已成功複製到剪貼簿，可直接貼入 Notion！");
+      } catch (err) {
+        alert("複製失敗，請手動選取或使用 Word 下載功能。");
+      }
+    });
+
+    document.getElementById("downloadDocBtn").addEventListener("click", () => {
+      const md = buildWrongNotesMarkdown();
+      const htmlContent = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+        <head><meta charset='utf-8'><title>Lesson 5 克漏字錯題複習筆記</title></head>
+        <body style="font-family: 'Microsoft JhengHei', sans-serif; line-height: 1.6;">
+          <pre style="white-space: pre-wrap; font-family: 'Microsoft JhengHei', sans-serif;">${md}</pre>
+        </body></html>
+      `;
+      const blob = new Blob([htmlContent], { type: "application/msword;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "國中英語_Lesson5_克漏字填充錯題筆記.doc";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // =========================================================================
+    // 家長隱藏入口（連點標題 5 下 或 Ctrl + Shift + P，密碼 1234）
+    // =========================================================================
+    function saveExamRecordToLocalStorage(record) {
+      const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      list.unshift(record);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function openParentHistoryModal() {
+      const pwd = prompt("請輸入家長管理密碼：");
+      if (pwd !== "1234") {
+        if (pwd !== null) alert("❌ 密碼錯誤！");
+        return;
+      }
+
+      const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      const body = document.getElementById("historyModalBody");
+
+      if (list.length === 0) {
+        body.innerHTML = `<p style="color:var(--text-muted); text-align:center; padding:24px;">目前尚無任何交卷歷史紀錄。</p>`;
+      } else {
+        let html = `
+          <table class="modal-table">
+            <thead>
+              <tr>
+                <th>次序</th>
+                <th>01. 交卷時間</th>
+                <th>02. 測驗耗時</th>
+                <th>03. 得分</th>
+                <th>04. 各維度正確率</th>
+                <th>05. 錯題清單</th>
+              </tr>
+            </thead>
+            <tbody>
+        `;
+        list.forEach((rec, i) => {
+          const dimText = Object.entries(rec.dimStats || {})
+            .map(([k, v]) => `${k}: ${v.correct}/${v.total}`)
+            .join("<br>");
+          const wrongText = (rec.wrongList || []).length === 0
+            ? "全對"
+            : rec.wrongList.map(w => `第${w.num}題(答:${w.userAnswer}/正:${w.correctAnswer})`).join("、");
+
+          html += `
+            <tr>
+              <td>#${list.length - i}</td>
+              <td>${rec.submitTime}</td>
+              <td>${rec.duration}</td>
+              <td><strong style="color:${rec.score >= 80 ? '#4ade80' : '#f87171'};">${rec.score} 分</strong> (${rec.correctSummary})</td>
+              <td>${dimText}</td>
+              <td>${wrongText}</td>
+            </tr>
+          `;
+        });
+        html += `</tbody></table>`;
+        body.innerHTML = html;
+      }
+
+      document.getElementById("historyModal").classList.add("open");
+    }
+
+    let titleClickCount = 0;
+    let titleClickTimer = null;
+    document.getElementById("examMainTitle").addEventListener("click", () => {
+      titleClickCount++;
+      clearTimeout(titleClickTimer);
+      if (titleClickCount >= 5) {
+        titleClickCount = 0;
+        openParentHistoryModal();
+      } else {
+        titleClickTimer = setTimeout(() => { titleClickCount = 0; }, 1500);
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey && e.shiftKey && (e.key === "P" || e.key === "p")) {
+        e.preventDefault();
+        openParentHistoryModal();
+      }
+    });
+
+    document.getElementById("closeHistoryModalBtn").addEventListener("click", () => {
+      document.getElementById("historyModal").classList.remove("open");
+    });
+
+    document.getElementById("clearHistoryBtn").addEventListener("click", () => {
+      if (confirm("確定要清空所有歷次測驗歷史紀錄嗎？")) {
+        localStorage.removeItem(STORAGE_KEY);
+        document.getElementById("historyModalBody").innerHTML = `<p style="color:var(--text-muted); text-align:center; padding:24px;">紀錄已清除。</p>`;
+      }
+    });
+
+    // =========================================================================
+    // 隱藏驗證入口（左上角 ❖ 連點 5 下開啟答案與題目總表）
+    // =========================================================================
+    let verifyClickCount = 0;
+    let verifyClickTimer = null;
+    document.getElementById("secretVerifyBtn").addEventListener("click", () => {
+      verifyClickCount++;
+      clearTimeout(verifyClickTimer);
+      if (verifyClickCount >= 5) {
+        verifyClickCount = 0;
+        openVerifyModal();
+      } else {
+        verifyClickTimer = setTimeout(() => { verifyClickCount = 0; }, 1500);
+      }
+    });
+
+    function openVerifyModal() {
+      const body = document.getElementById("verifyModalBody");
+      const dimCounts = { "字彙": 0, "文法": 0, "語意邏輯": 0, "細節理解": 0 };
+      currentQuestions.forEach(q => {
+        if (dimCounts[q.category] !== undefined) dimCounts[q.category]++;
+      });
+
+      let html = `
+        <div style="margin-bottom:14px; padding:12px; background:#0f172a; border-radius:8px; border:1px solid var(--border-color);">
+          <strong>題型與考點分布驗證（共 20 題純克漏字填充）：</strong>
+          字彙 ${dimCounts["字彙"]} 題 ｜ 文法 ${dimCounts["文法"]} 題 ｜ 語意邏輯 ${dimCounts["語意邏輯"]} 題 ｜ 細節理解 ${dimCounts["細節理解"]} 題
+        </div>
+        <table class="modal-table">
+          <thead>
+            <tr>
+              <th>題號</th>
+              <th>所屬克漏字與出處</th>
+              <th>考點維度</th>
+              <th>語境原句</th>
+              <th>標準答案</th>
+            </tr>
+          </thead>
+          <tbody>
+      `;
+
+      currentQuestions.forEach((q) => {
+        html += `
+          <tr>
+            <td>第 ${q.displayNum} 題</td>
+            <td>${q.section}<br><small style="color:#94a3b8;">${q.sourcePage}</small></td>
+            <td>${q.category}</td>
+            <td>${q.contextSentence}</td>
+            <td><strong style="color:#4ade80;">${q.displayAnswer}</strong></td>
+          </tr>
+        `;
+      });
+
+      html += `</tbody></table>`;
+      body.innerHTML = html;
+      document.getElementById("verifyModal").classList.add("open");
+    }
+
+    document.getElementById("closeVerifyModalBtn").addEventListener("click", () => {
+      document.getElementById("verifyModal").classList.remove("open");
+    });
+
+    // 啟動測驗
+    initExam(false);
+  </script>
+</body>
+</html>

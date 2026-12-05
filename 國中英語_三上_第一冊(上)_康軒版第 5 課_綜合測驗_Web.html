@@ -1,0 +1,2324 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>國中英語三上 Lesson 5 填充與句型實作測驗系統（108課綱）</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --bg-base: #0f172a;
+      --bg-panel: #1e293b;
+      --bg-card: #263349;
+      --bg-elevated: #334155;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-blue: #38bdf8;
+      --accent-blue-dark: #0284c7;
+      --accent-indigo: #818cf8;
+      --success: #22c55e;
+      --success-bg: rgba(34, 197, 94, 0.14);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --warning: #f59e0b;
+      --border: #334155;
+      --radius: 12px;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* 頂部導覽列 */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .secret-verify-trigger {
+      cursor: pointer;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      user-select: none;
+      padding: 2px 6px;
+      border-radius: 6px;
+      transition: color 0.2s;
+    }
+
+    .secret-verify-trigger:hover {
+      color: var(--accent-blue);
+    }
+
+    .quiz-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      user-select: none;
+      color: var(--text-primary);
+    }
+
+    .badge-scope {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent-blue);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-size: 0.78rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent-blue-dark);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #0369a1;
+    }
+
+    .btn-success {
+      background: #16a34a;
+      color: #fff;
+    }
+
+    .btn-success:hover {
+      background: #15803d;
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid #475569;
+    }
+
+    .btn-secondary:hover {
+      background: #475569;
+    }
+
+    .btn-warning {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .btn-warning:hover {
+      background: rgba(245, 158, 11, 0.28);
+    }
+
+    .btn.active-filter {
+      background: var(--accent-blue);
+      color: #0f172a;
+    }
+
+    /* 主雙欄佈局 */
+    .layout-container {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 20px;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 20px;
+      align-items: start;
+    }
+
+    /* 左側固定控制與文本面板 */
+    .left-panel {
+      position: sticky;
+      top: 72px;
+      max-height: calc(100vh - 90px);
+      overflow-y: auto;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .left-panel::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .left-panel::-webkit-scrollbar-thumb {
+      background: #475569;
+      border-radius: 999px;
+    }
+
+    .panel-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--bg-base);
+      padding: 5px;
+      border-radius: 10px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      padding: 8px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--bg-elevated);
+      color: var(--accent-blue);
+    }
+
+    /* 倒數計時器區塊 */
+    .timer-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .timer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .timer-display {
+      font-size: 2rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      color: var(--accent-blue);
+      letter-spacing: 0.05em;
+      margin: 4px 0 10px;
+    }
+
+    .timer-display.warning {
+      color: var(--danger);
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+
+    .timer-controls {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .timer-input {
+      width: 74px;
+      background: var(--bg-base);
+      color: var(--text-primary);
+      border: 1px solid #475569;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    /* 作答進度條 */
+    .progress-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .progress-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    .progress-count {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-base);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* 題號快速導覽面板 */
+    .nav-grid-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .nav-grid-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+    }
+
+    .nav-num-btn {
+      background: var(--bg-base);
+      color: var(--text-secondary);
+      border: 1px solid #475569;
+      border-radius: 7px;
+      padding: 7px 0;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .nav-num-btn:hover {
+      border-color: var(--accent-blue);
+      color: #fff;
+    }
+
+    .nav-num-btn.answered {
+      background: var(--accent-blue-dark);
+      color: #ffffff;
+      border-color: var(--accent-blue);
+    }
+
+    .nav-num-btn.correct {
+      background: #16a34a;
+      color: #fff;
+      border-color: #4ade80;
+    }
+
+    .nav-num-btn.wrong {
+      background: #dc2626;
+      color: #fff;
+      border-color: #f87171;
+    }
+
+    /* 閱讀文本／題組卡片區（左欄切換） */
+    .passage-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      margin-bottom: 12px;
+    }
+
+    .passage-card:hover {
+      border-color: var(--accent-blue);
+    }
+
+    .passage-card.flash-highlight {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.45);
+      background: #2c3e59;
+    }
+
+    .passage-tag {
+      display: inline-block;
+      background: rgba(129, 140, 248, 0.2);
+      color: var(--accent-indigo);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .passage-title {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: var(--text-primary);
+    }
+
+    .passage-body {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    /* 右側試題主區 */
+    .right-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* 交卷後成績與雷達圖診斷面板 */
+    .result-dashboard {
+      display: none;
+      background: var(--bg-panel);
+      border: 1px solid #475569;
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .result-dashboard.visible {
+      display: block;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .score-hero {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .score-number {
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--accent-blue);
+      line-height: 1;
+    }
+
+    .score-meta {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    .dimension-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+
+    .dim-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+
+    .dim-rate {
+      font-weight: 800;
+      color: var(--accent-blue);
+    }
+
+    .result-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .radar-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      height: 270px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 題目區塊標題 */
+    .section-divider {
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.16), transparent);
+      border-left: 4px solid var(--accent-blue);
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--text-primary);
+    }
+
+    /* 單題卡片 */
+    .question-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      scroll-margin-top: 84px;
+      transition: border-color 0.2s;
+    }
+
+    .question-card.status-correct {
+      border-color: var(--success);
+    }
+
+    .question-card.status-wrong {
+      border-color: var(--danger);
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .q-badge-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .q-num-badge {
+      background: var(--accent-blue-dark);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.15s;
+    }
+
+    .q-num-badge:hover {
+      background: var(--accent-blue);
+      color: #0f172a;
+      transform: translateY(-1px);
+    }
+
+    .q-cat-tag {
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .q-type-tag {
+      background: rgba(129, 140, 248, 0.18);
+      color: var(--accent-indigo);
+      font-size: 0.76rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .q-source-tag {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .q-stem {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+      line-height: 1.75;
+    }
+
+    .clue-pill {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 6px;
+      padding: 1px 8px;
+      font-size: 0.88rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      margin-left: 6px;
+    }
+
+    /* 填充題輸入框樣式 */
+    .fill-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .fill-input {
+      flex: 1;
+      min-width: 220px;
+      max-width: 480px;
+      background: var(--bg-base);
+      color: var(--text-primary);
+      border: 1.5px solid #475569;
+      border-radius: 9px;
+      padding: 11px 14px;
+      font-size: 1rem;
+      font-family: inherit;
+      transition: all 0.18s ease;
+    }
+
+    .fill-input:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+
+    .fill-input.input-correct {
+      border-color: var(--success) !important;
+      background: var(--success-bg) !important;
+      color: #86efac !important;
+      font-weight: 700;
+    }
+
+    .fill-input.input-wrong {
+      border-color: var(--danger) !important;
+      background: var(--danger-bg) !important;
+      color: #fca5a5 !important;
+    }
+
+    .fill-status-badge {
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 8px;
+    }
+
+    .fill-status-badge.ok {
+      background: var(--success-bg);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+
+    .fill-status-badge.err {
+      background: var(--danger-bg);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+
+    /* 逐題詳細解析區 */
+    .explanation-box {
+      display: none;
+      margin-top: 16px;
+      background: #162033;
+      border: 1px solid #334155;
+      border-left: 4px solid var(--accent-indigo);
+      border-radius: 8px;
+      padding: 16px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .explanation-box.visible {
+      display: block;
+    }
+
+    .exp-row {
+      margin-bottom: 8px;
+      line-height: 1.68;
+    }
+
+    .exp-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .exp-label {
+      color: var(--accent-blue);
+      font-weight: 700;
+    }
+
+    .phonetic-text {
+      font-family: "Lucida Sans Unicode", "Arial Unicode MS", sans-serif;
+      color: #fde68a;
+    }
+
+    /* Modal 彈窗（家長紀錄表 & 題庫驗證表） */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.85);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: var(--bg-panel);
+      border: 1px solid #475569;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 860px;
+      max-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      color: var(--accent-blue);
+    }
+
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    .data-table th,
+    .data-table td {
+      border: 1px solid #475569;
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    .data-table th {
+      background: var(--bg-base);
+      color: var(--accent-blue);
+    }
+
+    .dist-bar-wrap {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .dist-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    /* RWD 手機和平板適配 */
+    @media (max-width: 960px) {
+      .layout-container {
+        grid-template-columns: 1fr;
+      }
+
+      .left-panel {
+        position: static;
+        max-height: none;
+      }
+
+      .result-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部控制列 -->
+  <header class="topbar">
+    <div class="brand-area">
+      <span id="secretVerifyBtn" class="secret-verify-trigger" title="系統標記">❖</span>
+      <h1 id="quizMainTitle" class="quiz-title">國中英語三上 Lesson 5｜純填充實作測驗系統</h1>
+      <span class="badge-scope">範圍：第 125～130 頁 &amp; 第 139～144 頁</span>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" id="submitQuizBtn" class="btn btn-success">✔ 提交試卷</button>
+      <button type="button" id="shuffleResetBtn" class="btn btn-secondary">↻ 重新測驗（題目洗牌）</button>
+    </div>
+  </header>
+
+  <!-- 雙欄主工作區 -->
+  <div class="layout-container">
+    <!-- 左側面板 -->
+    <aside class="left-panel" id="leftPanel">
+      <div class="panel-tabs">
+        <button type="button" class="tab-btn active" id="tabNavBtn">🧭 題號導覽與計時</button>
+        <button type="button" class="tab-btn" id="tabPassageBtn">📖 範圍重點與提示</button>
+      </div>
+
+      <!-- 視圖 A：測驗說明、倒數計時器、作答進度條、題號快速導覽 -->
+      <div id="navViewContainer" style="display: flex; flex-direction: column; gap: 14px;">
+        <div class="timer-card">
+          <div class="timer-header">
+            <span>⏱ 倒數計時器（0～240 分鐘）</span>
+            <span id="timerStateText" style="color: var(--success);">計時中</span>
+          </div>
+          <div class="timer-display" id="timerDisplay">30:00</div>
+          <div class="timer-controls">
+            <div style="display: flex; align-items: center; gap: 4px; font-size: 0.82rem; color: var(--text-secondary);">
+              <span>設定</span>
+              <input type="number" id="minutesInput" class="timer-input" min="0" max="240" value="30" />
+              <span>分</span>
+            </div>
+            <div style="display: flex; gap: 5px;">
+              <button type="button" id="applyTimerBtn" class="btn btn-primary" style="padding: 5px 9px; font-size: 0.8rem;">套用</button>
+              <button type="button" id="toggleTimerBtn" class="btn btn-secondary" style="padding: 5px 9px; font-size: 0.8rem;">暫停</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 作答進度條 -->
+        <div class="progress-card">
+          <div class="progress-header">
+            <div class="progress-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+              <span>作答進度</span>
+            </div>
+            <span class="progress-count" id="progressCountText">0 / 20 題</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressBarFill"></div>
+          </div>
+        </div>
+
+        <!-- 題號快速導覽面板 -->
+        <div class="nav-grid-card">
+          <div class="nav-grid-title">
+            <span>題號快速導覽（點擊跳轉）</span>
+            <span style="font-size: 0.76rem; color: var(--accent-blue);">藍底＝已填寫</span>
+          </div>
+          <div class="nav-grid" id="navGrid"></div>
+        </div>
+
+        <div style="font-size: 0.82rem; color: var(--text-muted); background: var(--bg-base); padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border);">
+          <strong>雙向聯動與填答說明：</strong>全卷為純填充題（無選擇題），請直接於輸入框拼寫完整英文單字或文法形式；點擊右側「題號徽章」可切換檢視左側對應頁碼重點卡片。
+        </div>
+      </div>
+
+      <!-- 視圖 B：文本與題組閱讀卡片（雙向聯動目標） -->
+      <div id="passageViewContainer" style="display: none;">
+        <div class="passage-card" id="passage-unit-1" data-first-q="1">
+          <span class="passage-tag">第一部分｜第 1～8 題（p.125～p.130）</span>
+          <h4 class="passage-title">文意字彙填充（首尾字母＋詞性提示）</h4>
+          <div class="passage-body">
+            本區測驗 Lesson 5 生字大集合與字彙學 Bar（第 125～130 頁）核心單字，包含：<br />
+            foreign, lollipop, popcorn, pink, purple, natural, center, boss, dentist, married, success, mark, belong to, grown-up, leader, simple, repeat, knowledge, fail, deal with, club, school fair, fulfill, pop。
+          </div>
+        </div>
+
+        <div class="passage-card" id="passage-unit-2" data-first-q="9">
+          <span class="passage-tag">第二部分｜第 9～20 題（p.139～p.144）</span>
+          <h4 class="passage-title">文法、介系詞片語與關係子句（括號提示字）</h4>
+          <div class="passage-body">
+            1. <strong>介系詞片語後位修飾（p.139～140）</strong>：in（衣著/位置/時間）、with（飾品/特徵/附件）、without（無）、about（關於）、on / under（地點）。<br />
+            2. <strong>關係子句主格用法（p.140～142）</strong>：先行詞「人」用 who / that；「物」用 which / that；「人＋物」或句首有疑問詞 who / which 用 that；非限定用法（逗號隔開）只用 who / which；動詞單複數須與先行詞一致。
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 右側試題主區 -->
+    <main class="right-panel">
+      <!-- 交卷後成績與弱點診斷儀表板 -->
+      <section class="result-dashboard" id="resultDashboard">
+        <div class="result-grid">
+          <div>
+            <div style="font-size: 0.85rem; color: var(--accent-blue); font-weight: 700; margin-bottom: 4px;">📊 測驗診斷分析報告</div>
+            <div class="score-hero">
+              <div class="score-number" id="finalScoreText">0 分</div>
+              <div class="score-meta" id="finalSummaryText">答對 0 / 20 題｜耗時 00:00</div>
+            </div>
+
+            <div class="dimension-list" id="dimensionStatsList"></div>
+
+            <div class="result-tools">
+              <button type="button" id="filterAllBtn" class="btn btn-secondary active-filter">顯示全部題目</button>
+              <button type="button" id="filterWrongBtn" class="btn btn-warning">只看錯題</button>
+              <button type="button" id="copyMarkdownBtn" class="btn btn-primary">📋 一鍵複製錯題筆記（Markdown）</button>
+              <button type="button" id="downloadWordBtn" class="btn btn-secondary">⬇ 下載錯題複習卷（.doc）</button>
+            </div>
+          </div>
+
+          <div class="radar-box">
+            <canvas id="radarChartCanvas"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- 試題動態渲染容器 -->
+      <div id="questionsContainer" style="display: flex; flex-direction: column; gap: 16px;"></div>
+    </main>
+  </div>
+
+  <!-- 家長密碼與歷史紀錄 Modal -->
+  <div class="modal-backdrop" id="parentModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3>🔒 家長監控中心｜歷次測驗歷史紀錄表</h3>
+        <button type="button" class="modal-close" id="closeParentModal">&times;</button>
+      </div>
+      <div class="modal-body" id="parentModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 題庫分布驗證 Modal -->
+  <div class="modal-backdrop" id="verifyModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3>❖ 題庫結構與標準答案驗證總表</h3>
+        <button type="button" class="modal-close" id="closeVerifyModal">&times;</button>
+      </div>
+      <div class="modal-body" id="verifyModalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 題庫資料結構（JSON 陣列）：第 1～20 題純填充題
+    // 1～8 題：文意字彙（首尾字母＋詞性提示，範圍 p.125～p.130）
+    // 9～20 題：文法與動詞時態變化、介系詞片語、關係子句（句末括號提示，範圍 p.139～p.144）
+    // =========================================================================
+    const questionBank = [
+      // -------------------- 前 8 題：文意字彙（p.125～130） --------------------
+      {
+        id: 1,
+        section: "一、文意字彙填充（第 1～8 題｜資料來源：第 125～130 頁）",
+        subType: "文意字彙（首尾字母＋詞性）",
+        passageId: "passage-unit-1",
+        sourceRef: "康軒三上 L5 p.125 / p.126",
+        category: "字彙",
+        stem: "Joseph was very smart. He could speak five __________ languages when he was only ten years old.",
+        hintBadge: "f______n (adj.)",
+        acceptedAnswers: ["foreign"],
+        primaryAnswer: "foreign",
+        translation: "Joseph 非常聰明。他年僅十歲時就會說五種外國語言。",
+        coreExplanation: "句意為「說五種『外國的』語言」，由首字母 f、尾字母 n 及形容詞詞性 (adj.) 可知應填 foreign。",
+        grammarNote: "形容詞修飾複數名詞結構：基數 (five) + 形容詞 (foreign) + 複數名詞 (languages)。",
+        commonPitfalls: "拼字容易將 ei 誤拼為 ie（誤寫成 *foriegn），或誤寫成名詞 foreigner（外國人，p.126 相關字彙）。",
+        phonetics: "speak five foreign languages /spik faɪv ˈfɔrɪn ˈlæŋgwɪdʒɪz/（five foreign 唇齒音 /v/ 與 /f/ 相接連讀）。"
+      },
+      {
+        id: 2,
+        section: "一、文意字彙填充（第 1～8 題｜資料來源：第 125～130 頁）",
+        subType: "文意字彙（首尾字母＋詞性）",
+        passageId: "passage-unit-1",
+        sourceRef: "康軒三上 L5 p.125 / p.127",
+        category: "字彙",
+        stem: "My tooth hurts so much right now. I need to make an appointment with the __________ this afternoon.",
+        hintBadge: "d______t (n.)",
+        acceptedAnswers: ["dentist"],
+        primaryAnswer: "dentist",
+        translation: "我的牙齒現在非常痛。我今天下午需要和牙醫預約看診。",
+        coreExplanation: "由前句「牙齒很痛（tooth hurts）」及首字母 d、尾字母 t、名詞詞性 (n.) 可知應填 dentist（牙醫）。",
+        grammarNote: "可數名詞單數前加定冠詞 the：go to the dentist / an appointment with the dentist（p.127 練習原句搭配）。",
+        commonPitfalls: "注意詞尾為 -tist（d-e-n-t-i-s-t），切勿漏寫中間的 t 而誤拼成 *denist。",
+        phonetics: "appointment with the dentist /əˈpɔɪntmənt wɪð ðə ˈdɛntɪst/（dentist 重音在第一音節）。"
+      },
+      {
+        id: 3,
+        section: "一、文意字彙填充（第 1～8 題｜資料來源：第 125～130 頁）",
+        subType: "文意字彙（首尾字母＋詞性）",
+        passageId: "passage-unit-1",
+        sourceRef: "康軒三上 L5 p.125 / p.127",
+        category: "字彙",
+        stem: "There is a large oak table in the __________ of Mike's office, and everyone sits around it for meetings.",
+        hintBadge: "c______r (n.)",
+        acceptedAnswers: ["center", "centre"],
+        primaryAnswer: "center",
+        translation: "Mike 的辦公室中央有一張很大的橡木桌子，大家開會時都圍坐在桌子旁。",
+        coreExplanation: "固定片語 in the center of... 用於具體地點，指「在某個空間或區域的中央位置」，由 c______r (n.) 判定為 center。",
+        grammarNote: "介系詞片語 in the center of + 具體空間名詞；若用於抽象事件焦點則用 at the center of（p.127 表格比較）。",
+        commonPitfalls: "美式拼法為 center（課本標準拼法），切勿將字尾 -er 誤寫為 -or（*centor）。",
+        phonetics: "in the center of Mike's office /ɪn ðə ˈsɛntɚ əv maɪks ˈɔfɪs/（center of 連讀為 /ˈsɛntɚ əv/）。"
+      },
+      {
+        id: 4,
+        section: "一、文意字彙填充（第 1～8 題｜資料來源：第 125～130 頁）",
+        subType: "文意字彙（首尾字母＋詞性）",
+        passageId: "passage-unit-1",
+        sourceRef: "康軒三上 L5 p.125 / p.127",
+        category: "字彙",
+        stem: "The graduation party was a huge __________. Everyone had a wonderful time and thanked Ms. Huang.",
+        hintBadge: "s______s (n.)",
+        acceptedAnswers: ["success"],
+        primaryAnswer: "success",
+        translation: "那場畢業派對辦得非常成功。每個人都玩得很盡興並感謝黃老師。",
+        coreExplanation: "由後句「每個人都玩得很盡興」及首字母 s、尾字母 s、名詞詞性 (n.) 可知應填 success（成功）。",
+        grammarNote: "抽象名詞具體化用法：a huge success（一場巨大的成功，p.127 練習原句句型）。",
+        commonPitfalls: "注意字中有兩組雙寫字母 cc 與 ss（s-u-c-c-e-s-s），常有學生漏寫其中一個 c 或 s。",
+        phonetics: "was a huge success /wəz ə hjudʒ səkˈsɛs/（was a 連讀為 /wəz ə/，重音在第二音節 /ˈsɛs/）。"
+      },
+      {
+        id: 5,
+        section: "一、文意字彙填充（第 1～8 題｜資料來源：第 125～130 頁）",
+        subType: "文意字彙（首尾字母＋詞性）",
+        passageId: "passage-unit-1",
+        sourceRef: "康軒三上 L5 p.125 / p.128",
+        category: "字彙",
+        stem: "Don't touch those comic books on the desk. They __________ to my sister, not me.",
+        hintBadge: "b______g (v.)",
+        acceptedAnswers: ["belong"],
+        primaryAnswer: "belong",
+        translation: "別碰書桌上的那些漫畫書。它們是屬於我姊姊的，不是我的。",
+        coreExplanation: "固定片語 belong to + 人 表「屬於某人；歸某人所有」，主詞 They 為複數且為現在事實，故填原形動詞 belong。",
+        grammarNote: "belong to 為狀態動詞片語，主詞 They（複數）搭配現在式原形動詞 belong。",
+        commonPitfalls: "誤加三單 -s（*belongs）或誤用被動語態（belong 無被動用法）。",
+        phonetics: "They belong to my sister /ðeɪ bəˈlɔŋ tə maɪ ˈsɪstɚ/（belong 重音在第二音節）。"
+      },
+      {
+        id: 6,
+        section: "一、文意字彙填充（第 1～8 題｜資料來源：第 125～130 頁）",
+        subType: "文意字彙（首尾字母＋詞性）",
+        passageId: "passage-unit-1",
+        sourceRef: "康軒三上 L5 p.125 / p.129",
+        category: "字彙",
+        stem: "I didn't quite get your point. Could you please __________ your question one more time?",
+        hintBadge: "r______t (v.)",
+        acceptedAnswers: ["repeat"],
+        primaryAnswer: "repeat",
+        translation: "我不太明白你的重點。你可以再重複一次你的問題嗎？",
+        coreExplanation: "前句指出「沒聽懂重點（didn't quite get your point）」，且助動詞 Could 後接原形動詞，由 r______t (v.) 可知填 repeat。",
+        grammarNote: "客氣請求問句：Could you please + 原形動詞 (repeat) + 受詞?",
+        commonPitfalls: "不可受前句過去式 didn't 干擾而誤填過去式 repeated，助動詞 Could 後方必須接原形動詞。",
+        phonetics: "repeat your question /rɪˈpit jʊr ˈkwɛstʃən/（repeat 詞尾 /t/ 與 your 產生同化連讀）。"
+      },
+      {
+        id: 7,
+        section: "一、文意字彙填充（第 1～8 題｜資料來源：第 125～130 頁）",
+        subType: "文意字彙（首尾字母＋詞性）",
+        passageId: "passage-unit-1",
+        sourceRef: "康軒三上 L5 p.125 / p.129",
+        category: "字彙",
+        stem: "Sharon gets all her __________ about coffee beans from reading books and watching videos.",
+        hintBadge: "k______e (n.)",
+        acceptedAnswers: ["knowledge"],
+        primaryAnswer: "knowledge",
+        translation: "Sharon 對咖啡豆的所有知識都是透過閱讀書籍和觀看影片獲得的。",
+        coreExplanation: "由「透過閱讀書籍與看影片獲得關於咖啡豆的『知識』」及 k______e (n.) 可知應填不可數名詞 knowledge。",
+        grammarNote: "get / gain / acquire knowledge about + 領域名詞（p.129 用法說明）；knowledge 為不可數名詞，無複數形。",
+        commonPitfalls: "字首 kn- 的 k 不發音，且字尾為 -ledge（k-n-o-w-l-e-d-g-e），常有學生漏寫 d 而拼成 *knowlege。",
+        phonetics: "all her knowledge about coffee /ɔl hɚ ˈnɑlɪdʒ əˈbaʊt ˈkɔfɪ/（knowledge about 連讀為 /ˈnɑlɪdʒ əˈbaʊt/）。"
+      },
+      {
+        id: 8,
+        section: "一、文意字彙填充（第 1～8 題｜資料來源：第 125～130 頁）",
+        subType: "文意字彙（首尾字母＋詞性）",
+        passageId: "passage-unit-1",
+        sourceRef: "康軒三上 L5 p.125 / p.130",
+        category: "字彙",
+        stem: "Jennifer is working very hard to __________ her dream of becoming a professional dancer.",
+        hintBadge: "f______l (v.)",
+        acceptedAnswers: ["fulfill", "fulfil"],
+        primaryAnswer: "fulfill",
+        translation: "Jennifer 正在非常努力地實踐她成為專業舞者的夢想。",
+        coreExplanation: "本課核心搭配 fulfill a goal / dream 表「實踐目標／夢想」，不定詞 to 後接原形動詞 fulfill。",
+        grammarNote: "不定詞表目的：work hard + to + 原形動詞 (fulfill) + 受詞 (her dream)。",
+        commonPitfalls: "美式拼法第一音節為單寫 l（ful-），字尾為雙寫 l（-fill），常有學生誤寫成 *fullfill。",
+        phonetics: "to fulfill her dream /tə fʊlˈfɪl hɚ drim/（fulfill 重音在第二音節 /ˈfɪl/）。"
+      },
+
+      // -------------------- 後 12 題：文法、介系詞片語與關係子句（p.139～144） --------------------
+      {
+        id: 9,
+        section: "二、文法與動詞時態變化（介系詞片語、關係子句｜第 9～20 題｜資料來源：第 139～144 頁）",
+        subType: "文法：介系詞片語作後位修飾",
+        passageId: "passage-unit-2",
+        sourceRef: "康軒三上 L5 p.139 / p.144",
+        category: "文法",
+        stem: "The girl __________ a pink dress over there is my younger sister. (介系詞)",
+        hintBadge: "介系詞（表穿著衣物）",
+        acceptedAnswers: ["in"],
+        primaryAnswer: "in",
+        translation: "那邊那個穿著粉紅色洋裝的女孩是我妹妹。",
+        coreExplanation: "介系詞片語作後位修飾時，「in + 衣著／顏色」表「穿著……衣服的」（p.139 表格用法）。",
+        grammarNote: "主詞 (The girl) + 介系詞片語後位修飾 (in a pink dress) + 單數動詞 (is) + 主詞補語。",
+        commonPitfalls: "不可誤填 with（with 後接飾品、特徵或附件，不接洋裝、長褲等衣物）；亦不可填動詞 wears（句中已有動詞 is）。",
+        phonetics: "The girl in a pink dress /ðə gɝl ɪn ə pɪŋk drɛs/（girl in a 連讀為 /gɝl ɪn ə/）。"
+      },
+      {
+        id: 10,
+        section: "二、文法與動詞時態變化（介系詞片語、關係子句｜第 9～20 題｜資料來源：第 139～144 頁）",
+        subType: "文法：介系詞片語作後位修飾",
+        passageId: "passage-unit-2",
+        sourceRef: "康軒三上 L5 p.139 / p.144",
+        category: "文法",
+        stem: "I don't know the tall boy __________ big blue eyes and a bright smile. (介系詞)",
+        hintBadge: "介系詞（表身體特徵）",
+        acceptedAnswers: ["with"],
+        primaryAnswer: "with",
+        translation: "我不認識那個有著藍色大眼睛和燦爛笑容的高個子男孩。",
+        coreExplanation: "介系詞片語作後位修飾時，「with + 飾品／身體特徵／附件」表「有著……特徵的」（p.139 表格用法）。",
+        grammarNote: "受詞 (the tall boy) + 介系詞片語後位修飾 (with big blue eyes and a bright smile)。",
+        commonPitfalls: "學生常受中文「有」字影響而誤填動詞 has，但前面已有主要動詞 don't know，必須用介系詞 with。",
+        phonetics: "boy with big blue eyes /bɔɪ wɪð bɪg blu aɪz/（blue eyes 連讀為 /blu aɪz/）。"
+      },
+      {
+        id: 11,
+        section: "二、文法與動詞時態變化（介系詞片語、關係子句｜第 9～20 題｜資料來源：第 139～144 頁）",
+        subType: "文法：介系詞片語作後位修飾",
+        passageId: "passage-unit-2",
+        sourceRef: "康軒三上 L5 p.139 / p.140 / p.144",
+        category: "文法",
+        stem: "Hugo seldom reads books __________ science because he thinks they are too difficult. (介系詞)",
+        hintBadge: "介系詞（表書籍內容）",
+        acceptedAnswers: ["about"],
+        primaryAnswer: "about",
+        translation: "Hugo 很少閱讀關於自然科學的書，因為他覺得那些書太難了。",
+        coreExplanation: "介系詞片語作後位修飾時，「about + 內容」表「關於……的」（p.140、p.144 重點整理原句）。",
+        grammarNote: "受詞 (books) + 介系詞片語後位修飾 (about science)。",
+        commonPitfalls: "誤填 of 或 for，表達書籍、電影、故事的主題內容時，應使用介系詞 about。",
+        phonetics: "books about science /bʊks əˈbaʊt ˈsaɪəns/（books about 連讀為 /bʊks əˈbaʊt/）。"
+      },
+      {
+        id: 12,
+        section: "二、文法與動詞時態變化（介系詞片語、關係子句｜第 9～20 題｜資料來源：第 139～144 頁）",
+        subType: "文法：關係代名詞（先行詞為人）",
+        passageId: "passage-unit-2",
+        sourceRef: "康軒三上 L5 p.140 / p.144",
+        category: "文法",
+        stem: "Ben really likes the girl __________ sings the best in his music class. (關係代名詞)",
+        hintBadge: "關係代名詞（先行詞為人）",
+        acceptedAnswers: ["who", "that", "who / that", "who/that"],
+        primaryAnswer: "who / that",
+        translation: "Ben 真的很喜歡在他音樂課上唱歌最好聽的那個女孩。",
+        coreExplanation: "先行詞 the girl 為「人」，且關係代名詞在關係子句中當主詞，故可使用 who 或 that（p.144 重點整理原句）。",
+        grammarNote: "主要子句受詞 (the girl，人) + 關代主格 (who / that) + 單數動詞 (sings)。",
+        commonPitfalls: "先行詞為「人」時不可誤用 which，且主格關代不可省略。",
+        phonetics: "the girl who sings the best /ðə gɝl hu sɪŋz ðə bɛst/（sings the 詞尾 /z/ 清晰發音）。"
+      },
+      {
+        id: 13,
+        section: "二、文法與動詞時態變化（介系詞片語、關係子句｜第 9～20 題｜資料來源：第 139～144 頁）",
+        subType: "文法：關係代名詞（先行詞為物）",
+        passageId: "passage-unit-2",
+        sourceRef: "康軒三上 L5 p.140 / p.141",
+        category: "文法",
+        stem: "We have decided to buy the washing machine __________ is really quiet. (關係代名詞)",
+        hintBadge: "關係代名詞（先行詞為物）",
+        acceptedAnswers: ["which", "that", "which / that", "which/that"],
+        primaryAnswer: "which / that",
+        translation: "我們已經決定要買那台運轉起來非常安靜的洗衣機。",
+        coreExplanation: "先行詞 the washing machine 為「物」，且關係代名詞在子句中作主詞，故應填 which 或 that（p.141 練習原句）。",
+        grammarNote: "主要子句受詞 (the washing machine，物) + 關代主格 (which / that) + 單數動詞 (is)。",
+        commonPitfalls: "先行詞為事物時不可誤用 who，且因關代當主詞，不可留白省略。",
+        phonetics: "the washing machine which is really quiet /ðə ˈwɑʃɪŋ məˈʃin wɪtʃ ɪz ˈrɪəlɪ ˈkwaɪət/（which is 連讀為 /wɪtʃ ɪz/）。"
+      },
+      {
+        id: 14,
+        section: "二、文法與動詞時態變化（介系詞片語、關係子句｜第 9～20 題｜資料來源：第 139～144 頁）",
+        subType: "文法：關係代名詞（先行詞為人＋物）",
+        passageId: "passage-unit-2",
+        sourceRef: "康軒三上 L5 p.141 / p.144",
+        category: "文法",
+        stem: "The boy and his cat __________ are sitting in the room look very bored. (關係代名詞)",
+        hintBadge: "關係代名詞（先行詞：人＋物）",
+        acceptedAnswers: ["that"],
+        primaryAnswer: "that",
+        translation: "正坐在房間裡的那個男孩和他的貓看起來非常無聊。",
+        coreExplanation: "先行詞為 The boy and his cat，同時包含「人＋動物（物）」，此時關係代名詞僅能使用 that（p.144 重點整理原句）。",
+        grammarNote: "先行詞（人＋物）+ 關代 that（不可用 who 或 which）+ 複數動詞 (are sitting)。",
+        commonPitfalls: "若只看距離最近的 his cat 而誤填 which，或只看 The boy 而誤填 who，皆為常見扣分陷阱。",
+        phonetics: "The boy and his cat that are sitting /ðə bɔɪ ən hɪz kæt ðæt ɑr ˈsɪtɪŋ/（that are 連讀為 /ðæt ɑr/）。"
+      },
+      {
+        id: 15,
+        section: "二、文法與動詞時態變化（介系詞片語、關係子句｜第 9～20 題｜資料來源：第 139～144 頁）",
+        subType: "文法：關係代名詞（句首有疑問詞 who）",
+        passageId: "passage-unit-2",
+        sourceRef: "康軒三上 L5 p.141",
+        category: "文法",
+        stem: "Who is the boy __________ is waiting outside the classroom right now? (關係代名詞)",
+        hintBadge: "關係代名詞（句首有疑問詞）",
+        acceptedAnswers: ["that"],
+        primaryAnswer: "that",
+        translation: "現在正在教室外面等待的那個男孩是誰？",
+        coreExplanation: "疑問詞 Who 已出現在句首時，為避免重複使用 who，修飾人的關係代名詞通常固定用 that（p.141 規則 (4) 原句）。",
+        grammarNote: "疑問詞 Who + be + 先行詞 (the boy) + 關代 that + V...?",
+        commonPitfalls: "學生常因先行詞是 the boy（人）而習慣性填入 who，忽略了句首已經出現疑問詞 Who。",
+        phonetics: "Who is the boy that is waiting /hu ɪz ðə bɔɪ ðæt ɪz ˈwetɪŋ/（that is 連讀為 /ðæt ɪz/）。"
+      },
+      {
+        id: 16,
+        section: "二、文法與動詞時態變化（介系詞片語、關係子句｜第 9～20 題｜資料來源：第 139～144 頁）",
+        subType: "文法：關係子句主謂一致",
+        passageId: "passage-unit-2",
+        sourceRef: "康軒三上 L5 p.141",
+        category: "文法",
+        stem: "Shelly is always nice to the boys who __________ next to her now. (live)",
+        hintBadge: "提示字：(live)",
+        acceptedAnswers: ["live"],
+        primaryAnswer: "live",
+        translation: "Shelly 對現在住在她隔壁的那些男孩總是很友善。",
+        coreExplanation: "關係子句中的動詞單複數須根據先行詞決定。本句先行詞為複數名詞 the boys，且時間副詞為 now（現在式），故填複數動詞 live（p.141 練習原句）。",
+        grammarNote: "複數先行詞 (the boys) + who + 現在式複數動詞 (live)。",
+        commonPitfalls: "誤受前面主要子句單數主詞 Shelly 干擾而誤加 s 寫成 *lives。",
+        phonetics: "the boys who live next to her /ðə bɔɪz hu lɪv nɛkst tə hɚ/（next to 連讀為 /nɛkst tə/）。"
+      },
+      {
+        id: 17,
+        section: "二、文法與動詞時態變化（介系詞片語、關係子句｜第 9～20 題｜資料來源：第 139～144 頁）",
+        subType: "文法：關係子句主謂一致",
+        passageId: "passage-unit-2",
+        sourceRef: "康軒三上 L5 p.141",
+        category: "文法",
+        stem: "The kids are scared of the movie which __________ many scary monsters in it. (have)",
+        hintBadge: "提示字：(have)",
+        acceptedAnswers: ["has"],
+        primaryAnswer: "has",
+        translation: "孩子們很害怕那部裡面有很多可怕怪獸的電影。",
+        coreExplanation: "先行詞 the movie 為第三人稱單數名詞，且主要子句為現在式（are），故關係子句動詞 have 須改為單數形式 has（p.141 練習原句）。",
+        grammarNote: "單數先行詞 (the movie) + which + 現在式單數動詞 (has)。",
+        commonPitfalls: "誤受主要子句複數主詞 The kids 或後面複數受詞 monsters 干擾而誤填原形 have。",
+        phonetics: "the movie which has many monsters /ðə ˈmuvɪ wɪtʃ hæz ˈmɛnɪ ˈmɑnstɚz/（which has 連讀為 /wɪtʃ hæz/）。"
+      },
+      {
+        id: 18,
+        section: "二、文法與動詞時態變化（介系詞片語、關係子句｜第 9～20 題｜資料來源：第 139～144 頁）",
+        subType: "文法：主要子句動詞單複數",
+        passageId: "passage-unit-2",
+        sourceRef: "康軒三上 L5 p.142",
+        category: "文法",
+        stem: "The house which has four bedrooms __________ much cheaper than the one near the park. (be)",
+        hintBadge: "提示字：(be)",
+        acceptedAnswers: ["is"],
+        primaryAnswer: "is",
+        translation: "那棟有四間臥室的房子比公園附近的那棟便宜多了。",
+        coreExplanation: "主要子句的主詞為單數名詞 The house，中間的關係子句（which has four bedrooms）修飾主詞，因此主要動詞 be 須與單數主詞 The house 一致，填 is（p.142 練習原句）。",
+        grammarNote: "單數主詞 (The house) + 關係子句 + 單數主要動詞 (is) + 比較級形容詞。",
+        commonPitfalls: "常因空格緊鄰複數名詞 bedrooms 而產生視覺干擾，誤填複數動詞 are。",
+        phonetics: "four bedrooms is much cheaper /fɔr ˈbɛdˌrumz ɪz mʌtʃ ˈtʃipɚ/（bedrooms is 連讀為 /ˈbɛdˌrumz ɪz/）。"
+      },
+      {
+        id: 19,
+        section: "二、文法與動詞時態變化（介系詞片語、關係子句｜第 9～20 題｜資料來源：第 139～144 頁）",
+        subType: "文法：關係子句時態與主謂一致",
+        passageId: "passage-unit-2",
+        sourceRef: "康軒三上 L5 p.142",
+        category: "文法",
+        stem: "The boy who __________ for the running race every day will surely win the game. (practice)",
+        hintBadge: "提示字：(practice)",
+        acceptedAnswers: ["practices"],
+        primaryAnswer: "practices",
+        translation: "那個每天為賽跑練習的男孩一定會贏得比賽。",
+        coreExplanation: "關係子句中有時間副詞 every day，表示現在習慣性動作，且先行詞 The boy 為第三人稱單數，故動詞 practice 須加 s 成為 practices（p.142 練習原句）。",
+        grammarNote: "單數先行詞 (The boy) + who + 現在簡單式單數動詞 (practices) + every day。",
+        commonPitfalls: "誤受主要子句未來式 will win 干擾而寫成 *will practice，或忘記三單變化而寫成原形 practice。",
+        phonetics: "The boy who practices for the race /ðə bɔɪ hu ˈpræktɪsɪz fər ðə res/（practices 字尾 -es 讀作 /ɪz/）。"
+      },
+      {
+        id: 20,
+        section: "二、文法與動詞時態變化（介系詞片語、關係子句｜第 9～20 題｜資料來源：第 139～144 頁）",
+        subType: "文法：關係子句的非限定用法",
+        passageId: "passage-unit-2",
+        sourceRef: "康軒三上 L5 p.142",
+        category: "文法",
+        stem: "Lisa, __________ is a mother of three, seldom has her own free time. (關係代名詞)",
+        hintBadge: "關係代名詞（逗號非限定用法）",
+        acceptedAnswers: ["who"],
+        primaryAnswer: "who",
+        translation: "Lisa，一位三個孩子的母親，很少有自己的空閒時間。",
+        coreExplanation: "先行詞 Lisa 為特定人名，前後有逗號隔開，屬於「關係子句的非限定用法（補述用法）」，此時不可用 that，先行詞為人僅能填 who（p.142 例句 (1) 原句）。",
+        grammarNote: "專有名詞（人）+ , + who（非限定用法，嚴禁用 that）+ V..., + 主要動詞。",
+        commonPitfalls: "在逗號後的補述用法中誤填 that（*Lisa, that is... 為嚴重文法錯誤）。",
+        phonetics: "Lisa, who is a mother of three /ˈlisə hu ɪz ə ˈmʌðɚ əv θri/（who is a 連讀為 /hu ɪz ə/）。"
+      },
+      {
+        id: 21,
+        section: "三、合併句子實作填充（第 21～25 題｜資料來源：第 139～144 頁）",
+        subType: "合併句子（介系詞片語後位修飾）",
+        passageId: "passage-unit-2",
+        sourceRef: "康軒三上 L5 p.139 / p.143",
+        category: "文法",
+        stem: "The woman looks like a movie star. + The woman is wearing a white dress. → The woman __________ a white dress looks like a movie star. (用介系詞片語合併句子)",
+        hintBadge: "介系詞片語：in + 衣著",
+        acceptedAnswers: ["in"],
+        primaryAnswer: "in",
+        translation: "那個穿著白色洋裝的女人看起來像一位電影明星。",
+        coreExplanation: "兩句皆指「穿著白色洋裝的女人」，用介系詞片語作後位修飾時，「in + 衣著」表「穿著……衣服的」，直接置於被修飾名詞 The woman 之後（p.143 依提示作答第 1 題改寫型）。",
+        grammarNote: "主詞 (The woman) + 後位修飾介系詞片語 (in a white dress) + 動詞片語 (looks like a movie star)。",
+        commonPitfalls: "合併為介系詞片語後位修飾時不可保留動詞 is wearing，亦不可誤用 with 搭配洋裝。",
+        phonetics: "The woman in a white dress /ðə ˈwʊmən ɪn ə waɪt drɛs/（woman in a 連讀為 /ˈwʊmən ɪn ə/）。"
+      },
+      {
+        id: 22,
+        section: "三、合併句子實作填充（第 21～25 題｜資料來源：第 139～144 頁）",
+        subType: "合併句子（介系詞片語後位修飾）",
+        passageId: "passage-unit-2",
+        sourceRef: "康軒三上 L5 p.140 / p.143",
+        category: "文法",
+        stem: "The song means a lot to me. + The song is about animals. → The song __________ animals means a lot to me. (用介系詞片語合併句子)",
+        hintBadge: "介系詞片語：about + 內容",
+        acceptedAnswers: ["about"],
+        primaryAnswer: "about",
+        translation: "那首關於動物的歌對我來說意義重大。",
+        coreExplanation: "第二句說明歌曲的主題內容，用介系詞片語作後位修飾時，「about + 內容」表「關於……的」，直接接在 The song 後方（p.143 依提示作答第 2 題改寫型）。",
+        grammarNote: "主詞 (The song) + 後位修飾介系詞片語 (about animals) + 主要動詞 (means)。",
+        commonPitfalls: "勿保留 be 動詞 is，也勿誤用 on（on 多指學術專題或特定報導，本課文法重點為 about 表內容）。",
+        phonetics: "The song about animals /ðə sɔŋ əˈbaʊt ˈænəməlz/（song about 連讀為 /sɔŋ əˈbaʊt/）。"
+      },
+      {
+        id: 23,
+        section: "三、合併句子實作填充（第 21～25 題｜資料來源：第 139～144 頁）",
+        subType: "合併句子（關係子句修飾受詞）",
+        passageId: "passage-unit-2",
+        sourceRef: "康軒三上 L5 p.140 / p.141 / p.143",
+        category: "文法",
+        stem: "This is the store. + The store only sells natural popcorn. → This is the store __________ only sells natural popcorn. (用第二句當關係子句合併句子)",
+        hintBadge: "關係代名詞（先行詞為物）",
+        acceptedAnswers: ["which", "that", "which / that", "which/that"],
+        primaryAnswer: "which / that",
+        translation: "這就是那家只賣天然爆米花的商店。",
+        coreExplanation: "關係子句修飾主要子句受詞 the store（物），且關代在子句中作主詞，故用 which 或 that（p.143 依提示作答第 4 題改寫型）。",
+        grammarNote: "主要子句（主詞＋動詞＋受詞 the store）+ 關代主格 (which / that) + 單數動詞 (only sells)。",
+        commonPitfalls: "先行詞為商店（物），不可誤用 who；且關代作主詞不可省略。",
+        phonetics: "the store which only sells /ðə stɔr wɪtʃ ˈoʊnlɪ sɛlz/（which only 連讀為 /wɪtʃ ˈoʊnlɪ/）。"
+      },
+      {
+        id: 24,
+        section: "三、合併句子實作填充（第 21～25 題｜資料來源：第 139～144 頁）",
+        subType: "合併句子（關係子句修飾主詞）",
+        passageId: "passage-unit-2",
+        sourceRef: "康軒三上 L5 p.141 / p.142 / p.143",
+        category: "文法",
+        stem: "The engineer is Nick. + The engineer fixed the old machine. → The engineer __________ fixed the old machine is Nick. (用第二句當關係子句合併句子)",
+        hintBadge: "關係代名詞（先行詞為人）",
+        acceptedAnswers: ["who", "that", "who / that", "who/that"],
+        primaryAnswer: "who / that",
+        translation: "修理那台舊機器的工程師就是 Nick。",
+        coreExplanation: "關係子句修飾主要子句主詞 The engineer（人），置於主詞與主要動詞 is 之間，關代當主詞用 who 或 that（p.143 依提示作答第 5 題改寫型）。",
+        grammarNote: "主詞 (The engineer) + 關係子句 (who / that fixed the old machine) + 主要動詞 (is) + 補語 (Nick)。",
+        commonPitfalls: "勿將關係子句放在句尾變成 *The engineer is Nick who fixed...，否則會誤解為 Nick 修理機器而非指涉該位工程師。",
+        phonetics: "The engineer who fixed the old machine /ðə ˌɛndʒəˈnɪr hu fɪkst ðə oʊld məˈʃin/（fixed the 詞尾 /t/ 輕化）。"
+      },
+      {
+        id: 25,
+        section: "三、合併句子實作填充（第 21～25 題｜資料來源：第 139～144 頁）",
+        subType: "合併句子（關係子句：人＋物）",
+        passageId: "passage-unit-2",
+        sourceRef: "康軒三上 L5 p.141 / p.147",
+        category: "文法",
+        stem: "The man and his dog look happy. + The man and his dog are playing with a ball. → The man and his dog __________ are playing with a ball look happy. (用第二句當關係子句合併句子)",
+        hintBadge: "關係代名詞（先行詞：人＋物）",
+        acceptedAnswers: ["that"],
+        primaryAnswer: "that",
+        translation: "正在玩球的那個男人和他的狗看起來很開心。",
+        coreExplanation: "先行詞為 The man and his dog（人＋動物/物），關係代名詞僅能使用 that，不可用 who 或 which（p.147 依提示作答第 2 題改寫型）。",
+        grammarNote: "先行詞（人＋物）+ 關代 that + 複數動詞 (are playing) + 主要複數動詞 (look)。",
+        commonPitfalls: "誤用 who 或 which，未能掌握「人＋物作先行詞必用 that」的課本規則。",
+        phonetics: "The man and his dog that are playing /ðə mæn ən hɪz dɔg ðæt ɑr ˈpleɪɪŋ/（that are 連讀為 /ðæt ɑr/）。"
+      },
+
+      // -------------------- 中翻英實作填充（第 26～35 題｜p.139～144） --------------------
+      {
+        id: 26,
+        section: "四、整句式中翻英（第 26～35 題｜資料來源：第 139～144 頁）",
+        subType: "整句中翻英（單句：介系詞片語後位修飾）",
+        passageId: "passage-unit-2",
+        sourceRef: "康軒三上 L5 p.139 / p.144 / p.147",
+        category: "文法",
+        stem: "請將下列中文翻譯成完整英文句子：那個穿著粉紅色洋裝的女人是我的老闆。（提示：... in ...）",
+        hintBadge: "整句翻譯｜單句結構（介系詞片語後位修飾）",
+        acceptedAnswers: [
+          "The woman in a pink dress is my boss.",
+          "The woman in the pink dress is my boss."
+        ],
+        primaryAnswer: "The woman in a pink dress is my boss.",
+        translation: "那個穿著粉紅色洋裝的女人是我的老闆。",
+        coreExplanation: "本題為單句結構，融入核心單字 pink（粉紅色的）、boss（老闆）以及介系詞片語後位修飾「in + 衣著」（p.139 表格用法與 p.147 翻譯【B】第 1 題）。",
+        grammarNote: "主詞 (The woman) + 介系詞片語後位修飾 (in a pink dress) + 單數 be 動詞 (is) + 主詞補語 (my boss)。",
+        commonPitfalls: "不可寫成 *The woman wears a pink dress is my boss（缺少連接詞或關代導致雙動詞錯誤）；可數名詞 dress 前須加冠詞 a 或 the。",
+        phonetics: "The woman in a pink dress is my boss. /ðə ˈwʊmən ɪn ə pɪŋk drɛs ɪz maɪ bɔs/（woman in a 連讀為 /ˈwʊmən ɪn ə/，dress is 連讀為 /drɛs ɪz/）。"
+      },
+      {
+        id: 27,
+        section: "四、整句式中翻英（第 26～35 題｜資料來源：第 139～144 頁）",
+        subType: "整句中翻英（單句：介系詞片語後位修飾）",
+        passageId: "passage-unit-2",
+        sourceRef: "康軒三上 L5 p.139 / p.144",
+        category: "文法",
+        stem: "請將下列中文翻譯成完整英文句子：那隻有著短尾巴的狗很可愛。",
+        hintBadge: "整句翻譯｜單句結構（介系詞片語：with + 特徵）",
+        acceptedAnswers: [
+          "The dog with a short tail is lovely.",
+          "The dog with a short tail is cute.",
+          "The dog with a short tail is very cute.",
+          "The dog with a short tail is very lovely."
+        ],
+        primaryAnswer: "The dog with a short tail is lovely.",
+        translation: "那隻有著短尾巴的狗很可愛。",
+        coreExplanation: "本題為單句結構，測驗介系詞片語作後位修飾「with + 特徵／附件」的用法，直接修飾主詞 The dog（p.144 重點整理例句）。",
+        grammarNote: "主詞 (The dog) + 介系詞片語後位修飾 (with a short tail) + 單數動詞 (is) + 形容詞補語 (lovely / cute)。",
+        commonPitfalls: "學生常受中文「有」字影響而誤寫成動詞 has（*The dog has a short tail is lovely），造成句子結構錯誤。",
+        phonetics: "The dog with a short tail is lovely. /ðə dɔg wɪð ə ʃɔrt tel ɪz ˈlʌvlɪ/（with a 連讀為 /wɪð ə/，tail is 連讀為 /tel ɪz/）。"
+      },
+      {
+        id: 28,
+        section: "四、整句式中翻英（第 26～35 題｜資料來源：第 139～144 頁）",
+        subType: "整句中翻英（單句：核心片語 belong to）",
+        passageId: "passage-unit-2",
+        sourceRef: "康軒三上 L5 p.128 / p.144 / p.147",
+        category: "語意邏輯",
+        stem: "請將下列中文翻譯成完整英文句子：那些動物從不屬於這間動物園。",
+        hintBadge: "整句翻譯｜單句結構（片語：belong to）",
+        acceptedAnswers: [
+          "Those animals never belong to the zoo.",
+          "Those animals never belong to this zoo."
+        ],
+        primaryAnswer: "Those animals never belong to the zoo.",
+        translation: "那些動物從不屬於這間動物園。",
+        coreExplanation: "融入核心片語 belong to（屬於），主詞 Those animals 為複數名詞，搭配頻率副詞 never 表一般事實，動詞用原形 belong（p.147 翻譯【A】第 2 題改寫）。",
+        grammarNote: "複數主詞 (Those animals) + 頻率副詞 (never) + belong to + 受詞 (the zoo)。",
+        commonPitfalls: "belong to 不可使用被動語態（*are never belonged to），且主詞為複數不可加三單 -s。",
+        phonetics: "Those animals never belong to the zoo. /ðoʊz ˈænəməlz ˈnɛvɚ bəˈlɔŋ tə ðə zu/（Those animals 連讀為 /ðoʊz ˈænəməlz/）。"
+      },
+      {
+        id: 29,
+        section: "四、整句式中翻英（第 26～35 題｜資料來源：第 139～144 頁）",
+        subType: "整句中翻英（單句：介系詞片語＋核心單字）",
+        passageId: "passage-unit-2",
+        sourceRef: "康軒三上 L5 p.129 / p.139 / p.144",
+        category: "字彙",
+        stem: "請將下列中文翻譯成完整英文句子：Hugo 很少閱讀關於自然科學的書。",
+        hintBadge: "整句翻譯｜單句結構（介系詞片語：about + 內容）",
+        acceptedAnswers: [
+          "Hugo seldom reads books about science."
+        ],
+        primaryAnswer: "Hugo seldom reads books about science.",
+        translation: "Hugo 很少閱讀關於自然科學的書。",
+        coreExplanation: "融入頻率副詞 seldom（很少）、介系詞片語後位修飾「about + 內容」（about science）與核心名詞 science（p.144 重點整理例句）。",
+        grammarNote: "第三人稱單數主詞 (Hugo) + 頻率副詞 (seldom) + 單數動詞 (reads) + 複數受詞 (books) + 介系詞片語 (about science)。",
+        commonPitfalls: "第三人稱單數主詞 Hugo 後方的動詞 reads 常忘記加 s；書籍種類泛稱應使用複數 books。",
+        phonetics: "Hugo seldom reads books about science. /ˈhjugoʊ ˈsɛldəm ridz bʊks əˈbaʊt ˈsaɪəns/（books about 連讀為 /bʊks əˈbaʊt/）。"
+      },
+      {
+        id: 30,
+        section: "四、整句式中翻英（第 26～35 題｜資料來源：第 139～144 頁）",
+        subType: "整句中翻英（含動名詞主詞與名詞子句）",
+        passageId: "passage-unit-2",
+        sourceRef: "康軒三上 L5 p.128 / p.129 / p.147",
+        category: "語意邏輯",
+        stem: "請將下列中文翻譯成完整英文句子：身為成年人不代表你必須獨自處理所有事情。",
+        hintBadge: "整句翻譯｜進階結構（grown-up + deal with）",
+        acceptedAnswers: [
+          "Being a grown-up doesn't mean you have to deal with everything alone.",
+          "Being a grown-up doesn't mean that you have to deal with everything alone.",
+          "Being a grown-up does not mean you have to deal with everything alone.",
+          "Being a grown-up does not mean that you have to deal with everything alone."
+        ],
+        primaryAnswer: "Being a grown-up doesn't mean you have to deal with everything alone.",
+        translation: "身為成年人不代表你必須獨自處理所有事情。",
+        coreExplanation: "融入核心單字 grown-up（成年人）與核心片語 deal with（處理），以動名詞片語 Being a grown-up 當主詞，後方接 (that) 引導的名詞子句（p.147 翻譯【A】第 4 題）。",
+        grammarNote: "動名詞片語主詞 (Being a grown-up) + 單數助動詞 (doesn't mean) + (that) 名詞子句 (you have to deal with everything alone)。",
+        commonPitfalls: "動名詞片語當主詞視為單數，助動詞須用 doesn't；have to 後方必須接原形動詞 deal。",
+        phonetics: "Being a grown-up doesn't mean you have to deal with everything alone. /ˈbiɪŋ ə ˈgroʊnˌʌp ˈdʌzṇt min jʊ hæv tə dil wɪð ˈɛvriˌθɪŋ əˈloʊn/（have to 連讀為 /hæv tə/）。"
+      },
+      {
+        id: 31,
+        section: "四、整句式中翻英（第 26～35 題｜資料來源：第 139～144 頁）",
+        subType: "整句中翻英（含關係子句修飾受詞）",
+        passageId: "passage-unit-2",
+        sourceRef: "康軒三上 L5 p.140 / p.141 / p.144",
+        category: "文法",
+        stem: "請將下列中文翻譯成完整英文句子：Ben 喜歡那個歌唱得最好的女孩。",
+        hintBadge: "整句翻譯｜複合句（關係子句修飾受詞）",
+        acceptedAnswers: [
+          "Ben likes the girl who sings the best.",
+          "Ben likes the girl that sings the best.",
+          "Ben likes the girl who sings best.",
+          "Ben likes the girl that sings best."
+        ],
+        primaryAnswer: "Ben likes the girl who sings the best.",
+        translation: "Ben 喜歡那個歌唱得最好的女孩。",
+        coreExplanation: "主要子句為 Ben likes the girl，受詞 the girl（人）後方接關係子句 who / that sings the best 作後位修飾（p.144 重點整理例句）。",
+        grammarNote: "主要子句 (Ben likes the girl) + 關係代名詞主格 (who / that) + 單數動詞 (sings) + 最高級副詞 (the best)。",
+        commonPitfalls: "先行詞 the girl 為第三人稱單數，關係子句動詞 sings 須加 s；關代當主詞不可省略。",
+        phonetics: "Ben likes the girl who sings the best. /bɛn laɪks ðə gɝl hu sɪŋz ðə bɛst/（likes the 詞尾 /s/ 清晰發音）。"
+      },
+      {
+        id: 32,
+        section: "四、整句式中翻英（第 26～35 題｜資料來源：第 139～144 頁）",
+        subType: "整句中翻英（含關係子句修飾受詞＋過去被動）",
+        passageId: "passage-unit-2",
+        sourceRef: "康軒三上 L5 p.140 / p.141 / p.147",
+        category: "文法",
+        stem: "請將下列中文翻譯成完整英文句子：我當時在找那個被 Tom 丟掉的鍋子。",
+        hintBadge: "整句翻譯｜複合句（關係子句＋被動語態）",
+        acceptedAnswers: [
+          "I was looking for the pot which was thrown away by Tom.",
+          "I was looking for the pot that was thrown away by Tom."
+        ],
+        primaryAnswer: "I was looking for the pot which was thrown away by Tom.",
+        translation: "我當時在找那個被 Tom 丟掉的鍋子。",
+        coreExplanation: "「當時在找」用過去進行式 I was looking for，受詞 the pot（物，p.139 課本單字）後方接關係子句 which / that was thrown away by Tom 表被動（p.147 翻譯【B】第 2 題）。",
+        grammarNote: "過去進行式主要子句 (I was looking for the pot) + 關代 (which / that) + 過去被動式 (was thrown away by Tom)。",
+        commonPitfalls: "注意「當時在找」為過去進行式 was looking for，且鍋子是「被丟掉」，關係子句須用過去被動 was thrown away。",
+        phonetics: "I was looking for the pot which was thrown away by Tom. /aɪ wəz ˈlʊkɪŋ fər ðə pɑt wɪtʃ wəz θroʊn əˈweɪ baɪ tɑm/（thrown away 連讀為 /θroʊn əˈweɪ/）。"
+      },
+      {
+        id: 33,
+        section: "四、整句式中翻英（第 26～35 題｜資料來源：第 139～144 頁）",
+        subType: "整句中翻英（含關係子句修飾主詞：人＋物）",
+        passageId: "passage-unit-2",
+        sourceRef: "康軒三上 L5 p.141 / p.142 / p.144",
+        category: "文法",
+        stem: "請將下列中文翻譯成完整英文句子：在房間裡的那個男孩和他的貓看起來很無聊。",
+        hintBadge: "整句翻譯｜複合句（先行詞：人＋物 → that）",
+        acceptedAnswers: [
+          "The boy and his cat that are in the room look bored.",
+          "The boy and his cat that are in the room look very bored."
+        ],
+        primaryAnswer: "The boy and his cat that are in the room look bored.",
+        translation: "在房間裡的那個男孩和他的貓看起來很無聊。",
+        coreExplanation: "主要子句主詞為 The boy and his cat（人＋動物/物），關係代名詞僅能用 that，且關係子句動詞（are）與主要動詞（look）皆須用複數形（p.144 重點整理例句）。",
+        grammarNote: "複數先行詞（人＋物：The boy and his cat）+ 關代 that + 複數動詞 (are in the room) + 複數連綴動詞 (look bored)。",
+        commonPitfalls: "誤用 who 或 which 作關代；主詞為兩人／物，主要動詞不可寫成單數 *looks。",
+        phonetics: "The boy and his cat that are in the room look bored. /ðə bɔɪ ən hɪz kæt ðæt ɑr ɪn ðə rum lʊk bɔrd/（that are in 連讀為 /ðæt ɑr ɪn/）。"
+      },
+      {
+        id: 34,
+        section: "四、整句式中翻英（第 26～35 題｜資料來源：第 139～144 頁）",
+        subType: "整句中翻英（含關係子句修飾主詞＋核心單字）",
+        passageId: "passage-unit-2",
+        sourceRef: "康軒三上 L5 p.129 / p.130 / p.142 / p.147",
+        category: "文法",
+        stem: "請將下列中文翻譯成完整英文句子：那個幫助了我實現我的夢想的男人有很多汽車的知識。",
+        hintBadge: "整句翻譯｜複合句（關係子句修飾主詞＋fulfill + knowledge）",
+        acceptedAnswers: [
+          "The man who helped me fulfill my dream has a lot of knowledge of cars.",
+          "The man that helped me fulfill my dream has a lot of knowledge of cars.",
+          "The man who helped me fulfill my dream has a lot of knowledge about cars.",
+          "The man that helped me fulfill my dream has a lot of knowledge about cars.",
+          "The man who helped me to fulfill my dream has a lot of knowledge of cars.",
+          "The man that helped me to fulfill my dream has a lot of knowledge of cars."
+        ],
+        primaryAnswer: "The man who helped me fulfill my dream has a lot of knowledge of cars.",
+        translation: "那個幫助了我實現我的夢想的男人有很多汽車的知識。",
+        coreExplanation: "融入核心單字 fulfill（實現）與不可數名詞 knowledge（知識），並以關係子句 who / that helped me fulfill my dream 修飾單數主詞 The man（p.147 翻譯【B】第 3 題）。",
+        grammarNote: "單數主詞 (The man) + 關係子句 (who / that helped me fulfill my dream) + 單數主要動詞 (has) + a lot of knowledge of / about cars。",
+        commonPitfalls: "knowledge 為不可數名詞，不可加複數 s（*knowledges）；主要動詞須與單數主詞 The man 一致用 has。",
+        phonetics: "The man who helped me fulfill my dream has a lot of knowledge of cars. /ðə mæn hu hɛlpt mi fʊlˈfɪl maɪ drim hæz ə lɑt əv ˈnɑlɪdʒ əv kɑrz/（a lot of 連讀為 /ə lɑt əv/）。"
+      },
+      {
+        id: 35,
+        section: "四、整句式中翻英（第 26～35 題｜資料來源：第 139～144 頁）",
+        subType: "整句中翻英（含名詞子句＋關係子句＋核心片語）",
+        passageId: "passage-unit-2",
+        sourceRef: "康軒三上 L5 p.128 / p.136 / p.142 / p.147",
+        category: "文法",
+        stem: "請將下列中文翻譯成完整英文句子：我們相信那個看起來很勤勉的青少年可以在世界上嶄露頭角。",
+        hintBadge: "整句翻譯｜高階複合句（名詞子句＋關係子句＋make one's mark）",
+        acceptedAnswers: [
+          "We believe that the teenager who looks hard-working can make his mark in the world.",
+          "We believe that the teenager that looks hard-working can make his mark in the world.",
+          "We believe the teenager who looks hard-working can make his mark in the world.",
+          "We believe the teenager that looks hard-working can make his mark in the world.",
+          "We believe that the teenager who looks hard-working can make her mark in the world.",
+          "We believe that the teenager that looks hard-working can make her mark in the world."
+        ],
+        primaryAnswer: "We believe that the teenager who looks hard-working can make his mark in the world.",
+        translation: "我們相信那個看起來很勤勉的青少年可以在世界上嶄露頭角。",
+        coreExplanation: "本題結合名詞子句 We believe (that)...、關係子句 who / that looks hard-working 修飾從屬子句主詞 the teenager，以及核心片語 make one's mark（嶄露頭角，p.128、p.136、p.147 翻譯【B】第 5 題）。",
+        grammarNote: "主要子句 (We believe) + that 名詞子句 [單數主詞 the teenager + 關係子句 (who / that looks hard-working) + 述語 (can make his / her mark in the world)]。",
+        commonPitfalls: "遺漏關係代名詞 who / that，或關係子句連綴動詞 looks 忘記隨單數先行詞 the teenager 加 s。",
+        phonetics: "We believe that the teenager who looks hard-working can make his mark in the world. /wi bəˈliv ðæt ðə ˈtinˌedʒɚ hu lʊks ˌhɑrdˈwɝkɪŋ kən mek hɪz mɑrk ɪn ðə wɝld/（in the world 連讀順暢）。"
+      }
+    ];
+
+    // =========================================================================
+    // 狀態變數與工具函式
+    // =========================================================================
+    let currentQuestions = [];
+    let userAnswers = {};
+    let isSubmitted = false;
+    let totalSeconds = 30 * 60;
+    let remainingSeconds = 30 * 60;
+    let timerInterval = null;
+    let isTimerRunning = true;
+    let startTimeStamp = Date.now();
+    let radarChartInstance = null;
+
+    const STORAGE_KEY = "junior_english_l5_fill_exam_records";
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function normalizeAnswer(str) {
+      return (str || "")
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, " ");
+    }
+
+    function checkIsCorrect(q, rawInput) {
+      const cleaned = normalizeAnswer(rawInput);
+      if (!cleaned) return false;
+      return q.acceptedAnswers.some((ans) => normalizeAnswer(ans) === cleaned);
+    }
+
+    // 初始化試卷（可選擇是否洗牌題目順序）
+    function initExam(shouldShuffle = false) {
+      isSubmitted = false;
+      userAnswers = {};
+      startTimeStamp = Date.now();
+
+      const baseList = shouldShuffle ? shuffleArray(questionBank) : [...questionBank];
+      currentQuestions = baseList.map((q, idx) => ({
+        ...q,
+        displayNum: idx + 1
+      }));
+
+      document.getElementById("resultDashboard").classList.remove("visible");
+      document.getElementById("submitQuizBtn").disabled = false;
+      document.getElementById("submitQuizBtn").style.opacity = "1";
+
+      renderNavGrid();
+      renderQuestions();
+      updateProgress();
+      resetTimerToInput();
+    }
+
+    // 渲染左側題號導覽
+    function renderNavGrid() {
+      const navGrid = document.getElementById("navGrid");
+      navGrid.innerHTML = "";
+      currentQuestions.forEach((q) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nav-num-btn";
+        btn.id = `nav-btn-${q.displayNum}`;
+        btn.textContent = q.displayNum;
+        btn.addEventListener("click", () => {
+          const targetCard = document.getElementById(`q-card-${q.displayNum}`);
+          if (targetCard) {
+            targetCard.style.display = "block";
+            targetCard.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+        navGrid.appendChild(btn);
+      });
+    }
+
+    // 渲染右側純填充試題清單
+    function renderQuestions() {
+      const container = document.getElementById("questionsContainer");
+      container.innerHTML = "";
+      let lastSection = "";
+
+      currentQuestions.forEach((q) => {
+        if (q.section !== lastSection) {
+          const secBanner = document.createElement("div");
+          secBanner.className = "section-divider";
+          secBanner.textContent = q.section;
+          container.appendChild(secBanner);
+          lastSection = q.section;
+        }
+
+        const card = document.createElement("article");
+        card.className = "question-card";
+        card.id = `q-card-${q.displayNum}`;
+        card.dataset.qnum = q.displayNum;
+
+        card.innerHTML = `
+          <div class="q-header">
+            <div class="q-badge-group">
+              <span class="q-num-badge" data-passage="${q.passageId}" title="點擊跳轉至左側對應單元重點卡片">第 ${q.displayNum} 題</span>
+              <span class="q-type-tag">${q.subType}</span>
+              <span class="q-cat-tag">${q.category}</span>
+            </div>
+            <span class="q-source-tag">${q.sourceRef}</span>
+          </div>
+          <div class="q-stem">
+            ${q.stem}
+            <span class="clue-pill">${q.hintBadge}</span>
+          </div>
+          <div class="fill-input-row">
+            <input
+              type="text"
+              class="fill-input"
+              id="fill-input-${q.displayNum}"
+              data-qnum="${q.displayNum}"
+              placeholder="請在此輸入英文答案..."
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+            />
+            <span id="fill-status-${q.displayNum}"></span>
+          </div>
+          <div class="explanation-box" id="exp-box-${q.displayNum}">
+            <div class="exp-row"><span class="exp-label">【測驗卷原題目】</span>${q.stem} <span class="clue-pill">${q.hintBadge}</span></div>
+            <div class="exp-row"><span class="exp-label">【繁體中文翻譯】</span>${q.translation}</div>
+            <div class="exp-row"><span class="exp-label">【答案】</span><strong style="color: #4ade80;">${q.primaryAnswer}</strong></div>
+            <div class="exp-row"><span class="exp-label">【核心考點說明】</span>${q.coreExplanation}</div>
+            <div class="exp-row"><span class="exp-label">【考點歸類】</span>${q.category}</div>
+            <div class="exp-row"><span class="exp-label">【文法】</span>${q.grammarNote}</div>
+            <div class="exp-row"><span class="exp-label">【干擾項、誘答剖析（常見錯誤盲點）】</span>${q.commonPitfalls}</div>
+            <div class="exp-row"><span class="exp-label">【音標】</span><span class="phonetic-text">${q.phonetics}</span></div>
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+
+      // 綁定填充題輸入事件
+      document.querySelectorAll(".fill-input").forEach((inputEl) => {
+        inputEl.addEventListener("input", function () {
+          if (isSubmitted) return;
+          const qNum = Number(this.dataset.qnum);
+          const val = this.value;
+          const navBtn = document.getElementById(`nav-btn-${qNum}`);
+
+          if (val.trim().length > 0) {
+            userAnswers[qNum] = val;
+            if (navBtn) navBtn.classList.add("answered");
+          } else {
+            delete userAnswers[qNum];
+            if (navBtn) navBtn.classList.remove("answered");
+          }
+          updateProgress();
+        });
+      });
+
+      // 雙向聯動（右 -> 左）：點擊右側題號徽章，左側切換至重點卡片並閃爍藍框
+      document.querySelectorAll(".q-num-badge").forEach((badge) => {
+        badge.addEventListener("click", function () {
+          const passageId = this.dataset.passage;
+          switchLeftTab("passage");
+          const pCard = document.getElementById(passageId);
+          if (pCard) {
+            pCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            pCard.classList.remove("flash-highlight");
+            void pCard.offsetWidth;
+            pCard.classList.add("flash-highlight");
+            setTimeout(() => pCard.classList.remove("flash-highlight"), 2200);
+          }
+        });
+      });
+    }
+
+    // 雙向聯動（左 -> 右）：點擊左側重點卡片，右側捲動至該單元第一題
+    document.querySelectorAll(".passage-card").forEach((pCard) => {
+      pCard.addEventListener("click", function () {
+        const firstQ = Number(this.dataset.firstQ);
+        const targetCard = document.getElementById(`q-card-${firstQ}`);
+        if (targetCard) {
+          targetCard.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
+
+    // 更新作答進度條
+    function updateProgress() {
+      const answeredCount = Object.keys(userAnswers).length;
+      const total = currentQuestions.length;
+      const pct = total === 0 ? 0 : Math.round((answeredCount / total) * 100);
+      document.getElementById("progressCountText").textContent = `${answeredCount} / ${total} 題`;
+      document.getElementById("progressBarFill").style.width = `${pct}%`;
+    }
+
+    // 左欄分頁切換
+    function switchLeftTab(tabName) {
+      const navView = document.getElementById("navViewContainer");
+      const passageView = document.getElementById("passageViewContainer");
+      const tabNavBtn = document.getElementById("tabNavBtn");
+      const tabPassageBtn = document.getElementById("tabPassageBtn");
+
+      if (tabName === "passage") {
+        navView.style.display = "none";
+        passageView.style.display = "block";
+        tabPassageBtn.classList.add("active");
+        tabNavBtn.classList.remove("active");
+      } else {
+        navView.style.display = "flex";
+        passageView.style.display = "none";
+        tabNavBtn.classList.add("active");
+        tabPassageBtn.classList.remove("active");
+      }
+    }
+
+    document.getElementById("tabNavBtn").addEventListener("click", () => switchLeftTab("nav"));
+    document.getElementById("tabPassageBtn").addEventListener("click", () => switchLeftTab("passage"));
+
+    // =========================================================================
+    // 倒數計時器邏輯（0 ~ 240 分鐘）
+    // =========================================================================
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function renderTimer() {
+      const display = document.getElementById("timerDisplay");
+      display.textContent = formatTime(remainingSeconds);
+      if (remainingSeconds <= 60 && remainingSeconds > 0 && !isSubmitted) {
+        display.classList.add("warning");
+      } else {
+        display.classList.remove("warning");
+      }
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      isTimerRunning = true;
+      document.getElementById("toggleTimerBtn").textContent = "暫停";
+      document.getElementById("timerStateText").textContent = "計時中";
+      document.getElementById("timerStateText").style.color = "var(--success)";
+
+      timerInterval = setInterval(() => {
+        if (isSubmitted) {
+          clearInterval(timerInterval);
+          return;
+        }
+        if (remainingSeconds > 0) {
+          remainingSeconds--;
+          renderTimer();
+        } else {
+          clearInterval(timerInterval);
+          submitExam(true);
+        }
+      }, 1000);
+    }
+
+    function resetTimerToInput() {
+      let mins = parseInt(document.getElementById("minutesInput").value, 10);
+      if (isNaN(mins) || mins < 0) mins = 0;
+      if (mins > 240) mins = 240;
+      document.getElementById("minutesInput").value = mins;
+      totalSeconds = mins * 60;
+      remainingSeconds = totalSeconds;
+      renderTimer();
+      if (mins > 0) {
+        startTimer();
+      } else {
+        clearInterval(timerInterval);
+        isTimerRunning = false;
+        document.getElementById("timerStateText").textContent = "不限時";
+      }
+    }
+
+    document.getElementById("applyTimerBtn").addEventListener("click", () => {
+      if (!isSubmitted) resetTimerToInput();
+    });
+
+    document.getElementById("toggleTimerBtn").addEventListener("click", () => {
+      if (isSubmitted) return;
+      if (isTimerRunning) {
+        clearInterval(timerInterval);
+        isTimerRunning = false;
+        document.getElementById("toggleTimerBtn").textContent = "繼續";
+        document.getElementById("timerStateText").textContent = "已暫停";
+        document.getElementById("timerStateText").style.color = "var(--warning)";
+      } else {
+        startTimer();
+      }
+    });
+
+    // =========================================================================
+    // 交卷批改、雷達圖與 localStorage 紀錄
+    // =========================================================================
+    function submitExam(isAuto = false) {
+      if (isSubmitted) return;
+      const unanswered = currentQuestions.length - Object.keys(userAnswers).length;
+      if (!isAuto && unanswered > 0) {
+        const ok = confirm(`尚有 ${unanswered} 題未填寫，確定要現在提交試卷嗎？`);
+        if (!ok) return;
+      }
+
+      isSubmitted = true;
+      clearInterval(timerInterval);
+      document.getElementById("timerStateText").textContent = "已交卷";
+      document.getElementById("timerStateText").style.color = "var(--accent-blue)";
+      document.getElementById("submitQuizBtn").disabled = true;
+      document.getElementById("submitQuizBtn").style.opacity = "0.55";
+
+      const categories = ["字彙", "文法", "語意邏輯", "細節理解"];
+      const dimStats = {
+        "字彙": { correct: 0, total: 0 },
+        "文法": { correct: 0, total: 0 },
+        "語意邏輯": { correct: 0, total: 0 },
+        "細節理解": { correct: 0, total: 0 }
+      };
+
+      let correctCount = 0;
+      const wrongList = [];
+
+      currentQuestions.forEach((q) => {
+        const rawVal = userAnswers[q.displayNum] || "";
+        const isRight = checkIsCorrect(q, rawVal);
+
+        if (dimStats[q.category]) {
+          dimStats[q.category].total++;
+          if (isRight) dimStats[q.category].correct++;
+        }
+
+        const card = document.getElementById(`q-card-${q.displayNum}`);
+        const navBtn = document.getElementById(`nav-btn-${q.displayNum}`);
+        const expBox = document.getElementById(`exp-box-${q.displayNum}`);
+        const inputEl = document.getElementById(`fill-input-${q.displayNum}`);
+        const statusEl = document.getElementById(`fill-status-${q.displayNum}`);
+
+        expBox.classList.add("visible");
+        inputEl.disabled = true;
+
+        if (isRight) {
+          correctCount++;
+          card.classList.add("status-correct");
+          inputEl.classList.add("input-correct");
+          statusEl.className = "fill-status-badge ok";
+          statusEl.textContent = "✔ 答對";
+          if (navBtn) navBtn.classList.add("correct");
+        } else {
+          card.classList.add("status-wrong");
+          inputEl.classList.add("input-wrong");
+          statusEl.className = "fill-status-badge err";
+          statusEl.textContent = `✘ 正解：${q.primaryAnswer}`;
+          if (navBtn) navBtn.classList.add("wrong");
+          wrongList.push({
+            num: q.displayNum,
+            category: q.category,
+            stem: q.stem,
+            chosen: rawVal.trim() || "未填寫",
+            answer: q.primaryAnswer,
+            explanation: q.coreExplanation,
+            grammar: q.grammarNote
+          });
+        }
+      });
+
+      const score = Math.round((correctCount / currentQuestions.length) * 100);
+      const elapsedSec = Math.max(1, Math.round((Date.now() - startTimeStamp) / 1000));
+      const elapsedFormatted = formatTime(elapsedSec);
+
+      document.getElementById("finalScoreText").textContent = `${score} 分`;
+      document.getElementById("finalSummaryText").textContent =
+        `答對 ${correctCount} / ${currentQuestions.length} 題｜耗時 ${elapsedFormatted}`;
+
+      const dimContainer = document.getElementById("dimensionStatsList");
+      dimContainer.innerHTML = "";
+      const radarRates = [];
+
+      categories.forEach((cat) => {
+        const st = dimStats[cat];
+        const rate = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+        radarRates.push(rate);
+
+        const div = document.createElement("div");
+        div.className = "dim-item";
+        div.innerHTML = `
+          <span><strong>${cat}</strong>（${st.correct}/${st.total} 題）</span>
+          <span class="dim-rate">${st.total > 0 ? rate + "%" : "未出題"}</span>
+        `;
+        dimContainer.appendChild(div);
+      });
+
+      renderRadarChart(categories, radarRates);
+      saveExamRecord({
+        submittedAt: new Date().toLocaleString("zh-TW", { hour12: false }),
+        duration: elapsedFormatted,
+        score: score,
+        dimStats: dimStats,
+        wrongList: wrongList
+      });
+
+      const dashboard = document.getElementById("resultDashboard");
+      dashboard.classList.add("visible");
+      dashboard.scrollIntoView({ behavior: "smooth", block: "start" });
+      switchLeftTab("nav");
+    }
+
+    function renderRadarChart(labels, dataValues) {
+      const ctx = document.getElementById("radarChartCanvas").getContext("2d");
+      if (radarChartInstance) {
+        radarChartInstance.destroy();
+      }
+      radarChartInstance = new Chart(ctx, {
+        type: "radar",
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: "各維度得分率 (%)",
+              data: dataValues,
+              backgroundColor: "rgba(56, 189, 248, 0.25)",
+              borderColor: "#38bdf8",
+              pointBackgroundColor: "#38bdf8",
+              pointBorderColor: "#fff",
+              borderWidth: 2
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            r: {
+              min: 0,
+              max: 100,
+              ticks: {
+                stepSize: 25,
+                color: "#94a3b8",
+                backdropColor: "transparent"
+              },
+              grid: { color: "rgba(148, 163, 184, 0.25)" },
+              angleLines: { color: "rgba(148, 163, 184, 0.25)" },
+              pointLabels: {
+                color: "#f1f5f9",
+                font: { size: 13, weight: "bold" }
+              }
+            }
+          },
+          plugins: {
+            legend: {
+              labels: { color: "#cbd5e1" }
+            }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // 錯題篩選、Markdown 複製與 Word 下載
+    // =========================================================================
+    document.getElementById("filterAllBtn").addEventListener("click", function () {
+      this.classList.add("active-filter");
+      document.getElementById("filterWrongBtn").classList.remove("active-filter");
+      document.querySelectorAll(".question-card").forEach((c) => (c.style.display = "block"));
+    });
+
+    document.getElementById("filterWrongBtn").addEventListener("click", function () {
+      this.classList.add("active-filter");
+      document.getElementById("filterAllBtn").classList.remove("active-filter");
+      document.querySelectorAll(".question-card").forEach((c) => {
+        c.style.display = c.classList.contains("status-wrong") ? "block" : "none";
+      });
+    });
+
+    function buildWrongMarkdown() {
+      const wrongCards = currentQuestions.filter((q) => !checkIsCorrect(q, userAnswers[q.displayNum] || ""));
+      if (wrongCards.length === 0) {
+        return "# 國中英語三上 Lesson 5 填充題錯題複習筆記\n\n本次測驗全數答對，無錯題紀錄！";
+      }
+      let md = `# 國中英語三上 Lesson 5 填充題錯題複習筆記\n- 匯出時間：${new Date().toLocaleString("zh-TW")}\n- 錯題數：${wrongCards.length} 題\n\n---\n\n`;
+      wrongCards.forEach((q) => {
+        const chosen = (userAnswers[q.displayNum] || "").trim() || "未填寫";
+        md += `### 第 ${q.displayNum} 題【${q.category}｜${q.subType}】\n`;
+        md += `- **題目**：${q.stem}（${q.hintBadge}）\n`;
+        md += `- **翻譯**：${q.translation}\n`;
+        md += `- **你的填答**：\`${chosen}\` ｜ **正確答案**：\`${q.primaryAnswer}\`\n`;
+        md += `- **核心考點**：${q.coreExplanation}\n`;
+        md += `- **文法結構**：${q.grammarNote}\n`;
+        md += `- **音標**：${q.phonetics}\n\n`;
+      });
+      return md;
+    }
+
+    document.getElementById("copyMarkdownBtn").addEventListener("click", async function () {
+      const mdText = buildWrongMarkdown();
+      try {
+        await navigator.clipboard.writeText(mdText);
+        const orig = this.textContent;
+        this.textContent = "✔ 已複製到剪貼簿！";
+        setTimeout(() => (this.textContent = orig), 2000);
+      } catch (e) {
+        alert("複製失敗，請改用下載複習卷功能。");
+      }
+    });
+
+    document.getElementById("downloadWordBtn").addEventListener("click", function () {
+      const wrongCards = currentQuestions.filter((q) => !checkIsCorrect(q, userAnswers[q.displayNum] || ""));
+      const htmlBody = wrongCards.length === 0
+        ? "<p>本次測驗全數答對，無錯題紀錄！</p>"
+        : wrongCards.map((q) => `
+            <div style="margin-bottom:18px; border-bottom:1px solid #ccc; padding-bottom:10px;">
+              <p><strong>第 ${q.displayNum} 題【${q.category}】</strong>：${q.stem}（${q.hintBadge}）</p>
+              <p>中文翻譯：${q.translation}</p>
+              <p>你的填答：${(userAnswers[q.displayNum] || "").trim() || "未填寫"} ／ 正確答案：<strong>${q.primaryAnswer}</strong></p>
+              <p>核心考點：${q.coreExplanation}</p>
+              <p>文法重點：${q.grammarNote}</p>
+            </div>
+          `).join("");
+
+      const docContent = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+        <head><meta charset='utf-8'><title>錯題複習卷</title></head>
+        <body style="font-family: 'Microsoft JhengHei', sans-serif;">
+          <h2>國中英語三上 Lesson 5 填充題錯題複習卷</h2>
+          ${htmlBody}
+        </body></html>
+      `;
+      const blob = new Blob(["\ufeff", docContent], { type: "application/msword" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "國中英語三上_Lesson5_填充題錯題複習卷.doc";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("submitQuizBtn").addEventListener("click", () => submitExam(false));
+    document.getElementById("shuffleResetBtn").addEventListener("click", () => {
+      if (confirm("確定要隨機洗牌題目順序並重新開始測驗嗎？")) {
+        initExam(true);
+      }
+    });
+
+    // =========================================================================
+    // 家長監控中心（連點標題 5 下 或 Ctrl + Shift + P，密碼：1234）
+    // =========================================================================
+    function saveExamRecord(record) {
+      const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      existing.unshift(record);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
+    }
+
+    function openParentHistory() {
+      const pwd = prompt("請輸入家長密碼以檢視歷次測驗歷史紀錄：");
+      if (pwd !== "1234") {
+        if (pwd !== null) alert("密碼錯誤！");
+        return;
+      }
+
+      const records = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      const body = document.getElementById("parentModalBody");
+
+      if (records.length === 0) {
+        body.innerHTML = "<p style='color: var(--text-muted);'>目前尚無任何交卷紀錄。</p>";
+      } else {
+        const rows = records.map((r, idx) => {
+          const dimText = Object.entries(r.dimStats || {})
+            .map(([k, v]) => `${k}:${v.correct}/${v.total}`)
+            .join("｜");
+          const wrongNums = (r.wrongList || []).map((w) => `#${w.num}(填:${w.chosen})`).join(", ") || "無";
+          return `
+            <tr>
+              <td>${records.length - idx}</td>
+              <td>${r.submittedAt}</td>
+              <td>${r.duration}</td>
+              <td><strong style="color: var(--accent-blue);">${r.score} 分</strong></td>
+              <td>${dimText}</td>
+              <td style="max-width: 240px; word-break: break-word;">${wrongNums}</td>
+            </tr>
+          `;
+        }).join("");
+
+        body.innerHTML = `
+          <div style="margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;">
+            <span>累計交卷次數：<strong>${records.length}</strong> 次</span>
+            <button type="button" class="btn btn-warning" id="clearRecordsBtn" style="padding: 4px 10px; font-size: 0.8rem;">清除全部紀錄</button>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>次別</th>
+                <th>01. 交卷時間</th>
+                <th>02. 耗時</th>
+                <th>03. 得分</th>
+                <th>04. 各維度統計</th>
+                <th>05. 錯題清單</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        `;
+
+        document.getElementById("clearRecordsBtn").addEventListener("click", () => {
+          if (confirm("確定要清空所有測驗歷史紀錄嗎？")) {
+            localStorage.removeItem(STORAGE_KEY);
+            openParentHistory();
+          }
+        });
+      }
+
+      document.getElementById("parentModal").classList.add("open");
+    }
+
+    let titleClickCount = 0;
+    let titleClickTimer = null;
+    document.getElementById("quizMainTitle").addEventListener("click", () => {
+      titleClickCount++;
+      clearTimeout(titleClickTimer);
+      titleClickTimer = setTimeout(() => (titleClickCount = 0), 1500);
+      if (titleClickCount >= 5) {
+        titleClickCount = 0;
+        openParentHistory();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey && e.shiftKey && (e.key === "P" || e.key === "p")) {
+        e.preventDefault();
+        openParentHistory();
+      }
+    });
+
+    document.getElementById("closeParentModal").addEventListener("click", () => {
+      document.getElementById("parentModal").classList.remove("open");
+    });
+
+    // =========================================================================
+    // 題庫答案與結構視覺化驗證（連點左上 ❖ 5 下開啟）
+    // =========================================================================
+    function openVerifyModal() {
+      const vocabCount = currentQuestions.filter((q) => q.id <= 8).length;
+      const grammarCount = currentQuestions.filter((q) => q.id >= 9).length;
+
+      const rows = currentQuestions.map((q) => `
+        <tr>
+          <td>第 ${q.displayNum} 題</td>
+          <td>${q.subType}</td>
+          <td><strong style="color: #4ade80;">${q.primaryAnswer}</strong></td>
+          <td>${q.stem} <span style="color:#fbbf24;">[${q.hintBadge}]</span></td>
+        </tr>
+      `).join("");
+
+      const body = document.getElementById("verifyModalBody");
+      body.innerHTML = `
+        <div class="dist-bar-wrap">
+          <div class="dist-card">總題數：<strong>${currentQuestions.length}</strong> 題</div>
+          <div class="dist-card">文意字彙（1~8）：<strong>${vocabCount}</strong> 題</div>
+          <div class="dist-card">文法變化（9~20）：<strong>${grammarCount}</strong> 題</div>
+          <div class="dist-card">選擇題數：<strong>0</strong> 題（純填充）</div>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width: 72px;">題號</th>
+              <th style="width: 150px;">題型分類</th>
+              <th style="width: 140px;">標準答案</th>
+              <th>題目與提示總表</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+
+      document.getElementById("verifyModal").classList.add("open");
+    }
+
+    let verifyClickCount = 0;
+    let verifyClickTimer = null;
+    document.getElementById("secretVerifyBtn").addEventListener("click", () => {
+      verifyClickCount++;
+      clearTimeout(verifyClickTimer);
+      verifyClickTimer = setTimeout(() => (verifyClickCount = 0), 1500);
+      if (verifyClickCount >= 5) {
+        verifyClickCount = 0;
+        openVerifyModal();
+      }
+    });
+
+    document.getElementById("closeVerifyModal").addEventListener("click", () => {
+      document.getElementById("verifyModal").classList.remove("open");
+    });
+
+    // 啟動測驗（保留 1~8 文意字彙、9~20 文法順序，洗牌按鈕可隨機打散）
+    initExam(false);
+  </script>
+</body>
+</html>
