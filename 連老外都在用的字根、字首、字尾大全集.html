@@ -1,0 +1,2812 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>英語字根學習數位筆記（字根篇 001：第 18 頁）</title>
+  <style>
+    :root {
+      --bg-page: #f4f5f7;
+      --bg-card: #ffffff;
+      --bg-sidebar: #1f2937;
+      --text-sidebar: #e5e7eb;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+      --accent: #991b1b;
+      --accent-soft: #fef2f2;
+      --coach-bg: #f8fafc;
+      --coach-border: #2563eb;
+      --border: #d1d5db;
+      --handwritten: #b91c1c;
+      --sidebar-w: 270px;
+      --topbar-h: 56px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    /* 密碼鎖定遮罩 */
+    #lockScreen {
+      position: fixed;
+      inset: 0;
+      background: #111827;
+      color: #f9fafb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 20px;
+    }
+    .lock-card {
+      background: #1f2937;
+      border: 1px solid #374151;
+      border-radius: 12px;
+      padding: 32px;
+      width: 100%;
+      max-width: 380px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+    .lock-card h2 { margin: 0 0 8px; font-size: 1.35rem; }
+    .lock-card p { margin: 0 0 20px; color: #9ca3af; font-size: 0.92rem; }
+    .lock-card input {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: 1px solid #4b5563;
+      background: #111827;
+      color: #fff;
+      margin-bottom: 12px;
+      text-align: center;
+      letter-spacing: 0.2em;
+    }
+    .lock-card button {
+      width: 100%;
+      padding: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      cursor: pointer;
+    }
+    .lock-error {
+      color: #fca5a5;
+      font-size: 0.88rem;
+      min-height: 1.4em;
+      margin-top: 8px;
+    }
+
+    body.locked #appShell { display: none; }
+
+    /* 1. 頂部控制列 */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--topbar-h);
+      background: #111827;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      z-index: 1000;
+      border-bottom: 1px solid #374151;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .topbar-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .btn-control {
+      background: #374151;
+      color: #fff;
+      border: 1px solid #4b5563;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-control:hover { background: #4b5563; }
+    .btn-control.active { background: var(--accent); border-color: #dc2626; }
+
+    /* 2. 左側固定目錄側邊欄 */
+    .sidebar {
+      position: fixed;
+      top: var(--topbar-h);
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--bg-sidebar);
+      color: var(--text-sidebar);
+      padding: 16px 12px;
+      overflow-y: auto;
+      z-index: 900;
+      transition: transform 0.22s ease;
+    }
+    body.sidebar-collapsed .sidebar { transform: translateX(-100%); }
+    .sidebar-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #9ca3af;
+      margin-bottom: 10px;
+      padding: 0 8px;
+    }
+    .page-nav-list { list-style: none; margin: 0; padding: 0; }
+    .page-nav-item { margin-bottom: 4px; }
+    .page-nav-link {
+      display: block;
+      padding: 8px 10px;
+      border-radius: 6px;
+      color: var(--text-sidebar);
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    .page-nav-link:hover { background: #374151; }
+    .page-nav-link.active {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    /* 主內容區 */
+    .main-wrap {
+      margin-top: var(--topbar-h);
+      margin-left: var(--sidebar-w);
+      padding: 24px;
+      transition: margin-left 0.22s ease;
+    }
+    body.sidebar-collapsed .main-wrap { margin-left: 0; }
+
+    @media (max-width: 900px) {
+      .sidebar { transform: translateX(-100%); }
+      body.sidebar-open .sidebar { transform: translateX(0); }
+      .main-wrap { margin-left: 0; padding: 16px; }
+    }
+
+    /* 頁面區塊 */
+    .page-block {
+      max-width: 980px;
+      margin: 0 auto 32px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 28px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+    }
+    .page-header-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+    .unit-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      background: var(--accent-soft);
+      border-left: 6px solid var(--accent);
+      padding: 16px 20px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+    }
+    .unit-num { font-size: 2.4rem; font-weight: 900; color: #111827; line-height: 1; }
+    .unit-root { font-size: 1.8rem; font-weight: 800; color: var(--accent); }
+    .unit-meaning { font-size: 1.25rem; font-weight: 700; color: #374151; }
+    .master-guide {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin-bottom: 22px;
+      font-size: 0.96rem;
+    }
+    .master-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-right: 8px;
+      font-size: 0.85rem;
+    }
+    .section-heading {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--accent);
+      border-bottom: 2px solid #e5e7eb;
+      padding-bottom: 6px;
+      margin: 26px 0 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .exam-tags { font-size: 0.82rem; color: #374151; font-weight: 600; }
+    .exam-tag {
+      display: inline-block;
+      background: #f3f4f6;
+      border: 1px solid #d1d5db;
+      border-radius: 999px;
+      padding: 1px 7px;
+      margin-left: 4px;
+    }
+
+    /* 單字條目卡片 */
+    .entry-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+      background: #fff;
+      margin-top: 16px;
+    }
+    .entry-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .entry-code { font-size: 0.82rem; color: var(--text-muted); font-weight: 700; margin-right: 6px; }
+    .entry-word { font-size: 1.5rem; font-weight: 800; color: #111827; }
+    .entry-ipa { color: #4b5563; font-family: "Segoe UI", sans-serif; margin-left: 6px; }
+    .entry-syl { color: var(--accent); font-weight: 700; margin-left: 6px; }
+    .entry-def { font-size: 1.02rem; margin: 6px 0 10px; }
+    .formula-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .formula-part {
+      background: #7f1d1d;
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 6px;
+      text-align: center;
+      min-width: 90px;
+    }
+    .formula-part strong { display: block; font-size: 1.05rem; }
+    .formula-part span { font-size: 0.82rem; opacity: 0.92; }
+    .formula-op { font-weight: 900; font-size: 1.25rem; color: #4b5563; }
+    .formula-result {
+      background: #4b5563;
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 6px;
+      text-align: center;
+    }
+    .side-note {
+      background: #f3f4f6;
+      border-left: 4px solid #6b7280;
+      padding: 8px 12px;
+      border-radius: 4px;
+      font-size: 0.92rem;
+      margin: 10px 0;
+    }
+    .example-box {
+      margin-top: 8px;
+      padding-left: 12px;
+      border-left: 3px solid #d1d5db;
+    }
+    .example-en { font-weight: 600; color: #111827; }
+    .example-zh { color: #4b5563; font-size: 0.94rem; }
+
+    /* 衍生字表格 */
+    .deriv-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.94rem;
+    }
+    .deriv-table th, .deriv-table td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      vertical-align: top;
+      text-align: left;
+    }
+    .deriv-table th { background: #7f1d1d; color: #fff; }
+    .deriv-table tr:nth-child(even) td { background: #fafafa; }
+
+    /* 手寫標記 */
+    .handwritten {
+      color: var(--handwritten);
+      font-weight: 700;
+      background: #fef2f2;
+      border: 1px dashed #fca5a5;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 0.9rem;
+    }
+    body.hide-handwritten .handwritten { display: none; }
+
+    /* 補教名師解析框（緊貼條目正下方） */
+    .coach-box {
+      background: var(--coach-bg);
+      border: 1px solid #bfdbfe;
+      border-left: 5px solid var(--coach-border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin: 8px 0 20px;
+      font-size: 0.93rem;
+    }
+    .coach-box h4 {
+      margin: 0 0 8px;
+      color: #1d4ed8;
+      font-size: 1rem;
+    }
+    .coach-box ol, .coach-box ul {
+      margin: 6px 0 10px 20px;
+      padding: 0;
+    }
+    .coach-box blockquote {
+      margin: 8px 0;
+      padding: 8px 12px;
+      background: #eff6ff;
+      border-left: 3px solid #3b82f6;
+      color: #1e3a8a;
+      border-radius: 4px;
+    }
+    .analysis-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 12px;
+      font-size: 0.88rem;
+      background: #fff;
+    }
+    .analysis-table th, .analysis-table td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 10px;
+      text-align: left;
+    }
+    .analysis-table th { background: #dbeafe; color: #1e3a8a; }
+
+    .page-footer-num {
+      margin-top: 18px;
+      padding-top: 10px;
+      border-top: 1px solid #e5e7eb;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    footer.batch-footer {
+      max-width: 980px;
+      margin: 24px auto 48px;
+      text-align: center;
+      color: #4b5563;
+      font-size: 0.92rem;
+      padding: 14px;
+      background: #e5e7eb;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body class="locked">
+
+  <!-- 密碼保護畫面（密碼：1234） -->
+  <div id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+    <div class="lock-card">
+      <h2 id="lockTitle">個人數位筆記密碼驗證</h2>
+      <p>本檔案已設定閱讀密碼，請輸入密碼後開啟內容。</p>
+      <input id="passInput" type="password" placeholder="請輸入密碼" autocomplete="off">
+      <button id="unlockBtn" type="button">解鎖閱讀</button>
+      <div id="lockError" class="lock-error"></div>
+    </div>
+  </div>
+
+  <div id="appShell">
+    <!-- 1. 頂部控制列（統一 ID） -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="sidebarToggleBtn" class="btn-control" type="button" aria-label="切換目錄側邊欄">☰ 目錄</button>
+        <span class="topbar-title">英語字根學習數位筆記（字根篇 001：第 18 頁）</span>
+      </div>
+      <button id="handwrittenToggleBtn" class="btn-control" type="button">顯示／隱藏【手寫】筆記</button>
+    </header>
+
+    <!-- 2. 左側固定目錄側邊欄 -->
+    <aside id="sidebar" class="sidebar" aria-label="頁碼快速切換導覽">
+      <div class="sidebar-label">字根篇 頁碼導覽（第 18 頁）</div>
+      <ul id="pageNavList" class="page-nav-list">
+        <li class="page-nav-item"><a href="#page-18" class="page-nav-link active" data-page="18">第 18 頁｜001 acid, acri（酸的、銳利的）</a></li>
+        <li class="page-nav-item"><a href="#page-19" class="page-nav-link" data-page="19">第 19 頁｜002 aer（空氣、空中、航空）</a></li>
+        <li class="page-nav-item"><a href="#page-20" class="page-nav-link" data-page="20">第 20 頁｜aer(o) 衍生字＆003 act（做、行動）</a>
+<li class="page-nav-item">
+  <a href="#page-21" class="page-nav-link" data-page="21">第 21 頁｜003 act 續（actual～enact）</a>
+</li>
+      </ul>
+    </aside>
+
+    <!-- 主內容區 -->
+    <main class="main-wrap">
+      <section id="page-18" class="page-block" data-page="18">
+        <div class="page-header-meta">
+          <div><strong>頁碼：第 18 頁</strong>｜單元：字根篇 001 acid, acri</div>
+          <span style="color:#6b7280;font-size:0.9rem;">單字解析與常用衍生字</span>
+        </div>
+
+        <div class="unit-banner">
+          <div class="unit-num">001</div>
+          <div>
+            <span class="unit-root">acid, acri</span>
+            <div class="unit-meaning">酸的、銳利的</div>
+          </div>
+        </div>
+
+        <div class="master-guide">
+          <span class="master-badge">大師指南</span>
+          字根 acid 和 acri 都有「酸、酸味、酸性」的意思，所構成的單字含有「酸性、刺激」等意思。
+        </div>
+
+        <div class="coach-box">
+          <h4>一、正確解答與秒殺口訣｜字根總綱：<strong>acid / acri ＝ 酸、銳利、刺激</strong></h4>
+          <ol>
+            <li><strong>抓句型與時態</strong>：字根本身不決定詞性，需看字尾（如 <em>-ate</em> 常作動詞、<em>-ious / -ous</em> 常作形容詞、<em>-ity</em> 常作名詞）。</li>
+            <li><strong>抓片語搭配與語意</strong>：看到字面「酸味」要能聯想「刻薄、尖銳、刺激」的抽象轉義。
+              <blockquote>名師小叮嚀：考場常考「熟詞生義／轉義」，如 <em>acid</em> 或 <em>acrimonious</em> 在閱讀測驗中多指態度或言論尖酸，而非化學實驗室的酸液。</blockquote>
+            </li>
+            <li><strong>完整句意翻譯</strong>：acid 與 acri 皆帶有「酸／銳利」的核心意象，延伸出描述性情或言辭刺激的詞彙。</li>
+          </ol>
+          <ul>
+            <li><strong>acidic</strong>（adj. 酸性的；尖酸的）：<em>acidic remarks</em>（尖酸的評論）。</li>
+            <li><strong>acrid</strong>（adj. 刺鼻的；辛辣的）：<em>acrid smoke</em>（嗆人的濃煙）。</li>
+          </ul>
+        </div>
+
+        <div class="section-heading">
+          <span>acid, acri 的單字解析</span>
+          <div class="exam-tags">
+            <span class="exam-tag">TOEFL</span>
+            <span class="exam-tag">IELTS</span>
+            <span class="exam-tag">TOEIC</span>
+            <span class="exam-tag">GEPT</span>
+            <span class="exam-tag">大學入學</span>
+            <span class="exam-tag">公務人員考試</span>
+          </div>
+        </div>
+
+        <!-- 單字 1：acid -->
+        <article class="entry-card">
+          <div class="entry-top">
+            <div>
+              <span class="entry-code">J018-01</span>
+              <span class="entry-word">acid</span>
+              <span class="entry-ipa">[ˋæsɪd]</span>
+              <span class="entry-syl">【ac·id】</span>
+            </div>
+            <div class="exam-tags">
+              <span class="exam-tag">TOEFL</span>
+              <span class="exam-tag">IELTS</span>
+              <span class="exam-tag">TOEIC</span>
+              <span class="exam-tag">GEPT</span>
+              <span class="exam-tag">大學入學</span>
+              <span class="exam-tag">公務人員考試</span>
+            </div>
+          </div>
+          <div class="entry-def">a. 酸（性）的、尖酸刻薄的 n. 【化】酸</div>
+          <div class="example-box">
+            <div class="example-en">Lemon is an acid fruit.</div>
+            <div class="example-zh">檸檬是種酸的水果。</div>
+          </div>
+          <div class="side-note">
+            <strong>●</strong> acid rain 表示「酸雨」
+          </div>
+        </article>
+
+        <div class="coach-box">
+          <h4>一、正確解答與秒殺口訣｜<strong>acid ＝ 酸的（實）＋ 刻薄的（虛）</strong></h4>
+          <ol>
+            <li><strong>抓句型與時態</strong>：例句 <em>Lemon is an acid fruit.</em> 為現在簡單式，<em>acid</em> 作形容詞修飾 <em>fruit</em>。</li>
+            <li><strong>抓片語搭配與語意</strong>：<em>acid rain</em>（酸雨）為固定名詞片語；形容人或語氣時指「尖酸刻薄的」。
+              <blockquote>名師小叮嚀：<em>acid</em> 既是形容詞也是名詞，作形容詞時常與 <em>acidic</em> 替換，但 <em>acid test</em>（嚴峻考驗）為固定搭配。</blockquote>
+            </li>
+            <li><strong>完整句意翻譯</strong>：檸檬是一種酸性的水果。</li>
+          </ol>
+          <table class="analysis-table">
+            <thead>
+              <tr><th>選項／詞性</th><th>判斷結果</th><th>原因說明</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>acid (a.)</td><td>核心詞性</td><td>指「酸的」或「尖酸刻薄的」。</td></tr>
+              <tr><td>acid (n.)</td><td>核心詞性</td><td>化學上的「酸」，亦可指迷幻藥（口語，原文未附）。</td></tr>
+            </tbody>
+          </table>
+          <ul>
+            <li><strong>acid test</strong>（n. 嚴峻的考驗／試金石）：<em>The election will be an acid test for the party.</em></li>
+            <li><strong>acid tongue</strong>（n. 毒舌／尖酸的說話方式）：<em>She has an acid tongue.</em></li>
+          </ul>
+        </div>
+
+        <!-- 單字 2：acidulate -->
+        <article class="entry-card">
+          <div class="entry-top">
+            <div>
+              <span class="entry-code">J018-02</span>
+              <span class="entry-word">acidulate</span>
+              <span class="entry-ipa">[əˋsɪdʒəˌlet]</span>
+              <span class="entry-syl">【acid·u·late】</span>
+            </div>
+            <div class="exam-tags">
+              <span class="exam-tag">TOEFL</span>
+              <span class="exam-tag">IELTS</span>
+              <span class="exam-tag">TOEIC</span>
+              <span class="exam-tag">大學入學</span>
+              <span class="exam-tag">公務人員考試</span>
+            </div>
+          </div>
+          <div class="entry-def">v. 使酸化、使略帶酸味</div>
+          <div class="formula-box">
+            <div class="formula-part"><strong>acid</strong><span>酸的</span></div>
+            <div class="formula-op">+</div>
+            <div class="formula-part"><strong>ate</strong><span>造成…</span></div>
+            <div class="formula-op">=</div>
+            <div class="formula-result"><strong>acidulate</strong><span>使酸化</span></div>
+          </div>
+          <div class="side-note">
+            <strong>●</strong> pollutant 表示「污染物」；coastal 表示「海岸的、沿海的」
+          </div>
+          <div class="example-box">
+            <div class="example-en">The pollutants in the air acidulated rainwater in the coastal area.</div>
+            <div class="example-zh">空氣中的污染物質酸化了沿海地區的降雨。</div>
+          </div>
+        </article>
+
+        <div class="coach-box">
+          <h4>一、正確解答與秒殺口訣｜<strong>acid（酸）＋ -ate（使…）＝ 使酸化</strong></h4>
+          <ol>
+            <li><strong>抓句型與時態</strong>：例句主詞為 <em>The pollutants in the air</em>（複數），動詞 <em>acidulated</em> 為過去簡單式及物動詞，受詞為 <em>rainwater</em>。</li>
+            <li><strong>抓片語搭配與語意</strong>：字尾 <em>-ate</em> 常構成動詞，表「使成為…」。注意 <em>pollutant</em>（污染物）與 <em>coastal</em>（沿海的）。
+              <blockquote>名師小叮嚀：在環境與化學閱讀題中，<em>acidulate</em> 與 <em>acidify</em> 皆可表「酸化」，但 <em>acidulate</em> 偏重「使略帶酸味／微酸化」。</blockquote>
+            </li>
+            <li><strong>完整句意翻譯</strong>：空氣中的污染物質酸化了沿海地區的降雨。</li>
+          </ol>
+          <ul>
+            <li><strong>pollute / pollutant / pollution</strong>（污染動詞／污染物／污染）：<em>Industrial pollutants harm marine life.</em></li>
+            <li><strong>coastal area</strong>（沿海地區）：<em>Coastal areas face rising sea levels.</em></li>
+          </ul>
+        </div>
+
+        <!-- 單字 3：acrimonious -->
+        <article class="entry-card">
+          <div class="entry-top">
+            <div>
+              <span class="entry-code">J018-03</span>
+              <span class="entry-word">acrimonious</span>
+              <span class="entry-ipa">[͵ækrəˋmonɪəs]</span>
+              <span class="entry-syl">【ac·ri·mo·ni·ous】</span>
+            </div>
+            <div class="exam-tags">
+              <span class="exam-tag">TOEFL</span>
+              <span class="exam-tag">IELTS</span>
+              <span class="exam-tag">TOEIC</span>
+              <span class="exam-tag">GEPT</span>
+              <span class="exam-tag">大學入學</span>
+              <span class="exam-tag">公務人員考試</span>
+            </div>
+          </div>
+          <div class="entry-def">a. （言語、態度）刻薄的、辛辣的、嚴厲的、激烈的</div>
+          <div class="formula-box">
+            <div class="formula-part"><strong>acri</strong><span>酸的</span></div>
+            <div class="formula-op">+</div>
+            <div class="formula-part"><strong>mon</strong><span>嘴巴</span></div>
+            <div class="formula-op">+</div>
+            <div class="formula-part"><strong>ious</strong><span>充滿…的</span></div>
+            <div class="formula-op">=</div>
+            <div class="formula-result"><strong>acrimonious</strong><span>刻薄的</span></div>
+          </div>
+          <div class="side-note">
+            <strong>●</strong> quarrel 表示「爭吵」
+          </div>
+          <div class="example-box">
+            <div class="example-en">They haven't talked to each other since they had an acrimonious quarrel yesterday.</div>
+            <div class="example-zh">自從昨天激烈的爭吵後，他們就不和對方說話了。</div>
+          </div>
+        </article>
+
+        <div class="coach-box">
+          <h4>一、正確解答與秒殺口訣｜<strong>acri（酸）＋ mon（嘴）＋ -ious（充滿…的）＝ 嘴酸刻薄的</strong></h4>
+          <ol>
+            <li><strong>抓句型與時態</strong>：主句 <em>haven't talked</em> 為現在完成式，<em>since</em> 引導時間子句用過去式 <em>had</em>，<em>acrimonious</em> 修飾名詞 <em>quarrel</em>。</li>
+            <li><strong>抓片語搭配與語意</strong>：<em>have a quarrel with sb.</em> 表示「與某人爭吵」；<em>acrimonious</em> 專攻爭論、辯論、離婚談判等語境。
+              <blockquote>名師小叮嚀：<em>since</em> 接過去時間點時，主句常用現在完成式表持續狀態（此處指「自從爭吵後一直沒說話」）。</blockquote>
+            </li>
+            <li><strong>完整句意翻譯</strong>：自從昨天激烈的爭吵後，他們就不和對方說話了。</li>
+          </ol>
+          <ul>
+            <li><strong>acrimony</strong>（n. 刻薄、怨恨）：<em>The meeting ended in acrimony.</em></li>
+            <li><strong>bitter dispute</strong>（n. 激烈的爭端）：<em>They are locked in a bitter dispute.</em></li>
+          </ul>
+        </div>
+
+        <div class="section-heading">
+          <span>acid, acri 的常用衍生字</span>
+        </div>
+
+        <table class="deriv-table">
+          <thead>
+            <tr>
+              <th style="width:45%;">必背關鍵字</th>
+              <th style="width:55%;">衍生字</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <strong>acid</strong> [ˋæsɪd]<br>
+                a. 酸（性）的、尖酸刻薄的 n. 【化】酸
+              </td>
+              <td>
+                • <strong>acidify</strong> [əˋsɪdə͵faɪ] v. （使）酸化、變酸<br>
+                • <strong>acidity</strong> [əˋsɪdətɪ] n. 酸味、酸性
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <strong>acidulate</strong> [əˋsɪdʒəˌlet]<br>
+                v. 使酸化、使略帶酸味
+              </td>
+              <td>
+                • <strong>acidulous</strong> [əˋsɪdʒələs]<br>
+                a. 微酸的、尖酸刻薄的
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <strong>acrimonious</strong> [͵ækrəˋmonɪəs]<br>
+                a. （言語、態度）刻薄的、辛辣的、嚴厲的、激烈的<br>
+                <span class="handwritten">【手寫】頁碼左側有紅色勾選／劃記痕跡</span>
+              </td>
+              <td>
+                • <strong>acrimoniously</strong> [͵ækrəˋmonɪəslɪ]<br>
+                ad. 毒辣地、尖苛地
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="coach-box">
+          <h4>一、正確解答與秒殺口訣｜<strong>-ify（使動）｜-ity（名詞）｜-ous（形容詞）｜-ly（副詞）</strong></h4>
+          <ol>
+            <li><strong>抓句型與時態</strong>：衍生字考題首看空格詞性（動詞／名詞／形容詞／副詞），再對照字尾。</li>
+            <li><strong>抓片語搭配與語意</strong>：<em>acidify</em>（動詞）、<em>acidity</em>（名詞）、<em>acidulous</em>（形容詞）、<em>acrimoniously</em>（副詞）。
+              <blockquote>名師小叮嚀：<em>acrimonious</em> 與 <em>acidulous</em> 都可形容人或言語「尖酸」，但 <em>acrimonious</em> 帶有更強烈的敵意與衝突感。</blockquote>
+            </li>
+            <li><strong>完整句意翻譯</strong>：透過字尾替換可快速擴充同源詞族，提升克漏字與字彙題命中率。</li>
+          </ol>
+          <ul>
+            <li><strong>ocean acidification</strong>（n. 海洋酸化）：<em>Ocean acidification threatens coral reefs.</em></li>
+            <li><strong>speak acrimoniously</strong>（adv. 尖刻地說話）：<em>He spoke acrimoniously about his former partners.</em></li>
+          </ul>
+        </div>
+
+        <div class="page-footer-num">
+          <span>第 18 頁</span>
+          <span>字根篇 001 acid, acri</span>
+        </div>
+      </section>
+
+<!-- ==================== 第 19 頁 <section> 區塊（貼入 .main-wrap） ==================== -->
+<section id="page-19" class="page-block" data-page="19">
+  <div class="page-header-meta">
+    <div><strong>頁碼：第 19 頁</strong>｜單元：字根篇 002 aer</div>
+    <span style="color:#6b7280;font-size:0.9rem;">單字解析</span>
+  </div>
+
+  <div class="unit-banner">
+    <div class="unit-num">002</div>
+    <div>
+      <span class="unit-root">aer</span>
+      <div class="unit-meaning">空氣、空中、航空</div>
+    </div>
+  </div>
+
+  <div class="master-guide">
+    <span class="master-badge">大師指南</span>
+    aer 在希臘文裡就是「空氣」的意思，有 aer 的單字則和「空氣、大氣層、天空」等有關。aero 為其變化型。
+  </div>
+
+  <div class="coach-box">
+    <h4>一、正確解答與秒殺口訣｜字根總綱：<strong>aer / aero ＝ 空氣、空中、航空</strong></h4>
+    <ol>
+      <li><strong>抓句型與時態</strong>：字根本身不決定詞性，需看字尾（如 <em>-ify</em> 多作動詞、<em>-drome</em> / <em>-lith</em> / <em>-logy</em> 多作名詞）。</li>
+      <li><strong>抓片語搭配與語意</strong>：<em>aer</em> 為基本形，<em>aero</em> 為複合字常見連結形，皆圍繞大氣、飛行、氣體運作。
+        <blockquote>名師小叮嚀：看到 <em>aero-</em> 開頭的學術或科技詞彙，先拆「空氣／飛行」＋「後半字根」，常可秒懂詞義。</blockquote>
+      </li>
+      <li><strong>完整句意翻譯</strong>：希臘字根 aer / aero 衍生出氣體化、機場、隕石與大氣學等核心詞彙。</li>
+    </ol>
+    <ul>
+      <li><strong>aerobic</strong>（adj. 有氧的）：<em>aerobic exercise</em>（有氧運動）。</li>
+      <li><strong>aerospace</strong>（n. 航太工業）：<em>aerospace engineering</em>（航太工程）。</li>
+    </ul>
+  </div>
+
+  <div class="section-heading">
+    <span>aer 的單字解析</span>
+    <div class="exam-tags">
+      <span class="exam-tag">TOEFL</span>
+      <span class="exam-tag">IELTS</span>
+      <span class="exam-tag">TOEIC</span>
+      <span class="exam-tag">GEPT</span>
+      <span class="exam-tag">大學入學</span>
+      <span class="exam-tag">公務人員考試</span>
+    </div>
+  </div>
+
+  <!-- 單字 1：aerify -->
+  <article class="entry-card">
+    <div class="entry-top">
+      <div>
+        <span class="entry-code">J019-01</span>
+        <span class="entry-word">aerify</span>
+        <span class="entry-ipa">[ˋɛrə͵faɪ]</span>
+        <span class="entry-syl">【aer·i·fy】</span>
+      </div>
+      <div class="exam-tags">
+        <span class="exam-tag">TOEFL</span>
+        <span class="exam-tag">IELTS</span>
+        <span class="exam-tag">TOEIC</span>
+        <span class="exam-tag">GEPT</span>
+        <span class="exam-tag">大學入學</span>
+        <span class="exam-tag">公務人員考試</span>
+      </div>
+    </div>
+    <div class="entry-def">v. 使氣體化、在…注入空氣</div>
+    <div class="formula-box">
+      <div class="formula-part"><strong>aer</strong><span>空氣</span></div>
+      <div class="formula-op">+</div>
+      <div class="formula-part"><strong>ify</strong><span>…化</span></div>
+      <div class="formula-op">=</div>
+      <div class="formula-result"><strong>aerify</strong><span>使氣體化</span></div>
+    </div>
+    <div class="side-note">
+      <strong>●</strong> poisonous gas 表示「毒氣」
+    </div>
+    <div class="example-box">
+      <div class="example-en">The terrorists aerified poisonous gas in the laboratory.</div>
+      <div class="example-zh">恐怖份子在實驗室裡注入有毒氣體。</div>
+    </div>
+  </article>
+
+  <div class="coach-box">
+    <h4>一、正確解答與秒殺口訣｜<strong>aer（空氣）＋ -ify（…化）＝ 使氣體化／注入空氣</strong></h4>
+    <ol>
+      <li><strong>抓句型與時態</strong>：例句主詞為 <em>The terrorists</em>，<em>aerified</em> 為過去簡單式及物動詞，受詞為 <em>poisonous gas</em>。</li>
+      <li><strong>抓片語搭配與語意</strong>：字尾 <em>-ify</em> 屬使動動詞後綴；<em>poisonous gas</em> 為「毒氣」。
+        <blockquote>名師小叮嚀：<em>aerify</em> 拼法為 <em>aer-i-fy</em>（非 <em>aero-</em>），考場拼字題常抓這類母音省略變化。</blockquote>
+      </li>
+      <li><strong>完整句意翻譯</strong>：恐怖份子在實驗室裡注入有毒氣體。</li>
+    </ol>
+    <ul>
+      <li><strong>poison / poisonous</strong>（n. 毒藥；adj. 有毒的）：<em>poisonous fumes</em>（有毒煙霧）。</li>
+      <li><strong>aerate</strong>（v. 通氣、充氣）：<em>aerate the soil</em>（使土壤通氣）。</li>
+    </ul>
+  </div>
+
+  <!-- 單字 2：aerodrome -->
+  <article class="entry-card">
+    <div class="entry-top">
+      <div>
+        <span class="entry-code">J019-02</span>
+        <span class="entry-word">aerodrome</span>
+        <span class="entry-ipa">[ˋɛrə͵drom]</span>
+        <span class="entry-syl">【aero·drome】</span>
+      </div>
+      <div class="exam-tags">
+        <span class="exam-tag">TOEFL</span>
+        <span class="exam-tag">IELTS</span>
+        <span class="exam-tag">TOEIC</span>
+        <span class="exam-tag">GEPT</span>
+        <span class="exam-tag">大學入學</span>
+        <span class="exam-tag">公務人員考試</span>
+      </div>
+    </div>
+    <div class="entry-def">n. 飛機場</div>
+    <div class="formula-box">
+      <div class="formula-part"><strong>aero</strong><span>空中、航空</span></div>
+      <div class="formula-op">+</div>
+      <div class="formula-part"><strong>drome</strong><span>場地</span></div>
+      <div class="formula-op">=</div>
+      <div class="formula-result"><strong>aerodrome</strong><span>飛機場</span></div>
+    </div>
+    <div class="side-note">
+      <strong>●</strong> slide off 表示「滑離、起飛」
+    </div>
+    <div class="example-box">
+      <div class="example-en">A huge helicopter slid off an aerodrome runway.</div>
+      <div class="example-zh">一架巨大的直升機滑離機場跑道。</div>
+    </div>
+  </article>
+
+  <div class="coach-box">
+    <h4>一、正確解答與秒殺口訣｜<strong>aero（航空）＋ drome（場地）＝ 飛機場</strong></h4>
+    <ol>
+      <li><strong>抓句型與時態</strong>：主詞為 <em>A huge helicopter</em>，<em>slid</em> 為 <em>slide</em> 的過去式，搭配 <em>off</em> 表脫離跑道。</li>
+      <li><strong>抓片語搭配與語意</strong>：<em>slide off</em> 為「滑離」；<em>aerodrome runway</em> 指「機場跑道」。
+        <blockquote>名師小叮嚀：<em>-drome</em> 表「跑道／場地」，同族常見 <em>hippodrome</em>（賽馬場）與 <em>velodrome</em>（自由車場）。</blockquote>
+      </li>
+      <li><strong>完整句意翻譯</strong>：一架巨大的直升機滑離機場跑道。</li>
+    </ol>
+    <ul>
+      <li><strong>runway</strong>（n. 跑道）：<em>clear the runway</em>（清空跑道）。</li>
+      <li><strong>airfield</strong>（n. 飛機場／起降場）：<em>military airfield</em>（軍用機場）。</li>
+    </ul>
+  </div>
+
+  <!-- 單字 3：aerolith -->
+  <article class="entry-card">
+    <div class="entry-top">
+      <div>
+        <span class="entry-code">J019-03</span>
+        <span class="entry-word">aerolith</span>
+        <span class="entry-ipa">[ˋɛrəlɪθ]</span>
+        <span class="entry-syl">【aer·o·lith】</span>
+      </div>
+      <div class="exam-tags">
+        <span class="exam-tag">TOEFL</span>
+        <span class="exam-tag">IELTS</span>
+        <span class="exam-tag">TOEIC</span>
+        <span class="exam-tag">GEPT</span>
+        <span class="exam-tag">大學入學</span>
+        <span class="exam-tag">公務人員考試</span>
+      </div>
+    </div>
+    <div class="entry-def">n. 隕石</div>
+    <div class="formula-box">
+      <div class="formula-part"><strong>aero</strong><span>空中</span></div>
+      <div class="formula-op">+</div>
+      <div class="formula-part"><strong>lith</strong><span>石頭</span></div>
+      <div class="formula-op">=</div>
+      <div class="formula-result"><strong>aerolith</strong><span>隕石</span></div>
+    </div>
+    <div class="side-note">
+      <strong>●</strong> aerolith = aerolite 表示「隕石」
+    </div>
+    <div class="example-box">
+      <div class="example-en">To search the mysterious aerolith on that island, the scientists began the travel of their exploration.</div>
+      <div class="example-zh">為了尋找那座島上的神秘隕石，科學家們展開了探險之旅。</div>
+    </div>
+  </article>
+
+  <div class="coach-box">
+    <h4>一、正確解答與秒殺口訣｜<strong>aero（空中）＋ lith（石頭）＝ 空中掉下來的石頭（隕石）</strong></h4>
+    <ol>
+      <li><strong>抓句型與時態</strong>：句首 <em>To search...</em> 為不定詞片語作目的狀語，主句 <em>began</em> 為過去簡單式。</li>
+      <li><strong>抓片語搭配與語意</strong>：<em>aerolith</em> 與 <em>aerolite</em> 為同義拼法；<em>lith</em> 表「石頭」。
+        <blockquote>名師小叮嚀：看到 <em>-lith</em> 聯想石器時代詞彙，如 <em>monolith</em>（巨石碑）、<em>Paleolithic</em>（舊石器時代）。</blockquote>
+      </li>
+      <li><strong>完整句意翻譯</strong>：為了尋找那座島上的神秘隕石，科學家們展開了探險之旅。</li>
+    </ol>
+    <ul>
+      <li><strong>meteorite</strong>（n. 隕石）：<em>impact crater of a meteorite</em>（隕石撞擊坑）。</li>
+      <li><strong>exploration</strong>（n. 探險、探索）：<em>space exploration</em>（太空探索）。</li>
+    </ul>
+  </div>
+
+  <!-- 單字 4：aerology -->
+  <article class="entry-card">
+    <div class="entry-top">
+      <div>
+        <span class="entry-code">J019-04</span>
+        <span class="entry-word">aerology</span>
+        <span class="entry-ipa">[͵ɛəˋralədʒɪ]</span>
+        <span class="entry-syl">【aer·ol·o·gy】</span>
+      </div>
+      <div class="exam-tags">
+        <span class="exam-tag">TOEFL</span>
+        <span class="exam-tag">IELTS</span>
+        <span class="exam-tag">TOEIC</span>
+        <span class="exam-tag">GEPT</span>
+        <span class="exam-tag">大學入學</span>
+        <span class="exam-tag">公務人員考試</span>
+      </div>
+    </div>
+    <div class="entry-def">n. 大氣學、氣象學</div>
+    <div class="formula-box">
+      <div class="formula-part"><strong>aero</strong><span>空氣</span></div>
+      <div class="formula-op">+</div>
+      <div class="formula-part"><strong>logy</strong><span>學術、學科</span></div>
+      <div class="formula-op">=</div>
+      <div class="formula-result"><strong>aerology</strong><span>大氣學</span></div>
+    </div>
+    <div class="example-box">
+      <div class="example-en">Aerology is a science concerned about the observation and research of ozone, radioactivity, and longwave radiation.</div>
+      <div class="example-zh">大氣學是一門和臭氧層、放射線及長波輻射觀察及研究相關的科學。</div>
+    </div>
+    <div class="side-note">
+      <strong>●</strong> ozone 表示「臭氧」；radioacitivity <span class="handwritten">【原圖拼字誤植，正確應為 radioactivity】</span> 表示「放射線」；radiation 表示「輻射」；be concerned about 表示「相關的、有關的」
+    </div>
+  </article>
+
+  <div class="coach-box">
+    <h4>一、正確解答與秒殺口訣｜<strong>aero（空氣）＋ -logy（學科）＝ 大氣學／氣象學</strong></h4>
+    <ol>
+      <li><strong>抓句型與時態</strong>：主詞 <em>Aerology</em> 為不可數專有名詞／學科，動詞用 <em>is</em>；<em>concerned about...</em> 為過去分詞片語作後位修飾。</li>
+      <li><strong>抓片語搭配與語意</strong>：<em>be concerned about</em> 表「與…有關／關注」；注意原圖側註 <em>radioacitivity</em> 為拼字瑕疵（缺 <em>t</em>）。
+        <blockquote>名師小叮嚀：托福與雅思閱讀常考並列名詞片語（如 <em>ozone, radioactivity, and longwave radiation</em>），先抓核心名詞再看修飾語。</blockquote>
+      </li>
+      <li><strong>完整句意翻譯</strong>：大氣學是一門和臭氧層、放射線及長波輻射觀察及研究相關的科學。</li>
+    </ol>
+    <ul>
+      <li><strong>ozone layer</strong>（n. 臭氧層）：<em>depletion of the ozone layer</em>（臭氧層耗損）。</li>
+      <li><strong>meteorology</strong>（n. 氣象學）：<em>study meteorology</em>（研讀氣象學）。</li>
+    </ul>
+  </div>
+
+  <div class="page-footer-num">
+    <span>第 19 頁</span>
+    <span>字根篇 002 aer</span>
+  </div>
+</section>
+<!-- ==================== 第 20 頁 <section> 區塊（貼入 .main-wrap） ==================== -->
+<section id="page-20" class="page-block" data-page="20">
+  <div class="page-header-meta">
+    <div><strong>頁碼：第 20 頁</strong>｜單元：aer(o) 的常用衍生字、字根篇 003 act</div>
+    <span style="color:#6b7280;font-size:0.9rem;">衍生字與單字解析</span>
+  </div>
+
+  <!-- 上半部：aer(o) 的常用衍生字 -->
+  <div class="section-heading">
+    <span>aer(o) 的常用衍生字</span>
+  </div>
+
+  <table class="deriv-table">
+    <thead>
+      <tr>
+        <th style="width:45%;">必背關鍵字</th>
+        <th style="width:55%;">衍生字</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <strong>aerify</strong> [ˋɛrə͵faɪ]<br>
+          v. 使氣體化、在…注入空氣
+        </td>
+        <td>
+          • <strong>aerification</strong> [͵ɛrɪfɪˋkeʃən] n. 氣化<br>
+          • <strong>aeriform</strong> [ˋɛrə͵fɔrm] a. 氣狀的、氣體的
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <strong>aerodrome</strong> [ˋɛrə͵drom]<br>
+          n. 飛機場
+        </td>
+        <td>
+          • <strong>aeroplane</strong> [ˋɛrə͵plen] n. 飛機<br>
+          • <strong>aerogram</strong> [ˋɛrə͵græm] n. 無線電報
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="coach-box">
+    <h4>一、正確解答與秒殺口訣｜<strong>-ification（名詞化）｜-form（形狀）｜-plane（平面／機翼）｜-gram（記載）</strong></h4>
+    <ol>
+      <li><strong>抓句型與時態</strong>：衍生字表皆為名詞與形容詞擴充，解題先看空格需填「氣化行為（<em>aerification</em>）」或「氣態屬性（<em>aeriform</em>）」。</li>
+      <li><strong>抓片語搭配與語意</strong>：<em>aeroplane</em> 為英式／傳統「飛機」（美式多用 <em>airplane</em>）；<em>aerogram</em> 為航空無線電報。
+        <blockquote>名師小叮嚀：<em>aeriform</em> 由 <em>aeri-</em>＋<em>-form</em> 組成，指「呈氣體狀的」，與化學／物理閱讀常見的 <em>gaseous</em> 可作同義聯想。</blockquote>
+      </li>
+      <li><strong>完整句意翻譯</strong>：承接第 19 頁 <em>aer / aero</em> 字根，補充氣化、氣狀、飛機與無線電報等延伸詞彙。</li>
+    </ol>
+    <ul>
+      <li><strong>gaseous state</strong>（n. 氣態）：<em>Water changes into a gaseous state when boiled.</em></li>
+      <li><strong>airmail / aerogram</strong>（n. 航空郵件／航空信箋）：<em>Send the letter by airmail.</em></li>
+    </ul>
+  </div>
+
+  <!-- 下半部：003 act -->
+  <div class="unit-banner">
+    <div class="unit-num">003</div>
+    <div>
+      <span class="unit-root">act</span>
+      <div class="unit-meaning">做、行動</div>
+    </div>
+  </div>
+
+  <div class="master-guide">
+    <span class="master-badge">大師指南</span>
+    字根 act 有「做」、「執行」或「行動」之意，所構成的單字跟「行動、動作、行程」等相關。有時變化為 ag, agi。
+  </div>
+
+  <div class="coach-box">
+    <h4>一、正確解答與秒殺口訣｜字根總綱：<strong>act / ag / agi ＝ 做、行動、驅動</strong></h4>
+    <ol>
+      <li><strong>抓句型與時態</strong>：字根本身依後綴轉換詞性，如 <em>-ion</em>（名詞）、<em>-ate</em>（動詞）、<em>-ive</em>（形容詞）。</li>
+      <li><strong>抓片語搭配與語意</strong>：看到 <em>act</em> 除「行動」外，亦常考「法案、戲劇幕次、表演、採取措施」。
+        <blockquote>名師小叮嚀：變化型 <em>ag / agi</em> 常見於 <em>agent</em>（代理人）、<em>agitate</em>（煽動、攪動），與 <em>act</em> 屬同一核心語意網。</blockquote>
+      </li>
+      <li><strong>完整句意翻譯</strong>：act 字根涵蓋日常動作、法律條文、舞台演出與主動狀態。</li>
+    </ol>
+    <ul>
+      <li><strong>enact</strong>（v. 制定法律、扮演）：<em>enact a new law</em>（制定新法）。</li>
+      <li><strong>transaction</strong>（n. 交易、辦理）：<em>online transaction</em>（線上交易）。</li>
+    </ul>
+  </div>
+
+  <div class="section-heading">
+    <span>act 的單字解析</span>
+    <div class="exam-tags">
+      <span class="exam-tag">TOEFL</span>
+      <span class="exam-tag">IELTS</span>
+      <span class="exam-tag">TOEIC</span>
+      <span class="exam-tag">GEPT</span>
+      <span class="exam-tag">大學入學</span>
+      <span class="exam-tag">公務人員考試</span>
+    </div>
+  </div>
+
+  <!-- 單字 1：act -->
+  <article class="entry-card">
+    <div class="entry-top">
+      <div>
+        <span class="entry-code">J020-01</span>
+        <span class="entry-word">act</span>
+        <span class="entry-ipa">[ækt]</span>
+        <span class="entry-syl">【act】</span>
+      </div>
+      <div class="exam-tags">
+        <span class="exam-tag">TOEFL</span>
+        <span class="exam-tag">IELTS</span>
+        <span class="exam-tag">TOEIC</span>
+        <span class="exam-tag">GEPT</span>
+        <span class="exam-tag">大學入學</span>
+        <span class="exam-tag">公務人員考試</span>
+      </div>
+    </div>
+    <div class="entry-def">n. 行為、法案、節目、幕 v. 表現、舉動</div>
+    <div class="side-note">
+      <strong>●</strong> get one's act together 表示「冷靜下來仔細籌劃」
+    </div>
+    <div class="example-box">
+      <div class="example-en">She did not act well at the commercial audition.</div>
+      <div class="example-zh">她在廣告試鏡時表現不盡理想。</div>
+    </div>
+  </article>
+
+  <div class="coach-box">
+    <h4>一、正確解答與秒殺口訣｜<strong>act ＝ 演（v.）／幕、法案、行為（n.）</strong></h4>
+    <ol>
+      <li><strong>抓句型與時態</strong>：例句 <em>did not act</em> 為過去簡單式否定句，<em>well</em> 副詞修飾動詞 <em>act</em>。</li>
+      <li><strong>抓片語搭配與語意</strong>：<em>get one's act together</em> 為高頻片語，意為「冷靜下來仔細籌劃／振作整頓」。
+        <blockquote>名師小叮嚀：在公職與新聞英語中，<em>Act</em> 大寫常指「法案」（如 <em>Freedom of Information Act</em>）。</blockquote>
+      </li>
+      <li><strong>完整句意翻譯</strong>：她在廣告試鏡時表現不盡理想。</li>
+    </ol>
+    <ul>
+      <li><strong>audition</strong>（n./v. 試鏡）：<em>attend a commercial audition</em>（參加廣告試鏡）。</li>
+      <li><strong>act as</strong>（phr. 擔任、充當）：<em>He acted as a mediator.</em></li>
+    </ul>
+  </div>
+
+  <!-- 單字 2：action -->
+  <article class="entry-card">
+    <div class="entry-top">
+      <div>
+        <span class="entry-code">J020-02</span>
+        <span class="entry-word">action</span>
+        <span class="entry-ipa">[ˋækʃən]</span>
+        <span class="entry-syl">【ac·tion】</span>
+      </div>
+      <div class="exam-tags">
+        <span class="exam-tag">TOEFL</span>
+        <span class="exam-tag">IELTS</span>
+        <span class="exam-tag">TOEIC</span>
+        <span class="exam-tag">GEPT</span>
+        <span class="exam-tag">大學入學</span>
+        <span class="exam-tag">公務人員考試</span>
+      </div>
+    </div>
+    <div class="entry-def">n. 行動、動作、作用、訴訟</div>
+    <div class="formula-box">
+      <div class="formula-part"><strong>act</strong><span>動作</span></div>
+      <div class="formula-op">+</div>
+      <div class="formula-part"><strong>ion</strong><span>情況、行動</span></div>
+      <div class="formula-op">=</div>
+      <div class="formula-result"><strong>action</strong><span>行動</span></div>
+    </div>
+    <div class="side-note">
+      <strong>●</strong> take action 表示「採取行動」；put into action 表示「把…付諸實施」
+    </div>
+    <div class="example-box">
+      <div class="example-en">Actions speak louder than words.</div>
+      <div class="example-zh">坐而言不如起而行。</div>
+    </div>
+  </article>
+
+  <div class="coach-box">
+    <h4>一、正確解答與秒殺口訣｜<strong>act（動作）＋ -ion（名詞）＝ 行動／訴訟</strong></h4>
+    <ol>
+      <li><strong>抓句型與時態</strong>：諺語 <em>Actions speak louder than words.</em> 為現在簡單式，<em>Actions</em> 作複數主詞故動詞用 <em>speak</em>。</li>
+      <li><strong>抓片語搭配與語意</strong>：<em>take action</em>（採取行動）、<em>put into action</em>（付諸實施）；法律語境中亦可指「訴訟」（<em>legal action</em>）。
+        <blockquote>名師小叮嚀：<em>action</em> 在法律或商務閱讀中常考「訴訟／求償」，不要只背「動作」。</blockquote>
+      </li>
+      <li><strong>完整句意翻譯</strong>：坐而言不如起而行（行動勝於空談）。</li>
+    </ol>
+    <ul>
+      <li><strong>take legal action</strong>（phr. 採取法律行動）：<em>The company threatened to take legal action.</em></li>
+      <li><strong>in action</strong>（phr. 運作中、在交戰中）：<em>see the new system in action</em>。</li>
+    </ul>
+  </div>
+
+  <!-- 單字 3：activate -->
+  <article class="entry-card">
+    <div class="entry-top">
+      <div>
+        <span class="entry-code">J020-03</span>
+        <span class="entry-word">activate</span>
+        <span class="entry-ipa">[ˋæktə͵vet]</span>
+        <span class="entry-syl">【ac·ti·vate】</span>
+      </div>
+      <div class="exam-tags">
+        <span class="exam-tag">IELTS</span>
+        <span class="exam-tag">TOEIC</span>
+        <span class="exam-tag">GEPT</span>
+        <span class="exam-tag">公務人員考試</span>
+      </div>
+    </div>
+    <div class="entry-def">v. 使活潑、使活動起來</div>
+    <div class="formula-box">
+      <div class="formula-part"><strong>activ</strong><span>動作</span></div>
+      <div class="formula-op">+</div>
+      <div class="formula-part"><strong>ate</strong><span>行動</span></div>
+      <div class="formula-op">=</div>
+      <div class="formula-result"><strong>activate</strong><span>使活動起來</span></div>
+    </div>
+    <div class="side-note">
+      <strong>●</strong> alarm 表示「鬧鐘、警報器」
+    </div>
+    <div class="example-box">
+      <div class="example-en">The smoke activated the fire alarms.</div>
+      <div class="example-zh">那股煙啟動了火災警報器。</div>
+    </div>
+  </article>
+
+  <div class="coach-box">
+    <h4>一、正確解答與秒殺口訣｜<strong>activ（動作）＋ -ate（使動）＝ 啟動／使活動起來</strong></h4>
+    <ol>
+      <li><strong>抓句型與時態</strong>：主詞為 <em>The smoke</em>（不可數單數），<em>activated</em> 為過去簡單式及物動詞，受詞為 <em>the fire alarms</em>。</li>
+      <li><strong>抓片語搭配與語意</strong>：<em>activate an alarm / account / mode</em> 為科技與安全領域常見搭配。
+        <blockquote>名師小叮嚀：與 <em>deactivate</em>（停用、解除啟動）為反義詞，多益與科技考題常互為干擾選項。</blockquote>
+      </li>
+      <li><strong>完整句意翻譯</strong>：那股煙啟動了火災警報器。</li>
+    </ol>
+    <ul>
+      <li><strong>fire alarm</strong>（n. 火災警報器）：<em>trigger the fire alarm</em>（觸發火災警報）。</li>
+      <li><strong>activation</strong>（n. 啟動、活化）：<em>account activation</em>（帳號啟用）。</li>
+    </ul>
+  </div>
+
+  <!-- 單字 4：active -->
+  <article class="entry-card">
+    <div class="entry-top">
+      <div>
+        <span class="entry-code">J020-04</span>
+        <span class="entry-word">active</span>
+        <span class="entry-ipa">[ˋæktɪv]</span>
+        <span class="entry-syl">【ac·tive】</span>
+      </div>
+      <div class="exam-tags">
+        <span class="exam-tag">TOEFL</span>
+        <span class="exam-tag">IELTS</span>
+        <span class="exam-tag">TOEIC</span>
+        <span class="exam-tag">GEPT</span>
+        <span class="exam-tag">大學入學</span>
+        <span class="exam-tag">公務人員考試</span>
+      </div>
+    </div>
+    <div class="entry-def">a. 活潑的、活躍的、積極的</div>
+    <div class="formula-box">
+      <div class="formula-part"><strong>act</strong><span>動作</span></div>
+      <div class="formula-op">+</div>
+      <div class="formula-part"><strong>ive</strong><span>有…特質的</span></div>
+      <div class="formula-op">=</div>
+      <div class="formula-result"><strong>active</strong><span>活潑的</span></div>
+    </div>
+    <div class="side-note">
+      <strong>●</strong> no longer 表示「不再」
+    </div>
+    <div class="example-box">
+      <div class="example-en">[OCR 模糊：句尾與中譯於原圖底部裁切／遮擋] <span class="handwritten">【缺漏：原圖未完整顯示】</span></div>
+    </div>
+  </article>
+
+  <div class="coach-box">
+    <h4>一、正確解答與秒殺口訣｜<strong>act（動作）＋ -ive（形容詞）＝ 活躍的／積極的</strong></h4>
+    <ol>
+      <li><strong>抓句型與時態</strong>：<em>active</em> 為形容詞，可作表語（<em>be active in...</em>）或定語；原圖第 20 頁底部例句因裁切未完整呈現。
+        <table class="analysis-table">
+          <thead>
+            <tr><th>項目</th><th>判斷結果</th><th>原因說明</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>原圖例句</td><td>[無法辨識：請確認原圖]</td><td>底部遭裁切／遮擋，未見完整英文句與中譯。</td></tr>
+          </tbody>
+        </table>
+      </li>
+      <li><strong>抓片語搭配與語意</strong>：<em>no longer</em> 表「不再」（常置於 be 動詞後、一般動詞前）。
+        <blockquote>名師小叮嚀：<em>active</em> 搭配 <em>volcano</em> 指「活火山」；搭配 <em>voice</em> 指「主動語態」。</blockquote>
+      </li>
+      <li><strong>完整句意翻譯</strong>：本條目側註提示 <em>no longer</em>（不再），完整例句請以原書第 20～21 頁為準。</li>
+    </ol>
+    <ul>
+      <li><strong>take an active part in</strong>（phr. 積極參與）：<em>She takes an active part in school clubs.</em></li>
+      <li><strong>no longer</strong>（adv. 不再）：<em>He is no longer an active member.</em></li>
+    </ul>
+  </div>
+
+  <div class="page-footer-num">
+    <span>第 20 頁</span>
+    <span>aer(o) 衍生字＆字根篇 003 act</span>
+  </div>
+</section>
+<!-- ==================== 第 21 頁 <section> 區塊（貼入 .main-wrap） ==================== -->
+<section id="page-21" class="page-block" data-page="21">
+  <div class="page-header-meta">
+    <div><strong>頁碼：第 21 頁</strong>｜單元：字根篇 003 act（續）</div>
+    <span style="color:#6b7280;font-size:0.9rem;">單字解析</span>
+  </div>
+
+  <!-- 跨頁承接：第 20 頁 active 例句 -->
+  <div class="entry-card" style="margin-top:0;background:#fafafa;">
+    <div class="side-note" style="margin-top:0;">
+      <strong>【承接第 20 頁 J020-04 active 例句】</strong>
+    </div>
+    <div class="example-box">
+      <div class="example-en">At seventy, he's no longer very active.</div>
+      <div class="example-zh">七十歲的時候，他不再活躍了。</div>
+    </div>
+  </div>
+
+  <div class="coach-box">
+    <h4>一、正確解答與秒殺口訣｜<strong>At seventy ＝ 當七十歲時｜no longer ＝ 不再</strong></h4>
+    <ol>
+      <li><strong>抓句型與時態</strong>：<em>At seventy</em> 為時間介系詞片語，主句 <em>he's (= he is) no longer very active</em> 為現在簡單式，<em>active</em> 作主詞補語。</li>
+      <li><strong>抓片語搭配與語意</strong>：<em>no longer</em> 置於 be 動詞 <em>is</em> 之後、形容詞 <em>active</em> 之前，表示狀態不再持續。
+        <blockquote>名師小叮嚀：<em>no longer</em> 等於 <em>not... any longer</em>，改寫句型時注意助動詞與句尾位置變化。</blockquote>
+      </li>
+      <li><strong>完整句意翻譯</strong>：七十歲的時候，他不再活躍了。</li>
+    </ol>
+    <ul>
+      <li><strong>not... any longer</strong>（phr. 不再）：<em>He is not very active any longer.</em></li>
+    </ul>
+  </div>
+
+  <!-- 單字 1：actual -->
+  <article class="entry-card">
+    <div class="entry-top">
+      <div>
+        <span class="entry-code">J021-01</span>
+        <span class="entry-word">actual</span>
+        <span class="entry-ipa">[ˋæktʃʊəl]</span>
+        <span class="entry-syl">【ac·tu·al】</span>
+      </div>
+      <div class="exam-tags">
+        <span class="exam-tag">TOEFL</span>
+        <span class="exam-tag">IELTS</span>
+        <span class="exam-tag">TOEIC</span>
+        <span class="exam-tag">GEPT</span>
+        <span class="exam-tag">大學入學</span>
+        <span class="exam-tag">公務人員考試</span>
+      </div>
+    </div>
+    <div class="entry-def">a. 事實的、實際的</div>
+    <div class="formula-box">
+      <div class="formula-part"><strong>act</strong><span>動作、行為</span></div>
+      <div class="formula-op">+</div>
+      <div class="formula-part"><strong>ual</strong><span>屬於…的、與…有關的</span></div>
+      <div class="formula-op">=</div>
+      <div class="formula-result"><strong>actual</strong><span>事實的</span></div>
+    </div>
+    <div class="side-note">
+      <strong>●</strong> in actual fact = actually 表示「實際上、事實上」；as…as 表示「和…一樣」
+    </div>
+    <div class="example-box">
+      <div class="example-en">In actual fact, he is not as stupid as you think he is.</div>
+      <div class="example-zh">實際上，他不像你想的那麼傻。</div>
+    </div>
+  </article>
+
+  <div class="coach-box">
+    <h4>一、正確解答與秒殺口訣｜<strong>act（行動）＋ -ual（…的）＝ 實際發生的（事實的）</strong></h4>
+    <ol>
+      <li><strong>抓句型與時態</strong>：句首 <em>In actual fact</em> 作副詞片語修飾全句；<em>not as stupid as...</em> 為同級比較否定句型。</li>
+      <li><strong>抓片語搭配與語意</strong>：<em>in actual fact</em> ＝ <em>in fact</em> ＝ <em>actually</em>，用於轉折或強調事實。
+        <blockquote>名師小叮嚀：<em>actual</em> 只能放在名詞前（如 <em>the actual cost</em>），不可像 <em>real</em> 或 <em>true</em> 一樣單獨放句尾作表語（不可說 *The story is actual）。</blockquote>
+      </li>
+      <li><strong>完整句意翻譯</strong>：實際上，他不像你想的那麼傻。</li>
+    </ol>
+    <ul>
+      <li><strong>actual cost</strong>（n. 實際成本）：<em>The actual cost exceeded the budget.</em></li>
+      <li><strong>in actual fact / actually</strong>（adv. 實際上）：<em>Actually, I prefer staying home.</em></li>
+    </ul>
+  </div>
+
+  <!-- 單字 2：agenda -->
+  <article class="entry-card">
+    <div class="entry-top">
+      <div>
+        <span class="entry-code">J021-02</span>
+        <span class="entry-word">agenda</span>
+        <span class="entry-ipa">[əˋdʒɛndə]</span>
+        <span class="entry-syl">【agen·da】</span>
+      </div>
+      <div class="exam-tags">
+        <span class="exam-tag">TOEFL</span>
+        <span class="exam-tag">IELTS</span>
+        <span class="exam-tag">TOEIC</span>
+        <span class="exam-tag">GEPT</span>
+        <span class="exam-tag">大學入學</span>
+        <span class="exam-tag">公務人員考試</span>
+      </div>
+    </div>
+    <div class="entry-def">n. 議程、工作事項</div>
+    <div class="formula-box">
+      <div class="formula-part"><strong>ag</strong><span>做</span></div>
+      <div class="formula-op">+</div>
+      <div class="formula-part"><strong>end</strong><span>名詞字尾</span></div>
+      <div class="formula-op">+</div>
+      <div class="formula-part"><strong>a</strong><span>表示複數</span></div>
+      <div class="formula-op">=</div>
+      <div class="formula-result"><strong>agenda</strong><span>議程</span></div>
+    </div>
+    <div class="example-box">
+      <div class="example-en">What's on the agenda this morning?</div>
+      <div class="example-zh">今天早上的議程是什麼？</div>
+    </div>
+    <div class="side-note">
+      <strong>●</strong> schedule, timetable 表示「日程安排表、時間表」；agenda 原是 agendum 的複數，但是現在 agendum 已不常用。
+    </div>
+  </article>
+
+  <div class="coach-box">
+    <h4>一、正確解答與秒殺口訣｜<strong>ag（做）＋ -end（名詞）＋ -a（複數）＝ 要做的事（議程）</strong></h4>
+    <ol>
+      <li><strong>抓句型與時態</strong>：<em>What's on the agenda...?</em> 為現在簡單式問句，注意介系詞固定用 <em>on</em>（在議程表上）。</li>
+      <li><strong>抓片語搭配與語意</strong>：<em>agenda</em> 雖源自拉丁複數 <em>agendum</em>，現代英語中視為單數可數名詞（搭配 <em>is</em>，複數為 <em>agendas</em>）。
+        <blockquote>名師小叮嚀：多益商務英語高頻考點：<em>on the agenda</em>（列入議程）、<em>hidden agenda</em>（不可告人的目的／私心）。</blockquote>
+      </li>
+      <li><strong>完整句意翻譯</strong>：今天早上的議程是什麼？</li>
+    </ol>
+    <ul>
+      <li><strong>hidden agenda</strong>（n. 隱含的企圖／私心）：<em>He has a hidden agenda.</em></li>
+      <li><strong>top of the agenda</strong>（phr. 首要議程）：<em>Budget cuts are at the top of the agenda.</em></li>
+    </ul>
+  </div>
+
+  <!-- 單字 3：agent -->
+  <article class="entry-card">
+    <div class="entry-top">
+      <div>
+        <span class="entry-code">J021-03</span>
+        <span class="entry-word">agent</span>
+        <span class="entry-ipa">[ˋedʒənt]</span>
+        <span class="entry-syl">【a·gent】</span>
+      </div>
+      <div class="exam-tags">
+        <span class="exam-tag">TOEFL</span>
+        <span class="exam-tag">IELTS</span>
+        <span class="exam-tag">TOEIC</span>
+        <span class="exam-tag">GEPT</span>
+        <span class="exam-tag">大學入學</span>
+        <span class="exam-tag">公務人員考試</span>
+      </div>
+    </div>
+    <div class="entry-def">n. 代理（商、人）</div>
+    <div class="formula-box">
+      <div class="formula-part"><strong>ag</strong><span>執行</span></div>
+      <div class="formula-op">+</div>
+      <div class="formula-part"><strong>ent</strong><span>執行或引發行動的人</span></div>
+      <div class="formula-op">=</div>
+      <div class="formula-result"><strong>agent</strong><span>代理（商、人）</span></div>
+    </div>
+    <div class="side-note">
+      <strong>●</strong> merchandise 表示「商品、貨物」
+    </div>
+    <div class="example-box">
+      <div class="example-en">Our agent in Hong Kong will ship the merchandise.</div>
+      <div class="example-zh">我們香港的代理商將運送貨物。</div>
+    </div>
+  </article>
+
+  <div class="coach-box">
+    <h4>一、正確解答與秒殺口訣｜<strong>ag（執行）＋ -ent（人）＝ 代為執行的人（代理商／特務）</strong></h4>
+    <ol>
+      <li><strong>抓句型與時態</strong>：主詞為 <em>Our agent in Hong Kong</em>，<em>will ship</em> 為未來簡單式，受詞 <em>the merchandise</em> 為不可數名詞。</li>
+      <li><strong>抓片語搭配與語意</strong>：<em>ship</em> 在商務中作動詞表「運送、出貨」；<em>agent</em> 可指代理商、經紀人或情報特務。
+        <blockquote>名師小叮嚀：多益閱讀常考 <em>real estate agent</em>（房仲）、<em>travel agent</em>（旅行社專員）與不可數名詞 <em>merchandise</em>（商品，不可加 s）。</blockquote>
+      </li>
+      <li><strong>完整句意翻譯</strong>：我們香港的代理商將運送貨物。</li>
+    </ol>
+    <ul>
+      <li><strong>real estate agent</strong>（n. 房地產經紀人）：<em>Consult a real estate agent.</em></li>
+      <li><strong>agency</strong>（n. 代理機構、仲介公司）：<em>an advertising agency</em>（廣告公司）。</li>
+    </ul>
+  </div>
+
+  <!-- 單字 4：agile -->
+  <article class="entry-card">
+    <div class="entry-top">
+      <div>
+        <span class="entry-code">J021-04</span>
+        <span class="entry-word">agile</span>
+        <span class="entry-ipa">[ˋædʒaɪl]</span>
+        <span class="entry-syl">【ag·ile】</span>
+      </div>
+      <div class="exam-tags">
+        <span class="exam-tag">TOEFL</span>
+        <span class="exam-tag">IELTS</span>
+        <span class="exam-tag">TOEIC</span>
+        <span class="exam-tag">GEPT</span>
+        <span class="exam-tag">大學入學</span>
+        <span class="exam-tag">公務人員考試</span>
+      </div>
+    </div>
+    <div class="entry-def">a. 輕快的、敏捷的、靈活的</div>
+    <div class="formula-box">
+      <div class="formula-part"><strong>ag</strong><span>行動</span></div>
+      <div class="formula-op">+</div>
+      <div class="formula-part"><strong>ile</strong><span>屬於…的</span></div>
+      <div class="formula-op">=</div>
+      <div class="formula-result"><strong>agile</strong><span>敏捷的</span></div>
+    </div>
+    <div class="side-note">
+      <strong>●</strong> antelope 表示「羚羊」
+    </div>
+    <div class="example-box">
+      <div class="example-en">The antelope is very agile.</div>
+      <div class="example-zh">羚羊非常地敏捷。</div>
+    </div>
+  </article>
+
+  <div class="coach-box">
+    <h4>一、正確解答與秒殺口訣｜<strong>ag（行動）＋ -ile（…的）＝ 行動靈活的（敏捷的）</strong></h4>
+    <ol>
+      <li><strong>抓句型與時態</strong>：主詞為 <em>The antelope</em>，<em>is very agile</em> 為現在簡單式主詞補語結構。</li>
+      <li><strong>抓片語搭配與語意</strong>：除了形容身體「敏捷」，亦可形容頭腦「機敏」（<em>an agile mind</em>）。
+        <blockquote>名師小叮嚀：注意發音 <em>[ˋædʒaɪl]</em>（美式亦可讀 <em>[ˋædʒəl]</em>），同義詞為 <em>nimble</em>（靈巧的）。</blockquote>
+      </li>
+      <li><strong>完整句意翻譯</strong>：羚羊非常地敏捷。</li>
+    </ol>
+    <ul>
+      <li><strong>agility</strong>（n. 敏捷、靈活）：<em>mental agility</em>（思維敏捷）。</li>
+      <li><strong>nimble</strong>（adj. 靈活的、機靈的）：<em>nimble fingers</em>（靈巧的手指）。</li>
+    </ul>
+  </div>
+
+  <!-- 單字 5：agitate -->
+  <article class="entry-card">
+    <div class="entry-top">
+      <div>
+        <span class="entry-code">J021-05</span>
+        <span class="entry-word">agitate</span>
+        <span class="entry-ipa">[ˋædʒə͵tet]</span>
+        <span class="entry-syl">【ag·i·tate】</span>
+      </div>
+      <div class="exam-tags">
+        <span class="exam-tag">TOEFL</span>
+        <span class="exam-tag">IELTS</span>
+        <span class="exam-tag">TOEIC</span>
+        <span class="exam-tag">GEPT</span>
+        <span class="exam-tag">大學入學</span>
+        <span class="exam-tag">公務人員考試</span>
+      </div>
+    </div>
+    <div class="entry-def">v. 鼓動、煽動、激動、使不安定</div>
+    <div class="formula-box">
+      <div class="formula-part"><strong>ag</strong><span>行動</span></div>
+      <div class="formula-op">+</div>
+      <div class="formula-part"><strong>it</strong><span>行走</span></div>
+      <div class="formula-op">+</div>
+      <div class="formula-part"><strong>ate</strong><span>造成…</span></div>
+      <div class="formula-op">=</div>
+      <div class="formula-result"><strong>agitate</strong><span>鼓動</span></div>
+    </div>
+    <div class="side-note">
+      <strong>●</strong> agitate for 表示「鼓動、煽動」
+    </div>
+    <div class="example-box">
+      <div class="example-en">The man is agitating for prison reform.</div>
+      <div class="example-zh">那男子鼓吹監獄改革。</div>
+    </div>
+  </article>
+
+  <div class="coach-box">
+    <h4>一、正確解答與秒殺口訣｜<strong>ag（行動）＋ it（走）＋ -ate（造成）＝ 四處鼓吹煽動／使激動</strong></h4>
+    <ol>
+      <li><strong>抓句型與時態</strong>：<em>is agitating</em> 為現在進行式，後接介系詞 <em>for</em>＋名詞（<em>prison reform</em>）表示推動某事。</li>
+      <li><strong>抓片語搭配與語意</strong>：<em>agitate for...</em>（鼓吹、爭取…）；<em>agitate against...</em>（煽動反對…）。
+        <blockquote>名師小叮嚀：作及物動詞時，<em>agitate</em> 常指「使人焦慮不安」，其形容詞 <em>agitated</em>（焦躁不安的）在閱讀測驗極常見。</blockquote>
+      </li>
+      <li><strong>完整句意翻譯</strong>：那男子鼓吹監獄改革。</li>
+    </ol>
+    <ul>
+      <li><strong>agitated</strong>（adj. 激動的、焦躁不安的）：<em>She seemed very agitated.</em></li>
+      <li><strong>agitation</strong>（n. 煽動、焦慮）：<em>political agitation</em>（政治鼓動）。</li>
+    </ul>
+  </div>
+
+  <!-- 單字 6：enact -->
+  <article class="entry-card">
+    <div class="entry-top">
+      <div>
+        <span class="entry-code">J021-06</span>
+        <span class="entry-word">enact</span>
+        <span class="entry-ipa">[ɪnˋækt]</span>
+        <span class="entry-syl">【en·act】</span>
+      </div>
+      <div class="exam-tags">
+        <span class="exam-tag">TOEFL</span>
+        <span class="exam-tag">IELTS</span>
+        <span class="exam-tag">TOEIC</span>
+        <span class="exam-tag">GEPT</span>
+        <span class="exam-tag">大學入學</span>
+        <span class="exam-tag">公務人員考試</span>
+      </div>
+    </div>
+    <div class="entry-def">v. 扮演、制定法律</div>
+    <div class="formula-box">
+      <div class="formula-part"><strong>en</strong><span>進入、放入</span></div>
+      <div class="formula-op">+</div>
+      <div class="formula-part"><strong>act</strong><span>行動</span></div>
+      <div class="formula-op">=</div>
+      <div class="formula-result"><strong>enact</strong><span>扮演</span></div>
+    </div>
+    <div class="side-note">
+      <strong>●</strong> reform 表示「改革」
+    </div>
+    <div class="example-box">
+      <div class="example-en">Congress enacted an education reform bill.</div>
+      <div class="example-zh">國會制定了一項教育改革法案。</div>
+    </div>
+  </article>
+
+  <div class="coach-box">
+    <h4>一、正確解答與秒殺口訣｜<strong>en（使成為）＋ act（法案／行動）＝ 制定法律／上演</strong></h4>
+    <ol>
+      <li><strong>抓句型與時態</strong>：主詞為 <em>Congress</em>（國會），<em>enacted</em> 為過去簡單式及物動詞，受詞為 <em>an education reform bill</em>。</li>
+      <li><strong>抓片語搭配與語意</strong>：<em>enact a law / bill</em> 為公職與托福高頻固定搭配，意為「制定法律／通過法案」。
+        <blockquote>名師小叮嚀：<em>en-</em> 放字首常具「使…成為」動詞化功能，如 <em>enable</em>（使能夠）、<em>enforce</em>（強制執行）。</blockquote>
+      </li>
+      <li><strong>完整句意翻譯</strong>：國會制定了一項教育改革法案。</li>
+    </ol>
+    <ul>
+      <li><strong>bill</strong>（n. 法案；帳單）：<em>pass a reform bill</em>（通過改革法案）。</li>
+      <li><strong>enactment</strong>（n. 制定、頒布）：<em>the enactment of the law</em>（該法之頒布）。</li>
+    </ul>
+  </div>
+
+  <div class="page-footer-num">
+    <span>第 21 頁</span>
+    <span>字根篇 003 act（續）</span>
+  </div>
+</section>
+
+    </main>
+
+    <footer class="batch-footer">
+      「第 18 頁，共 1 頁」萃取完畢
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const PASSCODE = "1234";
+      const lockScreen = document.getElementById("lockScreen");
+      const passInput = document.getElementById("passInput");
+      const unlockBtn = document.getElementById("unlockBtn");
+      const lockError = document.getElementById("lockError");
+
+      function tryUnlock() {
+        if (passInput.value === PASSCODE) {
+          document.body.classList.remove("locked");
+          lockScreen.style.display = "none";
+        } else {
+          lockError.textContent = "密碼錯誤，請重新輸入。";
+          passInput.value = "";
+          passInput.focus();
+        }
+      }
+
+      unlockBtn.addEventListener("click", tryUnlock);
+      passInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") tryUnlock();
+      });
+
+      // 側邊欄收合與行動版抽屜
+      const sidebarToggleBtn = document.getElementById("sidebarToggleBtn");
+      const navLinks = document.querySelectorAll(".page-nav-link");
+
+      sidebarToggleBtn.addEventListener("click", function () {
+        if (window.innerWidth <= 900) {
+          document.body.classList.toggle("sidebar-open");
+        } else {
+          document.body.classList.toggle("sidebar-collapsed");
+        }
+      });
+
+      navLinks.forEach(function (link) {
+        link.addEventListener("click", function () {
+          if (window.innerWidth <= 900) {
+            document.body.classList.remove("sidebar-open");
+          }
+        });
+      });
+
+      // 手寫筆記顯示／隱藏切換
+      const handwrittenToggleBtn = document.getElementById("handwrittenToggleBtn");
+      handwrittenToggleBtn.addEventListener("click", function () {
+        const isHidden = document.body.classList.toggle("hide-handwritten");
+        handwrittenToggleBtn.classList.toggle("active", isHidden);
+        handwrittenToggleBtn.textContent = isHidden
+          ? "顯示【手寫】筆記（已隱藏）"
+          : "顯示／隱藏【手寫】筆記";
+      });
+
+      // Scroll Spy 閱讀進度高亮
+      const sections = document.querySelectorAll(".page-block");
+      if ("IntersectionObserver" in window && sections.length > 0) {
+        const observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                const page = entry.target.getAttribute("data-page");
+                navLinks.forEach(function (link) {
+                  const active = link.getAttribute("data-page") === page;
+                  link.classList.toggle("active", active);
+                  if (active) {
+                    link.scrollIntoView({ block: "nearest", behavior: "smooth" });
+                  }
+                });
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px" }
+        );
+        sections.forEach(function (sec) { observer.observe(sec); });
+      }
+    })();
+  </script>
+<!-- ==================== 拆音節／台式 K.K. 音標浮動視窗模組（支援單字、片語、句子、語速控制、AI 名師詳解、拖曳調整大小）（開始） ==================== -->
+<style>
+  .gemini-bar { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+  .gemini-input {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 0.85rem;
+    width: 210px;
+  }
+  .pron-topbar-btn.active { background: #2563eb; border-color: #2563eb; }
+  #pronFloatCard {
+    position: fixed; right: 24px; bottom: 24px; width: 480px; max-width: 96vw; max-height: 92vh;
+    background: #1e2024; color: #e8eaed; border: 1px solid #3c4043; border-radius: 16px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5); z-index: 10000; display: none; overflow: hidden;
+    transform-origin: bottom right;
+    flex-direction: column;
+    min-width: 340px; min-height: 260px;
+  }
+  #pronFloatCard.open { display: flex; }
+  .pron-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: #282a2e; border-bottom: 1px solid #3c4043; cursor: move; gap: 8px; flex-shrink: 0; }
+  .pron-word-title { font-size: 1rem; font-weight: 700; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 200px; }
+  .pron-header-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .pron-accent-select { background: #35373c; color: #e8eaed; border: 1px solid #52565b; border-radius: 6px; padding: 3px 6px; font-size: 0.8rem; }
+  .pron-close-btn { background: transparent; border: none; color: #9aa0a6; font-size: 1.25rem; cursor: pointer; }
+  .pron-body { padding: 16px; flex: 1 1 auto; min-height: 0; max-height: 75vh; overflow-y: auto; scrollbar-gutter: stable; }
+  #pronFloatCard.is-resized .pron-body { max-height: none; }
+  .pron-body::-webkit-scrollbar,
+  .pron-breakdown-list::-webkit-scrollbar { width: 8px; height: 8px; }
+  .pron-body::-webkit-scrollbar-thumb,
+  .pron-breakdown-list::-webkit-scrollbar-thumb { background: #52565b; border-radius: 999px; }
+  .pron-body::-webkit-scrollbar-track,
+  .pron-breakdown-list::-webkit-scrollbar-track { background: #181a1d; }
+  .pron-resize-handle {
+    position: absolute; right: 2px; bottom: 2px; width: 18px; height: 18px;
+    cursor: nwse-resize; z-index: 2; touch-action: none;
+    background: linear-gradient(135deg, transparent 45%, #6b7280 45%, #6b7280 55%, transparent 55%, transparent 72%, #9ca3af 72%, #9ca3af 82%, transparent 82%);
+    border-radius: 0 0 12px 0;
+    opacity: 0.78;
+  }
+  .pron-resize-handle:hover { opacity: 1; }
+  .pron-top-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .pron-syllable-big { font-size: 1.25rem; font-weight: 700; color: #8ab4f8; text-decoration: underline; text-underline-offset: 4px; word-break: break-word; line-height: 1.45; }
+  .pron-kk-line { font-size: 0.94rem; color: #e8eaed; margin-top: 6px; word-break: break-word; }
+  .pron-source-line { font-size: 0.78rem; color: #9aa0a6; margin-top: 3px; }
+  .pron-speak-btn { width: 46px; height: 46px; border-radius: 50%; border: none; background: #8ab4f8; color: #171717; font-size: 1.25rem; cursor: pointer; flex-shrink: 0; }
+  .pron-speak-btn.playing { background: #f59e0b; color: #171717; }
+  .pron-breakdown-box { background: #25272c; border: 1px solid #3c4043; border-radius: 12px; padding: 12px 14px; }
+  .pron-breakdown-title { font-size: 0.94rem; font-weight: 700; color: #8ab4f8; margin: 0 0 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .pron-badge { font-size: 0.74rem; background: #35373c; color: #fde68a; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .pron-breakdown-list { margin: 0; padding-left: 18px; font-size: 0.92rem; line-height: 1.7; color: #dadce0; max-height: 168px; overflow-y: auto; scrollbar-gutter: stable; }
+  .pron-kk-chip { color: #fde68a; margin-left: 6px; }
+  .pron-meaning-line { margin-top: 10px; font-size: 0.92rem; color: #a7f3d0; line-height: 1.55; }
+  .pron-summary-line { margin-top: 10px; padding-top: 8px; border-top: 1px solid #3c4043; font-size: 0.84rem; color: #cbd5e1; line-height: 1.55; }
+  .pron-tip { margin-top: 10px; font-size: 0.78rem; color: #9aa0a6; text-align: center; }
+  .pron-audio-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .pron-rate-box { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+  .pron-slow-toggle {
+    background: #35373c; color: #e8eaed; border: 1px solid #52565b;
+    border-radius: 999px; padding: 3px 10px; font-size: 0.78rem; cursor: pointer; white-space: nowrap;
+  }
+  .pron-slow-toggle.active { background: #0f766e; border-color: #14b8a6; color: #ffffff; font-weight: 600; }
+  .pron-rate-row { display: flex; align-items: center; gap: 6px; font-size: 0.76rem; color: #cbd5e1; }
+  .pron-rate-slider { width: 92px; accent-color: #8ab4f8; cursor: pointer; }
+  .pron-rate-val { min-width: 40px; text-align: right; color: #fde68a; font-variant-numeric: tabular-nums; }
+  .pron-repeat-row { display: flex; align-items: center; gap: 6px; font-size: 0.74rem; color: #cbd5e1; flex-wrap: wrap; justify-content: flex-end; }
+  .pron-repeat-item { display: inline-flex; align-items: center; gap: 3px; }
+  .pron-repeat-input {
+    width: 42px; background: #181a1d; color: #fde68a; border: 1px solid #52565b;
+    border-radius: 6px; padding: 1px 4px; font-size: 0.76rem; text-align: center; font-variant-numeric: tabular-nums;
+  }
+
+  /* 01. AI 輸入與名師詳解區塊 */
+  .pron-ai-box {
+    margin-top: 12px; background: #25272c; border: 1px solid #3c4043;
+    border-radius: 12px; padding: 12px 14px;
+  }
+  .pron-ai-header {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 8px; font-size: 0.9rem; font-weight: 700; color: #fde68a;
+  }
+  .pron-ai-toolbar {
+    display: flex; gap: 6px; align-items: center; margin-bottom: 8px; flex-wrap: wrap;
+  }
+  .pron-ai-select {
+    flex: 1; min-width: 170px; background: #181a1d; color: #e8eaed;
+    border: 1px solid #52565b; border-radius: 8px; padding: 5px 8px; font-size: 0.82rem;
+  }
+  .pron-ai-subbtn {
+    background: #35373c; color: #e8eaed; border: 1px solid #52565b;
+    border-radius: 8px; padding: 5px 10px; font-size: 0.8rem; cursor: pointer; white-space: nowrap;
+  }
+  .pron-ai-subbtn:disabled { opacity: 0.6; cursor: not-allowed; }
+  .pron-ai-form { display: flex; gap: 6px; align-items: center; }
+  .pron-ai-input {
+    flex: 1; min-width: 0; background: #181a1d; color: #e8eaed;
+    border: 1px solid #52565b; border-radius: 8px; padding: 7px 10px; font-size: 0.86rem;
+  }
+  .pron-ai-btn {
+    background: #2563eb; color: #fff; border: 1px solid #3b82f6;
+    border-radius: 8px; padding: 7px 12px; font-size: 0.84rem; font-weight: 600;
+    cursor: pointer; white-space: nowrap; flex-shrink: 0;
+  }
+  .pron-ai-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  .pron-ai-toggle-btn {
+    background: #35373c; color: #e8eaed; border: 1px solid #52565b;
+    border-radius: 6px; padding: 2px 8px; font-size: 0.76rem; cursor: pointer;
+  }
+  .pron-ai-output {
+    margin-top: 10px; padding: 10px 12px; background: #181a1d;
+    border: 1px solid #3c4043; border-radius: 8px; font-size: 0.85rem;
+    line-height: 1.65; color: #e8eaed; white-space: pre-wrap; word-break: break-word;
+  }
+  .pron-ai-output blockquote {
+    margin: 6px 0; padding: 6px 10px; border-left: 3px solid #8ab4f8;
+    background: rgba(138, 180, 248, 0.08); color: #fde68a; border-radius: 0 6px 6px 0;
+  }
+</style>
+
+<!-- AI 輸入 Prompt 範本（寫入 HTML） -->
+<template id="aiTutorPromptTemplate"># 你現在是一名精通英語教學法（TESOL）、台灣 108 課綱命題原則的「國中英文測驗專家」與擁有豐富教學經驗的補教業英語名師，擅長用清晰、有條理、好記憶且能快速拿分的方式解析英文文法與選擇題。
+# 你的核心目標是根據我提供的資料，整理生成
+1.音標與詞性（標示 KK 與 IPA 音標）。 
+2.核心中文語意與常見搭配詞（Collocations，各舉 2 組）
+3.補教名師簡短好記的「考場秒殺口訣」。
+4.補教名師三步驟解題法：
+(1). 抓句型與時態：分析空格前後的結構（如主詞、be 動詞、時間副詞、地點片語），並用刪除法先淘汰文法明顯錯誤的選項。
+(2). 抓片語搭配與語意：點出核心考點（如介系詞搭配、詞性、動詞變化等），用引用區塊附上「名師小叮嚀」提醒常見陷阱。
+(3). 完整句意翻譯：附上自然通順的中文翻譯。
+5.詞根/字首/字尾記憶法。
+6. 2 個實用英文例句（1 句生活日常、1 句職場或學術）並附繁體中文翻譯。
+# what is {}? Please tell me in detail.</template>
+
+<div id="pronFloatCard" role="dialog" aria-label="浮動拆音標與單字／片語／句子視窗">
+  <div class="pron-header" id="pronDragHandle">
+    <span class="pron-word-title" id="pronWordTitle">請選取英文單字、片語或句子</span>
+    <div class="pron-header-right">
+      <select id="pronScaleSelect" class="pron-accent-select" aria-label="視窗縮放比例" title="調整視窗大小（25%～200%）">
+        <option value="25">25%</option>
+        <option value="50">50%</option>
+        <option value="75">75%</option>
+        <option value="100" selected>100%</option>
+        <option value="125">125%</option>
+        <option value="150">150%</option>
+        <option value="175">175%</option>
+        <option value="200">200%</option>
+      </select>
+      <select id="pronAccentSelect" class="pron-accent-select" aria-label="選擇口音">
+        <option value="en-US">美式發音</option>
+        <option value="en-GB">英式發音</option>
+      </select>
+      <button id="pronCloseBtn" class="pron-close-btn" type="button" aria-label="關閉視窗">×</button>
+    </div>
+  </div>
+  <div class="pron-body">
+    <div class="pron-top-row">
+      <div style="min-width:0;flex:1;">
+        <div class="pron-syllable-big" id="pronSyllableBig">—</div>
+        <div class="pron-kk-line" id="pronKkLine">K.K. 音標：—</div>
+        <div class="pron-source-line" id="pronSourceLine">來源：尚未查詢</div>
+      </div>
+      <div class="pron-audio-controls">
+        <div class="pron-rate-box">
+          <button id="pronSlowToggleBtn" class="pron-slow-toggle active" type="button" aria-pressed="true">放慢語速：開</button>
+          <label class="pron-rate-row" for="pronRateSlider">
+            <span>語速</span>
+            <input id="pronRateSlider" class="pron-rate-slider" type="range" min="0.45" max="0.90" step="0.05" value="0.60" aria-label="放慢語速滑桿">
+            <span id="pronRateValue" class="pron-rate-val">0.60x</span>
+          </label>
+          <div class="pron-repeat-row">
+            <label class="pron-repeat-item" for="pronEnCountInput">
+              <span>英次</span>
+              <input id="pronEnCountInput" class="pron-repeat-input" type="number" min="0" max="10" step="1" value="1" aria-label="唸英文次數">
+            </label>
+            <label class="pron-repeat-item" for="pronZhCountInput">
+              <span>中次</span>
+              <input id="pronZhCountInput" class="pron-repeat-input" type="number" min="0" max="10" step="1" value="1" aria-label="唸中文次數">
+            </label>
+          </div>
+        </div>
+        <button id="pronSpeakBtn" class="pron-speak-btn" type="button" title="播放發音">🔊</button>
+      </div>
+    </div>
+    <div class="pron-breakdown-box">
+      <div class="pron-breakdown-title">
+        <span id="pronBreakdownHeading">拆解唸法（音節與台式 K.K. 音標）</span>
+        <span class="pron-badge" id="pronTypeBadge">單字</span>
+      </div>
+      <ul class="pron-breakdown-list" id="pronBreakdownList"></ul>
+      <div class="pron-meaning-line" id="pronMeaningLine"></div>
+      <div class="pron-summary-line" id="pronSummaryLine">用滑鼠雙擊單字，或反白選取「片語／整句英文」即可即時查詢。</div>
+    </div>
+
+    <!-- 01. AI 輸入區 -->
+    <div class="pron-ai-box">
+      <div class="pron-ai-header">
+        <span>（國中英文名師詳解）</span>
+        <button id="pronAiToggleBtn" class="pron-ai-toggle-btn" type="button" aria-expanded="true">收合詳解</button>
+      </div>
+      <div class="pron-ai-toolbar">
+        <select id="pronAiModelSelect" class="pron-ai-select" aria-label="選擇 AI 名師解析模型">
+          <option value="auto" selected>模型：自動（穩定主力 → flash-lite 備援）</option>
+          <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+          <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+          <option value="gemini-flash-latest">gemini-flash-latest</option>
+          <option value="gemini-pro-latest">gemini-pro-latest</option>
+          <option value="gemini-flash-lite-latest">gemini-flash-lite-latest</option>
+          <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite</option>
+          <option value="gemini-4-argon">gemini-4-argon</option>
+          <option value="gemini-4-carbon">gemini-4-carbon</option>
+          <option value="gemini-4-neon">gemini-4-neon</option>
+          <option value="gemini-4-hydrogen">gemini-4-hydrogen</option>
+          <option value="gemini-4-helium">gemini-4-helium</option>
+          <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+          <option value="gemini-3.7-flash">gemini-3.7-flash</option>
+          <option value="gemini-3.6-flash">gemini-3.6-flash</option>
+          <option value="gemini-3.5-flash">gemini-3.5-flash</option>
+        </select>
+        <button id="pronAiRefreshModelsBtn" class="pron-ai-subbtn" type="button">偵測模型</button>
+      </div>
+      <div class="pron-ai-form">
+        <input id="pronAiInput" class="pron-ai-input" type="text" placeholder="輸入單字、片語或文法考題句子，例如：look forward to">
+        <button id="pronAiSubmitBtn" class="pron-ai-btn" type="button">AI 解析</button>
+      </div>
+      <div id="pronAiOutput" class="pron-ai-output">輸入或選取英文後按「AI 解析」，會套用內建 Prompt 產生音標／詞性、搭配詞、秒殺口訣、三步驟解題法、字根記憶與雙例句。</div>
+    </div>
+
+    <div class="pron-tip" id="pronTip">查詢順序：localStorage 快取優先 → Gemini API（多 Key 輪詢／429 降級 flash-lite）</div>
+  </div>
+  <div class="pron-resize-handle" id="pronResizeHandle" title="拖拽調整視窗大小" aria-label="拖拽調整視窗大小"></div>
+</div>
+
+<script>
+  (() => {
+    const API_KEY_STORAGE = "gemini_dict_api_key_v1";
+    const MODEL_STORAGE = "gemini_dict_active_model_v1";
+    const AI_MODEL_STORAGE = "gemini_ai_tutor_active_model_v1";
+    const AI_MODEL_SELECT_STORAGE = "gemini_ai_tutor_selected_model_v1";
+    const CACHE_PREFIX = "gemini_dict_cache_v2_";
+    const AI_CACHE_PREFIX = "ai_tutor_cache_v3_";
+    const SCALE_STORAGE = "pron_float_scale_pct_v1";
+    const SLOW_ENABLED_STORAGE = "pron_slow_rate_enabled_v1";
+    const SLOW_RATE_STORAGE = "pron_slow_rate_value_v1";
+    const EN_COUNT_STORAGE = "pron_en_repeat_count_v1";
+    const ZH_COUNT_STORAGE = "pron_zh_repeat_count_v1";
+    const CACHE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+    const GEMINI_MODELS = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash", "gemini-flash-lite-latest", "gemini-2.5-flash-lite"];
+    const AI_GEMINI_MODELS = [
+      "gemini-2.5-flash",
+      "gemini-2.5-pro",
+      "gemini-flash-latest",
+      "gemini-pro-latest",
+      "gemini-4-argon",
+      "gemini-4-carbon",
+      "gemini-4-neon",
+      "gemini-4-hydrogen",
+      "gemini-4-helium",
+      "gemini-3.8-flash",
+      "gemini-3.7-flash",
+      "gemini-3.6-flash",
+      "gemini-3.5-flash",
+      "gemini-flash-lite-latest",
+      "gemini-2.5-flash-lite"
+    ];
+
+    const isPreviewModel = (name) => /preview|exp/i.test(String(name || ""));
+    const isLiteModel = (name) => /lite/i.test(String(name || ""));
+
+    const promptTplEl = document.getElementById("aiTutorPromptTemplate");
+    const AI_TUTOR_PROMPT_TEMPLATE = (promptTplEl ? promptTplEl.textContent : "").trim();
+
+    const topbar = document.querySelector(".topbar");
+    const handwrittenBtn = document.getElementById("handwrittenToggleBtn");
+    if (topbar && handwrittenBtn) {
+      const bar = document.createElement("div");
+      bar.className = "gemini-bar";
+      bar.innerHTML = `
+        <button id="pronFloatToggleBtn" class="btn-control pron-topbar-btn active" type="button">浮動發音：開</button>
+        <input id="geminiKeyInput" class="gemini-input" type="password" placeholder="貼上 Gemini API Key（可逗號分隔多組）" autocomplete="off">
+        <button id="geminiSaveKeyBtn" class="btn-control" type="button">存 Key</button>
+        <button id="dictClearCacheBtn" class="btn-control" type="button">清快取</button>
+      `;
+      topbar.insertBefore(bar, handwrittenBtn);
+    }
+
+    const toggleBtn = document.getElementById("pronFloatToggleBtn");
+    const keyInput = document.getElementById("geminiKeyInput");
+    const saveKeyBtn = document.getElementById("geminiSaveKeyBtn");
+    const clearCacheBtn = document.getElementById("dictClearCacheBtn");
+    const card = document.getElementById("pronFloatCard");
+    const dragHandle = document.getElementById("pronDragHandle");
+    const resizeHandle = document.getElementById("pronResizeHandle");
+    const titleEl = document.getElementById("pronWordTitle");
+    const sylBigEl = document.getElementById("pronSyllableBig");
+    const kkLineEl = document.getElementById("pronKkLine");
+    const srcLineEl = document.getElementById("pronSourceLine");
+    const headingEl = document.getElementById("pronBreakdownHeading");
+    const badgeEl = document.getElementById("pronTypeBadge");
+    const listEl = document.getElementById("pronBreakdownList");
+    const meaningEl = document.getElementById("pronMeaningLine");
+    const summaryEl = document.getElementById("pronSummaryLine");
+    const tipEl = document.getElementById("pronTip");
+    const scaleSelect = document.getElementById("pronScaleSelect");
+    const accentSelect = document.getElementById("pronAccentSelect");
+    const speakBtn = document.getElementById("pronSpeakBtn");
+    const closeBtn = document.getElementById("pronCloseBtn");
+    const slowToggleBtn = document.getElementById("pronSlowToggleBtn");
+    const rateSlider = document.getElementById("pronRateSlider");
+    const rateValueEl = document.getElementById("pronRateValue");
+    const enCountInput = document.getElementById("pronEnCountInput");
+    const zhCountInput = document.getElementById("pronZhCountInput");
+    const aiModelSelect = document.getElementById("pronAiModelSelect");
+    const aiRefreshModelsBtn = document.getElementById("pronAiRefreshModelsBtn");
+    const aiInput = document.getElementById("pronAiInput");
+    const aiSubmitBtn = document.getElementById("pronAiSubmitBtn");
+    const aiToggleBtn = document.getElementById("pronAiToggleBtn");
+    const aiOutput = document.getElementById("pronAiOutput");
+
+    function parseApiKeys(raw) {
+      return Array.from(new Set(
+        String(raw || "")
+          .split(/[,\uFF0C\r\n;]+/)
+          .map((s) => s.trim())
+          .filter(Boolean)
+      ));
+    }
+
+    function getApiKeyList() {
+      const raw = ((keyInput && keyInput.value) || localStorage.getItem(API_KEY_STORAGE) || "").trim();
+      return parseApiKeys(raw);
+    }
+
+    let keyCursor = 0;
+
+    function populateAiModelOptions(models, preferredValue) {
+      if (!aiModelSelect) return;
+      const merged = Array.from(new Set([...AI_GEMINI_MODELS, ...(models || [])]));
+      const stable = merged.filter((m) => !isPreviewModel(m) && !isLiteModel(m));
+      const preview = merged.filter((m) => isPreviewModel(m) && !isLiteModel(m));
+      const lite = merged.filter((m) => isLiteModel(m));
+      const unique = ["auto", ...stable, ...preview, ...lite];
+      aiModelSelect.innerHTML = unique.map((m) =>
+        m === "auto"
+          ? `<option value="auto">模型：自動（穩定主力 → flash-lite 備援）</option>`
+          : `<option value="${m}">${m}</option>`
+      ).join("");
+      aiModelSelect.value = unique.includes(preferredValue) ? preferredValue : "auto";
+    }
+
+    const savedAiModelChoice = localStorage.getItem(AI_MODEL_SELECT_STORAGE) || "auto";
+    populateAiModelOptions([], savedAiModelChoice);
+
+    if (aiModelSelect) {
+      aiModelSelect.addEventListener("change", () => {
+        localStorage.setItem(AI_MODEL_SELECT_STORAGE, aiModelSelect.value);
+      });
+    }
+
+    function clampRepeatCount(val, fallback = 1) {
+      const n = parseInt(String(val ?? ""), 10);
+      if (Number.isNaN(n)) return fallback;
+      return Math.min(10, Math.max(0, n));
+    }
+
+    let enRepeatCount = clampRepeatCount(localStorage.getItem(EN_COUNT_STORAGE), 1);
+    let zhRepeatCount = clampRepeatCount(localStorage.getItem(ZH_COUNT_STORAGE), 1);
+
+    let slowRateEnabled = localStorage.getItem(SLOW_ENABLED_STORAGE) !== "0";
+    let slowRateValue = (() => {
+      const raw = parseFloat(localStorage.getItem(SLOW_RATE_STORAGE) || "0.60");
+      if (Number.isNaN(raw)) return 0.60;
+      return Math.min(0.90, Math.max(0.45, Math.round(raw * 20) / 20));
+    })();
+
+    function syncRateUI() {
+      const rateText = `${slowRateValue.toFixed(2)}x`;
+      if (rateSlider) {
+        rateSlider.value = slowRateValue.toFixed(2);
+        rateSlider.disabled = !slowRateEnabled;
+      }
+      if (rateValueEl) {
+        rateValueEl.textContent = slowRateEnabled ? rateText : "1.00x";
+      }
+      if (slowToggleBtn) {
+        slowToggleBtn.classList.toggle("active", slowRateEnabled);
+        slowToggleBtn.setAttribute("aria-pressed", String(slowRateEnabled));
+        slowToggleBtn.textContent = slowRateEnabled ? "放慢語速：開" : "放慢語速：關";
+      }
+      if (enCountInput) enCountInput.value = String(enRepeatCount);
+      if (zhCountInput) zhCountInput.value = String(zhRepeatCount);
+      if (speakBtn) {
+        const activeRate = slowRateEnabled ? rateText : "1.00x";
+        speakBtn.title = `播放發音（語速 ${activeRate}｜英 ${enRepeatCount} 次／中 ${zhRepeatCount} 次）`;
+      }
+    }
+
+    syncRateUI();
+
+    if (slowToggleBtn) {
+      slowToggleBtn.addEventListener("click", () => {
+        slowRateEnabled = !slowRateEnabled;
+        localStorage.setItem(SLOW_ENABLED_STORAGE, slowRateEnabled ? "1" : "0");
+        syncRateUI();
+      });
+    }
+
+    if (rateSlider) {
+      rateSlider.addEventListener("input", () => {
+        const parsed = parseFloat(rateSlider.value);
+        if (!Number.isNaN(parsed)) {
+          slowRateValue = Math.min(0.90, Math.max(0.45, Math.round(parsed * 20) / 20));
+          localStorage.setItem(SLOW_RATE_STORAGE, slowRateValue.toFixed(2));
+          syncRateUI();
+        }
+      });
+    }
+
+    if (enCountInput) {
+      const applyEnCount = () => {
+        enRepeatCount = clampRepeatCount(enCountInput.value, 1);
+        localStorage.setItem(EN_COUNT_STORAGE, String(enRepeatCount));
+        syncRateUI();
+      };
+      enCountInput.addEventListener("change", applyEnCount);
+      enCountInput.addEventListener("blur", applyEnCount);
+    }
+
+    if (zhCountInput) {
+      const applyZhCount = () => {
+        zhRepeatCount = clampRepeatCount(zhCountInput.value, 1);
+        localStorage.setItem(ZH_COUNT_STORAGE, String(zhRepeatCount));
+        syncRateUI();
+      };
+      zhCountInput.addEventListener("change", applyZhCount);
+      zhCountInput.addEventListener("blur", applyZhCount);
+    }
+
+    let currentScaleFactor = 1;
+    function applyScale(pct) {
+      const val = Math.min(200, Math.max(25, Math.round((Number(pct) || 100) / 25) * 25));
+      currentScaleFactor = val / 100;
+      card.style.transform = `scale(${currentScaleFactor})`;
+      if (scaleSelect) scaleSelect.value = String(val);
+      localStorage.setItem(SCALE_STORAGE, String(val));
+    }
+    applyScale(localStorage.getItem(SCALE_STORAGE) || "100");
+    if (scaleSelect) scaleSelect.addEventListener("change", () => applyScale(scaleSelect.value));
+
+    let featureEnabled = true, seq = 0, aiSeq = 0, lastQuery = "", lastMeaningZh = "";
+    if (keyInput) keyInput.value = localStorage.getItem(API_KEY_STORAGE) || "";
+
+    if (saveKeyBtn) saveKeyBtn.addEventListener("click", () => {
+      const keys = getApiKeyList();
+      const joined = keys.join(", ");
+      localStorage.setItem(API_KEY_STORAGE, joined);
+      if (keyInput) keyInput.value = joined;
+      keyCursor = 0;
+      localStorage.removeItem(MODEL_STORAGE);
+      localStorage.removeItem(AI_MODEL_STORAGE);
+      summaryEl.textContent = keys.length ? `已儲存 ${keys.length} 組 Gemini API Key（支援 429 自動輪詢）。` : "已清空 Gemini API Key。";
+      card.classList.add("open");
+    });
+    if (toggleBtn) toggleBtn.addEventListener("click", () => {
+      featureEnabled = !featureEnabled;
+      toggleBtn.classList.toggle("active", featureEnabled);
+      toggleBtn.textContent = featureEnabled ? "浮動發音：開" : "浮動發音：關";
+      if (!featureEnabled) card.classList.remove("open");
+    });
+    if (clearCacheBtn) clearCacheBtn.addEventListener("click", () => {
+      Object.keys(localStorage)
+        .filter((k) => k.startsWith(CACHE_PREFIX) || k.startsWith(AI_CACHE_PREFIX) || k.startsWith("ai_tutor_cache_v1_") || k.startsWith("ai_tutor_cache_v2_"))
+        .forEach((k) => localStorage.removeItem(k));
+      localStorage.removeItem(MODEL_STORAGE);
+      localStorage.removeItem(AI_MODEL_STORAGE);
+      summaryEl.textContent = "已清除所有單字／片語／句子快取、AI 名師詳解快取與自動模型紀錄。";
+      card.classList.add("open");
+    });
+
+    if (aiToggleBtn && aiOutput) {
+      aiToggleBtn.addEventListener("click", () => {
+        const isHidden = aiOutput.style.display === "none";
+        aiOutput.style.display = isHidden ? "block" : "none";
+        aiToggleBtn.textContent = isHidden ? "收合詳解" : "展開詳解";
+        aiToggleBtn.setAttribute("aria-expanded", String(isHidden));
+      });
+    }
+
+    function normalizeEnglishSelection(raw) {
+      return String(raw || "")
+        .replace(/[\r\n\t]+/g, " ")
+        .replace(/\s+/g, " ")
+        .replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9'.!?]+$/g, "")
+        .trim();
+    }
+
+    function detectMode(text) {
+      const tokens = text.split(/\s+/).filter(Boolean);
+      const hasSentencePunct = /[.!?]/.test(text);
+      if (tokens.length <= 1 && !hasSentencePunct) return "word";
+      if (tokens.length >= 6 || hasSentencePunct) return "sentence";
+      return "phrase";
+    }
+
+    function readCache(key) {
+      try {
+        const item = JSON.parse(localStorage.getItem(key) || "null");
+        if (!item || Date.now() - item.ts > CACHE_TTL_MS) return null;
+        return item.data;
+      } catch (_) { return null; }
+    }
+    function writeCache(key, data) {
+      try { localStorage.setItem(key, JSON.stringify({ ts: Date.now(), data })); } catch (_) {}
+    }
+
+    async function discoverAvailableModels(apiKey) {
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+        if (!res.ok) return [];
+        const data = await res.json();
+        return (data.models || [])
+          .filter((m) => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes("generateContent"))
+          .map((m) => String(m.name || "").replace(/^models\//, ""))
+          .filter((name) => name && !/tts|audio|live|imagen|veo|embedding|lyria|transcribe|robotics|computer-use|antigravity/i.test(name));
+      } catch (_) { return []; }
+    }
+
+    if (aiRefreshModelsBtn) {
+      aiRefreshModelsBtn.addEventListener("click", async () => {
+        const keys = getApiKeyList();
+        if (!keys.length) {
+          aiOutput.textContent = "請先在頂部貼上 Gemini API Key 並按「存 Key」，再偵測可用模型。";
+          return;
+        }
+        aiRefreshModelsBtn.disabled = true;
+        aiRefreshModelsBtn.textContent = "偵測中…";
+        try {
+          let found = [];
+          for (const k of keys) {
+            found = await discoverAvailableModels(k);
+            if (found.length) break;
+          }
+          populateAiModelOptions(found, aiModelSelect ? aiModelSelect.value : "auto");
+          aiOutput.textContent = found.length
+            ? `已載入 ${found.length} 個可用模型（穩定主力 → preview → flash-lite 備援），請從下拉選單挑選。`
+            : "未偵測到額外可用模型，已保留預設清單。";
+        } finally {
+          aiRefreshModelsBtn.disabled = false;
+          aiRefreshModelsBtn.textContent = "偵測模型";
+        }
+      });
+    }
+
+    function buildPrompt(cleanText, mode, accentLabel) {
+      if (mode === "word") {
+        return [
+          `You are a Taiwanese English dictionary pronunciation assistant.`,
+          `Analyze the single word "${cleanText}" in ${accentLabel} using standard Taiwanese K.K. phonetic symbols (台式 K.K. 音標，例如 [ˈbæskɪt]、[ˈlaɪˌbrɛri]、[e]、[o]、[ɪ]、[ɛ]、[æ]、[ɑ]、[ɔ]、[ʊ]、[u]、[ʌ]、[ə]、[ɚ]、[ɝ]).`,
+          `STRICT RULES:`,
+          `1. "kk" and "syllables" MUST use Taiwanese K.K. symbols (use [ɪ] instead of [ə] in endings like -et/-it, e.g. basket -> [ˈbæskɪt]; use [e] not [eɪ], [o] not [oʊ], [ɛ] not [e]).`,
+          `2. wordParts.length MUST equal syllables.length (1-to-1 syllable alignment).`,
+          `3. wordParts must only contain English spelling syllables whose concatenation equals "${cleanText}".`,
+          `4. syllables must only contain K.K. phonetic syllables without brackets.`,
+          `5. meaningZh MUST be Traditional Chinese (繁體中文).`,
+          `Return ONLY valid JSON:`,
+          `{"mode":"word","word":"${cleanText}","ipa":"bæs.kɪt","kk":"[ˈbæskɪt]","syllables":["bæs","kɪt"],"wordParts":["bas","ket"],"meaningZh":"名 籃子","noteZh":""}`
+        ].join("\n");
+      }
+
+      if (mode === "phrase") {
+        return [
+          `You are a Taiwanese English teacher & pronunciation assistant.`,
+          `Analyze the English phrase "${cleanText}" in ${accentLabel} using standard Taiwanese K.K. phonetic symbols.`,
+          `STRICT RULES:`,
+          `1. "kk" is the full phrase K.K. phonetic transcription (in brackets).`,
+          `2. "wordParts" lists the key words/chunks of the phrase; "syllables" lists each chunk's Taiwanese K.K. pronunciation (no brackets). wordParts.length MUST equal syllables.length.`,
+          `3. "meaningZh" MUST be natural Traditional Chinese (繁體中文) meaning of the phrase.`,
+          `4. "noteZh" gives a concise 1-sentence usage tip in Traditional Chinese.`,
+          `Return ONLY valid JSON:`,
+          `{"mode":"phrase","word":"${cleanText}","kk":"[ˌbæskɪtˌbɔl ˌkɔrt]","syllables":["ˈbæskɪtˌbɔl","ˌkɔrt"],"wordParts":["basketball","court"],"meaningZh":"籃球場","noteZh":"常見搭配：on the basketball court（在籃球場上）。"}`
+        ].join("\n");
+      }
+
+      return [
+        `You are a Taiwanese English teacher & pronunciation assistant.`,
+        `Analyze the English sentence "${cleanText}" in ${accentLabel} using standard Taiwanese K.K. phonetic symbols.`,
+        `STRICT RULES:`,
+        `1. "kk" is a concise Taiwanese K.K. reading of the sentence (or key rhythm chunks).`,
+        `2. "wordParts" splits the sentence into 2–6 natural reading/meaning chunks (意群); "syllables" gives each chunk's Taiwanese K.K. or brief Chinese meaning. wordParts.length MUST equal syllables.length.`,
+        `3. "meaningZh" MUST be natural Traditional Chinese (繁體中文) translation of the full sentence.`,
+        `4. "noteZh" gives a concise grammar or key-vocabulary tip in Traditional Chinese.`,
+        `Return ONLY valid JSON:`,
+        `{"mode":"sentence","word":"${cleanText}","kk":"[...]","syllables":["...","..."],"wordParts":["...","..."],"meaningZh":"完整繁體中文翻譯","noteZh":"句型／文法重點提示"}`
+      ].join("\n");
+    }
+
+    async function callGeminiText(apiKeysInput, promptText, jsonMode, options = {}) {
+      const apiKeys = Array.isArray(apiKeysInput) ? apiKeysInput.filter(Boolean) : parseApiKeys(apiKeysInput);
+      if (!apiKeys.length) throw new Error("未設定 Gemini API Key");
+
+      const {
+        modelList = GEMINI_MODELS,
+        storageKey = MODEL_STORAGE,
+        systemInstruction = "",
+        excludeLite = false,
+        temperature = jsonMode ? 0.1 : 0.2,
+        timeoutMs = 9000,
+        strictSingleModel = false,
+        persistModel = true,
+        preferStable = false,
+        skipPreviewOn429 = false,
+        onModelAttempt = null
+      } = options;
+
+      const clampedTimeout = Math.min(10000, Math.max(8000, Number(timeoutMs) || 9000));
+      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+      let lastErr = null;
+      let hit429 = false;
+
+      const rotatedKeys = apiKeys.map((_, idx) => ({
+        key: apiKeys[(keyCursor + idx) % apiKeys.length],
+        label: `Key#${((keyCursor + idx) % apiKeys.length) + 1}`
+      }));
+
+      async function tryModelWithKey(modelName, keyObj) {
+        for (let attempt = 0; attempt < 2; attempt++) {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), clampedTimeout);
+          try {
+            const genCfg = jsonMode
+              ? { temperature, responseMimeType: "application/json" }
+              : { temperature };
+            const bodyObj = {
+              contents: [{ parts: [{ text: promptText }] }],
+              generationConfig: genCfg
+            };
+            if (systemInstruction) {
+              bodyObj.system_instruction = { parts: [{ text: systemInstruction }] };
+            }
+            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(keyObj.key)}`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              signal: controller.signal,
+              body: JSON.stringify(bodyObj)
+            });
+            clearTimeout(timer);
+            if (res.ok) return { ok: true, res, modelName, keyLabel: keyObj.label };
+            const errText = await res.text().catch(() => "");
+            lastErr = new Error(`[${keyObj.label}] HTTP ${res.status} ${errText.slice(0, 120)}`);
+            if (res.status === 429) {
+              hit429 = true;
+              return { ok: false, fallback: true, is429: true, rotateKey: true };
+            }
+            const isTransient = res.status === 503 || res.status === 500;
+            const isUnsupported = res.status === 404 || (res.status === 400 && /not supported|AUDIO/i.test(errText));
+            if (isTransient && attempt === 0) { await sleep(300); continue; }
+            return { ok: false, fallback: isTransient || isUnsupported, is429: false, rotateKey: res.status === 401 || res.status === 403 };
+          } catch (err) {
+            clearTimeout(timer);
+            lastErr = err && err.name === "AbortError" ? new Error(`[${keyObj.label}] 請求逾時（${(clampedTimeout / 1000).toFixed(0)}s）`) : err;
+            if (attempt === 0) { await sleep(300); continue; }
+            return { ok: false, fallback: true, is429: false, rotateKey: false };
+          }
+        }
+        return { ok: false, fallback: true, is429: false, rotateKey: false };
+      }
+
+      let allCandidates;
+      if (strictSingleModel) {
+        allCandidates = [modelList[0]].filter(Boolean);
+      } else {
+        const savedModel = localStorage.getItem(storageKey);
+        const baseList = savedModel && !modelList.includes(savedModel)
+          ? [savedModel, ...modelList]
+          : (savedModel && modelList[0] !== savedModel ? [savedModel, ...modelList.filter((m) => m !== savedModel)] : [...modelList]);
+        const tryList = excludeLite ? baseList.filter((m) => !isLiteModel(m)) : baseList;
+        let discovered = [];
+        for (const kObj of rotatedKeys) {
+          discovered = await discoverAvailableModels(kObj.key);
+          if (discovered.length) break;
+        }
+        const filteredDiscovered = excludeLite ? discovered.filter((name) => !isLiteModel(name)) : discovered;
+        const merged = Array.from(new Set([...tryList, ...filteredDiscovered]));
+        allCandidates = preferStable
+          ? [
+              ...merged.filter((m) => !isPreviewModel(m) && !isLiteModel(m)),
+              ...merged.filter((m) => isPreviewModel(m) && !isLiteModel(m)),
+              ...merged.filter((m) => isLiteModel(m))
+            ]
+          : merged;
+      }
+
+      for (const modelName of allCandidates) {
+        if (skipPreviewOn429 && hit429 && isPreviewModel(modelName) && !isLiteModel(modelName)) continue;
+        for (let kIdx = 0; kIdx < rotatedKeys.length; kIdx++) {
+          const keyObj = rotatedKeys[kIdx];
+          if (typeof onModelAttempt === "function") onModelAttempt(modelName, keyObj.label);
+          const out = await tryModelWithKey(modelName, keyObj);
+          if (out.ok) {
+            keyCursor = (keyCursor + kIdx) % apiKeys.length;
+            if (persistModel) localStorage.setItem(storageKey, modelName);
+            const json = await out.res.json();
+            const text = json?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+            return { text, modelName, keyLabel: keyObj.label };
+          }
+          if (!out.rotateKey) break;
+        }
+        if (strictSingleModel) break;
+      }
+      throw lastErr || new Error("找不到可用的 Gemini 模型");
+    }
+
+    async function fetchFromGemini(rawClean, mode, accent) {
+      if (!rawClean) return null;
+      const cacheKey = `${CACHE_PREFIX}${mode}_${accent}_${rawClean.toLowerCase()}`;
+      const cached = readCache(cacheKey);
+      if (cached) {
+        tipEl.textContent = `查詢順序：localStorage 快取命中 → Gemini API（${rawClean}）`;
+        return { ...cached, mode, _from: "localStorage 快取（優先命中）" };
+      }
+
+      const apiKeys = getApiKeyList();
+      if (!apiKeys.length) {
+        return { mode, word: rawClean, kk: "[尚未設定 API Key]", syllables: [], wordParts: [rawClean], meaningZh: "", noteZh: "", _from: "請在頂部貼上 Gemini API Key 並按「存 Key」" };
+      }
+
+      const accentLabel = accent === "en-GB" ? "British English (UK)" : "American English (US)";
+      const prompt = buildPrompt(rawClean, mode, accentLabel);
+
+      const { text, modelName, keyLabel } = await callGeminiText(apiKeys, prompt, true, {
+        modelList: GEMINI_MODELS,
+        storageKey: MODEL_STORAGE,
+        excludeLite: false,
+        temperature: 0.1,
+        timeoutMs: 9000,
+        preferStable: true,
+        skipPreviewOn429: true
+      });
+      tipEl.textContent = `查詢順序：localStorage 快取優先 → Gemini API（${modelName} / ${keyLabel}）`;
+      const parsed = JSON.parse(text || "{}");
+      parsed.mode = mode;
+      writeCache(cacheKey, parsed);
+      return { ...parsed, _from: `Gemini API (${modelName}, ${keyLabel})` };
+    }
+
+    function renderAiFormattedOutput(rawText) {
+      const escaped = String(rawText || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      return escaped
+        .split(/\r?\n/)
+        .map((line) => (/^\s*&gt;\s?/.test(line) ? `<blockquote>${line.replace(/^\s*&gt;\s?/, "")}</blockquote>` : line))
+        .join("\n");
+    }
+
+    function hasRequiredTutorSections(text) {
+      const t = String(text || "");
+      const hasSlogan = /(?:^|\n)\s*\*{0,2}\s*3[\.、]|秒殺口訣/.test(t);
+      const hasThreeSteps = /(?:^|\n)\s*\*{0,2}\s*4[\.、]|三步驟解題/.test(t);
+      return hasSlogan && hasThreeSteps;
+    }
+
+    async function runAiTutorAnalysis(rawText) {
+      const query = String(rawText || "").replace(/\s+/g, " ").trim();
+      if (!query) return;
+
+      card.classList.add("open");
+      if (aiOutput) {
+        aiOutput.style.display = "block";
+        if (aiToggleBtn) {
+          aiToggleBtn.textContent = "收合詳解";
+          aiToggleBtn.setAttribute("aria-expanded", "true");
+        }
+      }
+
+      const myAiSeq = ++aiSeq;
+      const accent = accentSelect.value || "en-US";
+      const chosenModel = aiModelSelect ? aiModelSelect.value : "auto";
+      const isAutoMode = !chosenModel || chosenModel === "auto";
+      const cacheKey = `${AI_CACHE_PREFIX}${chosenModel}_${accent}_${query.toLowerCase()}`;
+      const cached = readCache(cacheKey);
+      if (cached && cached.text) {
+        aiOutput.innerHTML = renderAiFormattedOutput(`${cached.text}\n\n（localStorage 快取優先命中）`);
+        return;
+      }
+
+      const apiKeys = getApiKeyList();
+      if (!apiKeys.length) {
+        aiOutput.textContent = "請先在頂部貼上 Gemini API Key（支援逗號分隔多組）並按「存 Key」再使用 AI 名師解析。";
+        return;
+      }
+
+      const baseTemplate = (AI_TUTOR_PROMPT_TEMPLATE || "")
+        .replace(/#\s*what is \{\}\?\s*Please tell me in detail\.?/i, "")
+        .trim();
+
+      const systemPrompt = [
+        baseTemplate,
+        "",
+        "【強制輸出規範】",
+        "請務必完整輸出以下 6 個編號區塊，嚴禁省略任何一項：",
+        "1. 音標與詞性（同時標示 KK 與 IPA 音標）",
+        "2. 核心中文語意與常見搭配詞（Collocations，各舉 2 組）",
+        "3. 補教名師簡短好記的「考場秒殺口訣」",
+        "4. 補教名師三步驟解題法：（即使輸入的是單字或片語，也請先設計一題國中會考風格的挖空選擇題來示範）",
+        "   (1). 抓句型與時態",
+        "   (2). 抓片語搭配與語意（並用 > 引用區塊附上「名師小叮嚀」）",
+        "   (3). 完整句意翻譯",
+        "5. 詞根/字首/字尾記憶法",
+        "6. 2 個實用英文例句（1 句生活日常、1 句職場或學術）並附繁體中文翻譯"
+      ].join("\n");
+
+      const userPrompt = `請嚴格依照系統指示輸出 1～6 全部區塊（特別必須包含「3. 補教名師簡短好記的『考場秒殺口訣』」與「4. 補教名師三步驟解題法」），以繁體中文詳細解析（口音偏好：${accent === "en-GB" ? "英式英文 UK" : "美式英文 US"}）：\n${query}`;
+
+      const candidateList = isAutoMode ? [...AI_GEMINI_MODELS] : [chosenModel];
+      const callOpts = {
+        modelList: candidateList,
+        storageKey: AI_MODEL_STORAGE,
+        systemInstruction: systemPrompt,
+        excludeLite: false,
+        strictSingleModel: !isAutoMode,
+        persistModel: isAutoMode,
+        preferStable: isAutoMode,
+        skipPreviewOn429: isAutoMode,
+        temperature: 0.2,
+        timeoutMs: 9000,
+        onModelAttempt: (m, keyLabel) => {
+          if (myAiSeq === aiSeq) {
+            aiOutput.textContent = isAutoMode
+              ? `正在以「國中英文測驗專家」模式解析「${query}」（${keyLabel}／切換：${m}）…`
+              : `正在以「國中英文測驗專家」模式解析「${query}」（${keyLabel}／模型：${m}）…`;
+          }
+        }
+      };
+
+      aiOutput.textContent = isAutoMode
+        ? `正在以「國中英文測驗專家」模式解析「${query}」（快取未命中，自動輪詢主力 → flash-lite）…`
+        : `正在以「國中英文測驗專家」模式解析「${query}」（模型：${chosenModel}）…`;
+      if (aiSubmitBtn) aiSubmitBtn.disabled = true;
+
+      try {
+        let { text, modelName, keyLabel } = await callGeminiText(apiKeys, userPrompt, false, callOpts);
+        if (myAiSeq !== aiSeq) return;
+
+        if (!hasRequiredTutorSections(text)) {
+          aiOutput.textContent = `偵測到「3. 考場秒殺口訣」或「4. 三步驟解題法」不完整，正在自動補齊…`;
+          const retryPrompt = `${userPrompt}\n\n【重要修正】：前次回答遺漏了第 3 點「考場秒殺口訣」或第 4 點「補教名師三步驟解題法」。請從 1 到 6 重新完整輸出，特別明確標示「3.」與「4.」標題與 (1)(2)(3) 子步驟及 > 名師小叮嚀。`;
+          const retryOut = await callGeminiText(apiKeys, retryPrompt, false, {
+            ...callOpts,
+            modelList: isAutoMode ? candidateList : [modelName],
+            temperature: 0.1
+          });
+          if (myAiSeq !== aiSeq) return;
+          if (retryOut && retryOut.text) {
+            text = retryOut.text;
+            modelName = retryOut.modelName;
+            keyLabel = retryOut.keyLabel;
+          }
+        }
+
+        const outputText = `[模型：${modelName} / ${keyLabel}]\n\n${text}`;
+        if (hasRequiredTutorSections(text)) {
+          writeCache(cacheKey, { text: outputText });
+        }
+        aiOutput.innerHTML = renderAiFormattedOutput(outputText);
+      } catch (err) {
+        if (myAiSeq !== aiSeq) return;
+        aiOutput.textContent = `AI 解析失敗（${isAutoMode ? "自動模型" : chosenModel}）：${err.message}`;
+      } finally {
+        if (aiSubmitBtn) aiSubmitBtn.disabled = false;
+      }
+    }
+
+    function normalizeAlignment(text, payload, mode) {
+      const rawSyl = Array.isArray(payload.syllables) && payload.syllables.length
+        ? payload.syllables.map((s) => String(s || "").replace(/^\[|\]$/g, "").trim()).filter(Boolean)
+        : (mode === "word" ? String(payload.ipa || "").split(".").map((s) => s.trim()).filter(Boolean) : []);
+
+      let rawParts = Array.isArray(payload.wordParts) && payload.wordParts.length
+        ? payload.wordParts.map((s) => String(s || "").trim()).filter(Boolean)
+        : [text];
+
+      if (mode === "word" && rawSyl.length > 0 && rawParts.length !== rawSyl.length) {
+        if (rawParts.length > rawSyl.length) {
+          const head = rawParts.slice(0, rawSyl.length - 1);
+          const tail = rawParts.slice(rawSyl.length - 1).join("");
+          rawParts = [...head, tail];
+        } else {
+          const joined = rawParts.join("");
+          if (joined.toLowerCase() === text.toLowerCase()) {
+            while (rawParts.length < rawSyl.length) rawParts.push("");
+          } else {
+            rawParts = [text, ...Array(rawSyl.length - 1).fill("")];
+          }
+        }
+      }
+
+      const len = Math.max(rawParts.length, rawSyl.length, 1);
+      const wordParts = Array.from({ length: len }, (_, i) => rawParts[i] || (i === 0 ? text : ""));
+      const syllables = Array.from({ length: len }, (_, i) => rawSyl[i] || "");
+      return { wordParts, syllables };
+    }
+
+    function pushToFloatingCard(payload) {
+      card.classList.add("open");
+      const mode = payload.mode || detectMode(payload.word || "");
+      const text = payload.word || "";
+      const { wordParts, syllables: ipaParts } = normalizeAlignment(text, payload, mode);
+
+      lastQuery = text;
+      lastMeaningZh = String(payload.meaningZh || "").trim();
+      if (aiInput && text) aiInput.value = text;
+
+      const modeMeta = {
+        word: { label: "單字", heading: "拆解唸法（音節與台式 K.K. 音標）", unit: "音節區塊" },
+        phrase: { label: "片語", heading: "片語拆解（逐字／意群 K.K. 音標）", unit: "片語區塊" },
+        sentence: { label: "句子", heading: "句子拆解（意群與重點 K.K. 音標）", unit: "意群區塊" }
+      }[mode] || { label: "單字", heading: "拆解唸法（音節與台式 K.K. 音標）", unit: "音節區塊" };
+
+      titleEl.textContent = text;
+      badgeEl.textContent = modeMeta.label;
+      headingEl.textContent = modeMeta.heading;
+      sylBigEl.textContent = mode === "word" ? (wordParts.filter(Boolean).join(" · ") || text) : text;
+      kkLineEl.textContent = `K.K. 音標：${payload.kk || payload.ipa || "—"}`;
+      srcLineEl.textContent = `來源：${payload._from || "Gemini API"}`;
+
+      listEl.innerHTML = wordParts.map((wSeg, i) => {
+        const pSeg = ipaParts[i] ? `[${ipaParts[i]}]` : "";
+        return `<li><strong>${wSeg || "—"}</strong><span class="pron-kk-chip">${pSeg}</span></li>`;
+      }).join("");
+
+      meaningEl.textContent = payload.meaningZh ? `中文：${payload.meaningZh}` : "";
+      const noteHtml = payload.noteZh ? `<br><strong>重點</strong>：${payload.noteZh}` : "";
+      summaryEl.innerHTML = `<strong>總結</strong>：共 ${wordParts.length} 個${modeMeta.unit}（${payload._from || "Gemini API"}）。${noteHtml}`;
+    }
+
+    async function dispatchGeminiLookup(rawText) {
+      if (!featureEnabled) return;
+      const appShell = document.getElementById("appShell");
+      if (appShell && appShell.classList.contains("locked")) return;
+      const clean = normalizeEnglishSelection(rawText);
+      if (!clean || !/[A-Za-z]/.test(clean) || clean.length > 220) return;
+
+      const mode = detectMode(clean);
+      const mySeq = ++seq, accent = accentSelect.value || "en-US";
+      pushToFloatingCard({ mode, word: clean, kk: "查詢中…", syllables: [], wordParts: [clean], meaningZh: "", noteZh: "", _from: "快取／Gemini API 查詢中" });
+      try {
+        const data = await fetchFromGemini(clean, mode, accent);
+        if (mySeq !== seq || !data) return;
+        pushToFloatingCard({ ...data, mode, word: data.word || clean });
+      } catch (err) {
+        if (mySeq !== seq) return;
+        pushToFloatingCard({ mode, word: clean, kk: `查詢失敗（${err.message}）`, syllables: [], wordParts: [clean], meaningZh: "", noteZh: "", _from: "API 錯誤" });
+      }
+    }
+
+    if (aiSubmitBtn && aiInput) {
+      aiSubmitBtn.addEventListener("click", () => runAiTutorAnalysis(aiInput.value));
+      aiInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          runAiTutorAnalysis(aiInput.value);
+        }
+      });
+    }
+
+    document.addEventListener("dblclick", (e) => {
+      if (!featureEnabled || e.button !== 0 || e.target.closest(".topbar, #pronFloatCard")) return;
+      const sel = (window.getSelection?.().toString() || "").trim();
+      if (sel) dispatchGeminiLookup(sel);
+    });
+
+    document.addEventListener("mouseup", (e) => {
+      if (!featureEnabled || e.button !== 0 || e.target.closest(".topbar, #pronFloatCard")) return;
+      setTimeout(() => {
+        const sel = (window.getSelection?.().toString() || "").trim();
+        if (sel && /[A-Za-z]/.test(sel)) dispatchGeminiLookup(sel);
+      }, 10);
+    });
+
+    let speakToken = 0;
+    let isSpeakingQueue = false;
+
+    function stopSpeechQueue() {
+      speakToken++;
+      isSpeakingQueue = false;
+      if ("speechSynthesis" in window) speechSynthesis.cancel();
+      if (speakBtn) {
+        speakBtn.classList.remove("playing");
+        speakBtn.textContent = "🔊";
+      }
+    }
+
+    function speakOnce(text, lang, rate, token) {
+      return new Promise((resolve) => {
+        if (token !== speakToken || !text || !("speechSynthesis" in window)) return resolve();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = lang;
+        u.rate = rate;
+        let settled = false;
+        const done = () => {
+          if (settled) return;
+          settled = true;
+          resolve();
+        };
+        u.onend = done;
+        u.onerror = done;
+        speechSynthesis.speak(u);
+      });
+    }
+
+    async function playEnAndZhQueue() {
+      const targetEn = (aiInput && aiInput.value.trim()) || lastQuery;
+      const targetZh = lastMeaningZh || (meaningEl ? meaningEl.textContent.replace(/^中文：\s*/, "").trim() : "");
+      const enTimes = clampRepeatCount(enCountInput ? enCountInput.value : enRepeatCount, 1);
+      const zhTimes = clampRepeatCount(zhCountInput ? zhCountInput.value : zhRepeatCount, 1);
+
+      if (isSpeakingQueue) {
+        stopSpeechQueue();
+        return;
+      }
+
+      const queue = [];
+      if (targetEn) {
+        for (let i = 0; i < enTimes; i++) queue.push({ text: targetEn, lang: accentSelect.value || "en-US", rate: slowRateEnabled ? slowRateValue : 1.0 });
+      }
+      if (targetZh) {
+        for (let i = 0; i < zhTimes; i++) queue.push({ text: targetZh, lang: "zh-TW", rate: 1.0 });
+      }
+      if (!queue.length) return;
+
+      const myToken = ++speakToken;
+      isSpeakingQueue = true;
+      if ("speechSynthesis" in window) speechSynthesis.cancel();
+      if (speakBtn) {
+        speakBtn.classList.add("playing");
+        speakBtn.textContent = "⏹";
+      }
+
+      for (const item of queue) {
+        if (myToken !== speakToken) break;
+        await speakOnce(item.text, item.lang, item.rate, myToken);
+      }
+
+      if (myToken === speakToken) {
+        stopSpeechQueue();
+      }
+    }
+
+    accentSelect.addEventListener("change", () => { if (card.classList.contains("open") && lastQuery) dispatchGeminiLookup(lastQuery); });
+    speakBtn.addEventListener("click", playEnAndZhQueue);
+    closeBtn.addEventListener("click", () => { stopSpeechQueue(); card.classList.remove("open"); });
+
+    function anchorCardToTopLeft() {
+      const r = card.getBoundingClientRect();
+      card.style.transformOrigin = "top left";
+      card.style.left = `${r.left}px`;
+      card.style.top = `${r.top}px`;
+      card.style.right = "auto";
+      card.style.bottom = "auto";
+      return r;
+    }
+
+    let dragging = false, sx = 0, sy = 0, ol = 0, ot = 0;
+    dragHandle.addEventListener("mousedown", (e) => {
+      if (e.target.closest("select, button")) return;
+      dragging = true;
+      const r = anchorCardToTopLeft();
+      sx = e.clientX; sy = e.clientY; ol = r.left; ot = r.top;
+      e.preventDefault();
+    });
+
+    let resizing = false, rsx = 0, rsy = 0, rsw = 0, rsh = 0;
+    if (resizeHandle) {
+      resizeHandle.addEventListener("mousedown", (e) => {
+        if (e.button !== 0) return;
+        resizing = true;
+        const r = anchorCardToTopLeft();
+        card.classList.add("is-resized");
+        card.style.maxWidth = "none";
+        card.style.maxHeight = "none";
+        rsx = e.clientX;
+        rsy = e.clientY;
+        rsw = card.offsetWidth || (r.width / currentScaleFactor);
+        rsh = card.offsetHeight || (r.height / currentScaleFactor);
+        card.style.width = `${rsw}px`;
+        card.style.height = `${rsh}px`;
+        e.preventDefault();
+        e.stopPropagation();
+      });
+    }
+
+    document.addEventListener("mousemove", (e) => {
+      if (dragging) {
+        card.style.left = `${ol + e.clientX - sx}px`;
+        card.style.top = `${ot + e.clientY - sy}px`;
+      } else if (resizing) {
+        const dx = (e.clientX - rsx) / currentScaleFactor;
+        const dy = (e.clientY - rsy) / currentScaleFactor;
+        const maxW = Math.max(340, (window.innerWidth - 16) / currentScaleFactor);
+        const maxH = Math.max(260, (window.innerHeight - 16) / currentScaleFactor);
+        const nextW = Math.min(maxW, Math.max(340, rsw + dx));
+        const nextH = Math.min(maxH, Math.max(260, rsh + dy));
+        card.style.width = `${nextW}px`;
+        card.style.height = `${nextH}px`;
+      }
+    });
+    document.addEventListener("mouseup", () => {
+      dragging = false;
+      resizing = false;
+    });
+    window.dispatchGeminiLookup = dispatchGeminiLookup;
+    window.runAiTutorAnalysis = runAiTutorAnalysis;
+  })();
+</script>
+<!-- ==================== 拆音節／台式 K.K. 音標浮動視窗模組（結束） ==================== -->
+</body>
+</html>
